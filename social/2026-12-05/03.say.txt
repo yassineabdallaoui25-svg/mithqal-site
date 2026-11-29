@@ -1,0 +1,1 @@
+Le délai de récupération, c'est trois virgule quatre ans. Simple, mais ça ignore la valeur du temps.
