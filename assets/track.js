@@ -1,3 +1,14 @@
+/* Google tag (GTM-M8V8CDPJ): loaded on every page that includes this file. */
+(function (w, d, id) {
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+  w.gtag('js', new Date());
+  var s = d.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+  d.head.appendChild(s);
+})(window, document, 'GTM-M8V8CDPJ');
+
 /* MITHQAL website — event hook. Cookieless; sends nothing unless an analytics provider is configured.
    Usage: <a data-track="play_click" data-app="salary">… or window.mqTrack('calc_used', {...}).
    Debug: add ?mqdebug=1 to any URL to log events to the console. */
@@ -17,6 +28,7 @@
     try { const u = JSON.parse(sessionStorage.getItem('mq-utm') || 'null'); if (u) props.utm = u.s + '/' + u.c; } catch (e) {}
     if (debug) console.log('[mqTrack]', name, props);
     if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, props);
+    if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, props));
   };
 
   document.addEventListener('click', function (e) {
