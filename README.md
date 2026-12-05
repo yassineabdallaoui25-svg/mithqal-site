@@ -15,3 +15,9 @@ Pages built by script (run in this order after editing texts in `_tools/grow_tex
     python3 _tools/build_search.py
 
 When you change cached assets, bump the cache name `V` in `sw.js` so installed copies refresh.
+
+Content lot 1 (net salary by amount + year-end bonus), after any rule change:
+
+    node _tools/lot1_numbers.js > /tmp/mq_lot1.json
+    python3 _tools/lot1.py /tmp/mq_numbers.json /tmp/mq_lot1.json
+    then og.py (share images) and build_search.py, in that order.

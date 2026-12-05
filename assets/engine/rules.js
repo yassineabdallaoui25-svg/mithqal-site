@@ -53,9 +53,9 @@
       note: 'Family-charge reduction raised from 500 to 600 MAD per dependant, cap 3,600 MAD (6 persons).'
     },
     'plf-2027': {
-      title: 'Projet de loi de finances n° 60.26 pour 2027 — adopted at first reading by the Chambre des représentants on 14/11/2026, pending the Chambre des conseillers',
+      title: 'Projet de loi de finances n° 60.26 pour 2027 — adopted by the Chambre des représentants (14/11/2026) and by the Chambre des conseillers (03/12/2026), back to the Chambre des représentants for a second reading',
       url: 'https://www.finances.gov.ma',
-      note: 'Exempt band 60,000 MAD; 10/20/34/37 %; flat 45 % professional expenses capped at 35,000 MAD. Not promulgated.'
+      note: 'Exempt band 60,000 MAD; 10/20/34/37 %; flat 45 % professional expenses capped at 35,000 MAD; family-charge reduction 700 MAD per dependant, cap 4,200 MAD (amendment of the Chambre des conseillers). Not promulgated. Checked 05/12/2026.'
     },
     'cnss-pension': {
       title: 'CNSS — Pension de vieillesse (régime général): 50 % à 3 240 jours, +1 point par 216 jours, max. 70 %; salaire de référence = moyenne des 96 derniers mois déclarés, plafonné à 6 000 MAD; minimum 1 000 MAD',
@@ -152,10 +152,10 @@
       year: 2027,
       status: 'draft',
       // where the bill stands; update as it moves. stage keys: tabled, first-reading, second-reading, promulgated
-      legislative: { bill: '60.26', stage: 'first-reading', date: '2026-11-14' },
+      legislative: { bill: '60.26', stage: 'second-reading', date: '2026-12-03' },
       effectiveFrom: '2027-01-01',
       effectiveTo: '2027-12-31',
-      verifiedOn: '2026-11-20',
+      verifiedOn: '2026-12-05',
       sector: { private: SOCIAL_CNSS_PRIVATE },
       // SMIG 2027 not yet decreed: 2026 value carried forward (the draft only changes income tax).
       allowances: {
@@ -175,8 +175,8 @@
         professionalExpenses: [
           { grossUpTo: null, rate: 0.45, annualCap: 35000 }
         ],
-        // Not modified by PLF 2027: CGI 2026 value carried forward.
-        familyReduction: { perDependantAnnual: 600, maxDependants: 6 },
+        // Amendment adopted by the Chambre des conseillers (Dec 2026): 700 MAD per dependant, cap 4,200 MAD (6 persons).
+        familyReduction: { perDependantAnnual: 700, maxDependants: 6 },
         sources: ['plf-2027', 'cgi-2026']
       }
     }
