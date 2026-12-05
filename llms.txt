@@ -8,6 +8,8 @@
 - [Employer cost](https://mithqal.ma/fr/tools/employer-cost/): employer contributions 21.09% up to 6,000 MAD (8.98% capped, 6.40% + 4.11% + 1.60% uncapped).
 - [Pay rise, net gain](https://mithqal.ma/fr/tools/raise/): includes the 6,500 MAD gross threshold where net pay can drop.
 - [2027 Finance Law gain](https://mithqal.ma/fr/2027/): draft law, not yet enacted.
+- [Gross to net salary table, MAD 4,000 to 30,000](https://mithqal.ma/fr/net-salary/): net pay 2026 and 2027 (bill) for each amount, with a line-by-line page per amount (e.g. https://mithqal.ma/fr/net-salary/8000/).
+- [Year-end bonus / 13th month](https://mithqal.ma/fr/year-end-bonus/): net amount of a bonus taxed with the month's pay (CNSS up to MAD 6,000, AMO, monthly income tax scale).
 - [Overtime](https://mithqal.ma/fr/tools/overtime/), [Severance and job-loss allowance](https://mithqal.ma/fr/tools/severance-job-loss/), [CNSS pension](https://mithqal.ma/fr/tools/cnss-pension/).
 
 ## Guides
