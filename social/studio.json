@@ -8,6 +8,14 @@
   "https://ai-music-tracks.s3.us-east-1.amazonaws.com/971e72de-1ae9-4c35-8cbb-f13663374f19/aabc54f3-ea0a-40b7-a00f-0d180e33d5ac.mp3",
   "https://ai-music-tracks.s3.us-east-1.amazonaws.com/971e72de-1ae9-4c35-8cbb-f13663374f19/80c75253-db35-4ca0-bc74-d30c30c90523.mp3"
  ],
- "slots": ["13:00", "20:00"],
- "targets_2026_12_31": {"followers": 500, "views_28d": 25000, "google_clicks_28d": 100}
+ "slots": [
+  "14:00",
+  "20:00"
+ ],
+ "targets_2026_12_31": {
+  "followers": 500,
+  "views_28d": 25000,
+  "google_clicks_28d": 100
+ },
+ "_slots_note": "Heures de Casablanca (UTC+1 en décembre). Buffer : dueAt = <date>T<time>:00+01:00 (ne pas reprendre le +00:00 de currentTime). 14:00 = le créneau qui gagnait (publié à 13:00 UTC). 20:00 = test d'un vrai 20 h (avant : 21 h réel)."
 }

@@ -100,44 +100,6 @@
    "script_done": true
   },
   {
-   "n": 9,
-   "date": "2026-12-01",
-   "time": "13:00",
-   "title": "Les 5 ratios du banquier",
-   "caption": "Avant de te prêter un dirham, ton banquier calcule ces 5 ratios.\nAutonomie, capacité de remboursement, liquidité, délai clients, taux d'EBE : si tu les connais avant lui, tu négocies mieux.\n📌 Enregistre ce post avant ta prochaine demande de crédit.\nLequel est le plus faible dans ta boîte ? Dis-le en commentaire.\nAcadémie gratuite : lien en bio.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
-   "slides": [
-    "https://mithqal.ma/social/2026-12-02-13h/01.jpg",
-    "https://mithqal.ma/social/2026-12-02-13h/02.jpg",
-    "https://mithqal.ma/social/2026-12-02-13h/03.jpg",
-    "https://mithqal.ma/social/2026-12-02-13h/04.jpg",
-    "https://mithqal.ma/social/2026-12-02-13h/05.jpg",
-    "https://mithqal.ma/social/2026-12-02-13h/06.jpg",
-    "https://mithqal.ma/social/2026-12-02-13h/07.jpg"
-   ],
-   "video": "https://mithqal.ma/social/2026-12-02-13h/short.mp4",
-   "voice": "siwis",
-   "voice_done": true,
-   "script_done": true
-  },
-  {
-   "n": 20,
-   "date": "2026-12-01",
-   "title": "Les 5 états de synthèse",
-   "caption": "Bilan, CPC… et 3 autres que la plupart des comptables ne lisent jamais vraiment.\nLequel tu ne sais pas lire ? Dis-le en commentaire, je ferai un post dessus.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
-   "slides": [
-    "https://mithqal.ma/social/2026-12-01/01.jpg",
-    "https://mithqal.ma/social/2026-12-01/02.jpg",
-    "https://mithqal.ma/social/2026-12-01/03.jpg",
-    "https://mithqal.ma/social/2026-12-01/04.jpg",
-    "https://mithqal.ma/social/2026-12-01/05.jpg"
-   ],
-   "video": "https://mithqal.ma/social/2026-12-01/short.mp4",
-   "time": "20:00",
-   "voice": "siwis",
-   "voice_done": true,
-   "script_done": true
-  },
-  {
    "n": 6,
    "date": "2026-12-02",
    "time": "13:00",
@@ -354,20 +316,6 @@
    "script_done": true
   },
   {
-   "n": 15,
-   "date": "2026-12-08",
-   "time": "13:00",
-   "title": "Quiz prorata",
-   "caption": "Camion à 300 000 MAD HT, acquis le 1er juillet, linéaire sur 5 ans. Dotation 2026 ?\n👇 Réponds en commentaire AVANT de lire la suite.\n.\n.\n.\n✅ Réponse : B, 30 000 MAD. Annuité pleine = 300 000 ÷ 5 = 60 000, × 6/12 mois de 2026 = 30 000.\nLe piège : oublier le prorata temporis (A).\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
-   "slides": [
-    "https://mithqal.ma/social/2026-12-09-13h/01.jpg"
-   ],
-   "video": "https://mithqal.ma/social/2026-12-09-13h/short.mp4",
-   "voice": "siwis",
-   "voice_done": true,
-   "script_done": true
-  },
-  {
    "n": 27,
    "date": "2026-12-08",
    "title": "5 erreurs en analyse financière",
@@ -382,7 +330,21 @@
     "https://mithqal.ma/social/2026-12-08/07.jpg"
    ],
    "video": "https://mithqal.ma/social/2026-12-08/short.mp4",
+   "time": "14:00",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
+  },
+  {
+   "n": 15,
+   "date": "2026-12-08",
    "time": "20:00",
+   "title": "Quiz prorata",
+   "caption": "Camion à 300 000 MAD HT, acquis le 1er juillet, linéaire sur 5 ans. Dotation 2026 ?\n👇 Réponds en commentaire AVANT de lire la suite.\n.\n.\n.\n✅ Réponse : B, 30 000 MAD. Annuité pleine = 300 000 ÷ 5 = 60 000, × 6/12 mois de 2026 = 30 000.\nLe piège : oublier le prorata temporis (A).\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-09-13h/01.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-09-13h/short.mp4",
    "voice": "siwis",
    "voice_done": true,
    "script_done": true
@@ -390,7 +352,7 @@
   {
    "n": 2,
    "date": "2026-12-09",
-   "time": "13:00",
+   "time": "14:00",
    "title": "Fiscalité 2026 : les 6 chiffres",
    "caption": "La réforme fiscale est achevée en 2026. En entretien comme chez un client, citer un ancien taux te fait perdre ta crédibilité en une phrase.\n📌 Enregistre ce post et teste-toi dans le défi chrono de l'Académie (lien en bio).\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
    "slides": [
@@ -409,9 +371,30 @@
    "script_done": true
   },
   {
+   "n": 9,
+   "date": "2026-12-09",
+   "time": "20:00",
+   "title": "Les 5 ratios du banquier",
+   "caption": "Avant de te prêter un dirham, ton banquier calcule ces 5 ratios.\nAutonomie, capacité de remboursement, liquidité, délai clients, taux d'EBE : si tu les connais avant lui, tu négocies mieux.\n📌 Enregistre ce post avant ta prochaine demande de crédit.\nLequel est le plus faible dans ta boîte ? Dis-le en commentaire.\nAcadémie gratuite : lien en bio.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-02-13h/01.jpg",
+    "https://mithqal.ma/social/2026-12-02-13h/02.jpg",
+    "https://mithqal.ma/social/2026-12-02-13h/03.jpg",
+    "https://mithqal.ma/social/2026-12-02-13h/04.jpg",
+    "https://mithqal.ma/social/2026-12-02-13h/05.jpg",
+    "https://mithqal.ma/social/2026-12-02-13h/06.jpg",
+    "https://mithqal.ma/social/2026-12-02-13h/07.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-02-13h/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true,
+   "repost_of": "2026-12-01 (jamais publié)"
+  },
+  {
    "n": 4,
    "date": "2026-12-10",
-   "time": "13:00",
+   "time": "14:00",
    "title": "La maison CGNC",
    "caption": "Si tu peux dessiner cette maison de mémoire, tu maîtrises la logique du plan comptable marocain.\nMets-toi au défi en commentaire : quelle classe oublies-tu toujours ?\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
    "slides": [
@@ -426,6 +409,25 @@
    "voice": "siwis",
    "voice_done": true,
    "script_done": true
+  },
+  {
+   "n": 20,
+   "date": "2026-12-10",
+   "title": "Les 5 états de synthèse",
+   "caption": "Bilan, CPC… et 3 autres que la plupart des comptables ne lisent jamais vraiment.\nLequel tu ne sais pas lire ? Dis-le en commentaire, je ferai un post dessus.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-01/01.jpg",
+    "https://mithqal.ma/social/2026-12-01/02.jpg",
+    "https://mithqal.ma/social/2026-12-01/03.jpg",
+    "https://mithqal.ma/social/2026-12-01/04.jpg",
+    "https://mithqal.ma/social/2026-12-01/05.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-01/short.mp4",
+   "time": "20:00",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true,
+   "repost_of": "2026-12-01 (jamais publié)"
   }
  ]
 }
