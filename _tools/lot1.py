@@ -395,6 +395,5 @@ if __name__ == '__main__':
             page_amount(l, a, amounts)
         page_hub(l)
         page_bonus(l)
-    patch_sitemap()
-    patch_links()
+    patch_sitemap()  # the 'read also' cards are added by _tools/reads.py
     print('ok', len(amounts) * 3 + 6, 'pages')

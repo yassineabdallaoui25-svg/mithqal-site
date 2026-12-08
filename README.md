@@ -21,3 +21,12 @@ Content lot 1 (net salary by amount + year-end bonus), after any rule change:
     node _tools/lot1_numbers.js > /tmp/mq_lot1.json
     python3 _tools/lot1.py /tmp/mq_numbers.json /tmp/mq_lot1.json
     then og.py (share images) and build_search.py, in that order.
+
+Content lots 2 and 3 (seniority bonus, income tax scale, auto-entrepreneur; family allowances, paid leave, CNSS retirement,
+end of contract, direct social aid), then the "keep reading" guide cards on every guide:
+
+    node _tools/lot1_numbers.js > /tmp/mq_lot1.json
+    node _tools/lot2_numbers.js > /tmp/mq_lot2.json && python3 _tools/lot2.py /tmp/mq_numbers.json /tmp/mq_lot2.json
+    node _tools/lot3_numbers.js > /tmp/mq_lot3.json && python3 _tools/lot3.py /tmp/mq_numbers.json /tmp/mq_lot3.json
+    python3 _tools/reads.py /tmp/mq_lot1.json /tmp/mq_lot2.json /tmp/mq_lot3.json
+    python3 _tools/og.py --missing && python3 _tools/build_search.py

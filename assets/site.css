@@ -442,3 +442,26 @@ dl.read dd{margin:0}
   background:linear-gradient(116deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.035) 26%,rgba(255,255,255,0) 40%)}
 a.device:focus-visible{outline:3px solid var(--gold-soft);outline-offset:6px}
 .shots li{padding-inline-end:4px}
+/*mq-reads*/
+.sec.reads{background:radial-gradient(90% 120% at 85% 0%,#0F3B3F 0%,#072427 55%,#04191B 100%);color:var(--ink);padding:56px 0}
+.reads-head{display:grid;gap:6px;margin-bottom:22px}.reads-head h2{margin:0;font-size:clamp(1.5rem,3vw,2rem)}
+.reads .eyebrow{color:var(--gold);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.reads-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.read{position:relative;height:100%;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--r-lg);text-decoration:none;color:var(--ink);
+ background:linear-gradient(160deg,rgba(79,192,180,.12),rgba(15,59,63,.55) 45%,rgba(4,25,27,.6));border:1px solid var(--line);
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.read:hover,.read:focus-visible{transform:translateY(-4px);border-color:rgba(212,170,85,.6);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.read-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.read-ico{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(212,170,85,.14);color:var(--gold)}
+.read-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.read-fig{font-size:1.45rem;font-weight:650;color:var(--gold-soft);white-space:nowrap;letter-spacing:-.01em}
+.read-fl{font-size:.82rem;color:var(--ink-muted);text-align:end;margin-top:-6px}
+.read b{font-size:1.02rem;line-height:1.35;font-weight:600;margin-top:6px}
+.read-go{margin-top:auto;padding-top:12px;font-size:.88rem;font-weight:600;color:var(--teal);display:flex;align-items:center;gap:6px}
+.read-go i{font-style:normal;transition:transform .18s ease}.read:hover .read-go i{transform:translateX(4px)}[dir=rtl] .read:hover .read-go i{transform:translateX(-4px)}
+@media (max-width:640px){.reads-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:-20px;padding-inline:20px}
+ .reads-grid li{scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.read,.read-go i{transition:none}.read:hover{transform:none}}
+/* tables written straight into a text block scroll instead of widening the page on phones */
+.prose>table.tbl{display:block;overflow-x:auto;max-width:100%}
+/*/mq-reads*/
