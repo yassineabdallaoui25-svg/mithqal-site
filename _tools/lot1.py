@@ -356,21 +356,31 @@ def patch_sitemap():
     G.wr('sitemap.xml', s)
 
 
-LINKS = {
-    'fr': ('Salaire brut en net : le tableau de 4 000 à 30 000 DH', 'Prime de fin d’année : combien reste en net', 'À lire aussi'),
-    'en': ('Gross to net salary: the table from MAD 4,000 to 30,000', 'Year-end bonus: how much is left net', 'Read also'),
-    'ar': ('الراتب الإجمالي والصافي: الجدول من 4.000 إلى 30.000 درهم', 'منحة نهاية السنة: كم يبقى صافيًا', 'اقرأ أيضًا'),
+LINKS = {  # (path, label, tracking id); the "read also" block lists lots 1 and 2
+    'fr': ([(HUB, 'Salaire brut en net : le tableau de 4 000 à 30 000 DH', 'netsalary'), (BONUS, 'Prime de fin d’année : combien reste en net', 'bonus'),
+            ('/income-tax-scale/', 'Barème de l’IR 2026 et 2027, mensuel et annuel', 'irscale'), ('/seniority-bonus/', 'Prime d’ancienneté : taux et calcul en net', 'seniority'),
+            ('/auto-entrepreneur/', 'Auto-entrepreneur : impôt et règle des 80 000 DH', 'autoentrepreneur')], 'À lire aussi'),
+    'en': ([(HUB, 'Gross to net salary: the table from MAD 4,000 to 30,000', 'netsalary'), (BONUS, 'Year-end bonus: how much is left net', 'bonus'),
+            ('/income-tax-scale/', 'Income tax scale 2026 and 2027, monthly and annual', 'irscale'), ('/seniority-bonus/', 'Seniority bonus: rates and net amount', 'seniority'),
+            ('/auto-entrepreneur/', 'Auto-entrepreneur: tax and the MAD 80,000 rule', 'autoentrepreneur')], 'Read also'),
+    'ar': ([(HUB, 'الراتب الإجمالي والصافي: الجدول من 4.000 إلى 30.000 درهم', 'netsalary'), (BONUS, 'منحة نهاية السنة: كم يبقى صافيًا', 'bonus'),
+            ('/income-tax-scale/', 'جدول الضريبة على الدخل 2026 و2027، شهري وسنوي', 'irscale'), ('/seniority-bonus/', 'منحة الأقدمية: النسب والحساب الصافي', 'seniority'),
+            ('/auto-entrepreneur/', 'المقاول الذاتي: الضريبة وقاعدة 80.000 درهم', 'autoentrepreneur')], 'اقرأ أيضًا'),
 }
+LINK_PAGES = ['/tools/salary-calculator/', '/tools/index', '/blog/loi-de-finances-2027-salaire-net/', HUB, BONUS,
+              '/income-tax-scale/', '/seniority-bonus/', '/auto-entrepreneur/']
 
 
 def patch_links():
-    """A small 'read also' block (idempotent) on the salary calculator, the tools index and the 2027 article."""
+    """A small 'read also' block (idempotent) on the main salary pages and on every lot 1/2 guide, without a link to the page itself."""
     for l in LANGS:
-        a, b, h = LINKS[l]
-        block = (f'<!--mq-lot1--><section class="sec tight"><div class="wrap prose"><h2>{E(h)}</h2><ul>'
-                 f'<li><a href="/{l}{HUB}" data-track="related" data-where="netsalary">{E(a)}</a></li>'
-                 f'<li><a href="/{l}{BONUS}" data-track="related" data-where="bonus">{E(b)}</a></li></ul></div></section><!--/mq-lot1-->')
-        for p in (f'{l}/tools/salary-calculator/index.html', f'{l}/tools/index.html', f'{l}/blog/loi-de-finances-2027-salaire-net/index.html'):
+        items, h = LINKS[l]
+        for page in LINK_PAGES:
+            p = f'{l}/tools/index.html' if page == '/tools/index' else f'{l}{page}index.html'
+            if not os.path.exists(os.path.join(G.ROOT, p)):
+                continue
+            lis = ''.join(f'<li><a href="/{l}{u}" data-track="related" data-where="{w}">{E(a)}</a></li>' for u, a, w in items if u != page)
+            block = f'<!--mq-lot1--><section class="sec tight"><div class="wrap prose"><h2>{E(h)}</h2><ul>{lis}</ul></div></section><!--/mq-lot1-->'
             s = G.rd(p)
             s = re.sub(r'<!--mq-lot1-->.*?<!--/mq-lot1-->\n?', '', s, flags=re.S)
             i = s.find('<!--mq-related-->')

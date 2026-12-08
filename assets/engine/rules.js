@@ -107,6 +107,26 @@
       url: 'https://www.tax.gov.ma',
       note: 'Verified 27/11/2026. Excess over each ceiling is taxable salary. Panier not cumulative with meal vouchers.'
     },
+    'code-travail-350-353': {
+      title: 'Code du travail (loi 65-99), art. 350 à 353 — prime d’ancienneté: 5 % après 2 ans, 10 % après 5 ans, 15 % après 12 ans, 20 % après 20 ans, 25 % après 25 ans; base = salaire, accessoires et heures supplémentaires (art. 353)',
+      url: 'https://www.ilo.org/dyn/travail/docs/447/',
+      note: 'Verified 08/12/2026. Excluded from the base: family allowances, year-end or profit-based gratuities, expense, responsibility, hardship or temporary-replacement allowances. Not due where the contract, internal rules or a collective agreement already build seniority into pay.'
+    },
+    'cgi-ae': {
+      title: 'Code général des impôts 2026, art. 42 bis, 42 ter et 73-III — auto-entrepreneur: IR de 0,5 % (commerce, industrie, artisanat, CA ≤ 500 000 DH) ou 1 % (services, CA ≤ 200 000 DH) du chiffre d’affaires encaissé',
+      url: 'https://www.tax.gov.ma',
+      note: 'Verified 08/12/2026. Declaration and payment monthly or quarterly on ae.gov.ma, even with zero turnover.'
+    },
+    'lf-2023-ae': {
+      title: 'Loi de finances 2023 (CGI art. 73-II-G-8°) — services rendus à un même client: retenue à la source libératoire de 30 % sur la part du CA annuel qui dépasse 80 000 DH, opérée par le client',
+      url: 'https://www.tax.gov.ma',
+      note: 'Verified 08/12/2026.'
+    },
+    'plf-2027-ae': {
+      title: 'Projet de loi de finances 60.26 pour 2027 — amendement à l’article 42 adopté par la Chambre des représentants: seuil par client porté à 100 000 DH, taux de la retenue ramené à 20 %',
+      url: 'https://www.finances.gov.ma',
+      note: 'Presented by the minister to the Chambre des conseillers (Nov 2026). Not promulgated as of 08/12/2026.'
+    },
     'cnss-rates': {
       title: 'CNSS — taux de cotisation (prestations sociales 4,48 % salarié plafonné à 6 000 MAD, dont IPE 0,19 %; AMO 2,26 % sans plafond)',
       url: 'https://www.cnss.ma',
@@ -235,5 +255,29 @@
     }
   };
 
-  return deepFreeze({ RULES, SOURCES, PENSION_CNSS, JOB_LOSS, WORK, SUPPORTED_YEARS: Object.keys(RULES).map(Number) });
+  /* Seniority bonus (Code du travail art. 350 to 353). The rate of the highest step reached applies to the whole base. */
+  const SENIORITY = {
+    id: 'MA-SENIORITY-2026.1', status: 'official', verifiedOn: '2026-12-08',
+    steps: [{ fromYears: 2, rate: 0.05 }, { fromYears: 5, rate: 0.10 }, { fromYears: 12, rate: 0.15 }, { fromYears: 20, rate: 0.20 }, { fromYears: 25, rate: 0.25 }],
+    sources: ['code-travail-350-353']
+  };
+
+  /* Auto-entrepreneur (CGI art. 42 bis, 42 ter, 73-III; withholding on services billed to one client art. 73-II-G-8°).
+     Rates apply to turnover collected. 2027: finance bill 60.26 amendment (threshold 100,000, rate 20 %), not promulgated. */
+  const AUTO_ENTREPRENEUR = {
+    2026: {
+      status: 'official', verifiedOn: '2026-12-08',
+      activities: { trade: { rate: 0.005, cap: 500000 }, services: { rate: 0.01, cap: 200000 } },
+      oneClient: { threshold: 80000, rate: 0.30, servicesOnly: true },
+      sources: ['cgi-ae', 'lf-2023-ae']
+    },
+    2027: {
+      status: 'draft', verifiedOn: '2026-12-08',
+      activities: { trade: { rate: 0.005, cap: 500000 }, services: { rate: 0.01, cap: 200000 } },
+      oneClient: { threshold: 100000, rate: 0.20, servicesOnly: true },
+      sources: ['cgi-ae', 'plf-2027-ae']
+    }
+  };
+
+  return deepFreeze({ RULES, SOURCES, PENSION_CNSS, JOB_LOSS, WORK, SENIORITY, AUTO_ENTREPRENEUR, SUPPORTED_YEARS: Object.keys(RULES).map(Number) });
 });

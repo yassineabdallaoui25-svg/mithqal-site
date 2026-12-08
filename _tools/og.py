@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Branded share images (1200x630) for every page, from the page's own h1 and description.
     python3 _tools/og.py        (needs a local server on :8811 for fonts/images, and Playwright + Chrome)
-Writes assets/og/<lang>-<slug>.jpg and points og:image / twitter:image at it. The 2027 pages keep their own images."""
-import asyncio, glob, html, os, re
+Writes assets/og/<lang>-<slug>.jpg and points og:image / twitter:image at it. The 2027 pages keep their own images.
+    python3 _tools/og.py --missing   only draws images that do not exist yet (meta tags are still set on every page)"""
+import asyncio, glob, html, os, re, sys
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,12 +60,17 @@ async def main():
         n = 0
         for f, l, slug, h1, sub, art in pages():
             fs = 64 if len(h1) < 34 else 56 if len(h1) < 52 else 48
-            doc = TPL.format(l=l, dir='rtl' if l == 'ar' else 'ltr', gx='15%' if l == 'ar' else '85%', fs=fs, h1=html.escape(h1), sub=html.escape(sub), foot=FOOT[l], art=art)
-            await pg.goto('http://localhost:8811/__og_blank.html')
-            await pg.set_content(doc, wait_until='networkidle')
-            await pg.evaluate('document.fonts.ready')
+            if '--missing' in sys.argv and os.path.exists(os.path.join(ROOT, f'assets/og/{l}-{slug}.jpg')):
+                doc = None
+            else:
+                doc = TPL.format(l=l, dir='rtl' if l == 'ar' else 'ltr', gx='15%' if l == 'ar' else '85%', fs=fs, h1=html.escape(h1), sub=html.escape(sub), foot=FOOT[l], art=art)
+            if doc:
+                await pg.goto('http://localhost:8811/__og_blank.html')
+                await pg.set_content(doc, wait_until='networkidle')
+                await pg.evaluate('document.fonts.ready')
             out = f'assets/og/{l}-{slug}.jpg'
-            await pg.screenshot(path=os.path.join(ROOT, out), type='jpeg', quality=82)
+            if not ('--missing' in sys.argv and os.path.exists(os.path.join(ROOT, out))):
+                await pg.screenshot(path=os.path.join(ROOT, out), type='jpeg', quality=82)
             s = open(f, encoding='utf-8').read()
             url = f'https://mithqal.ma/{out}'
             s = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{url}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">', s, count=1)
