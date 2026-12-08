@@ -10,9 +10,12 @@
 - [2027 Finance Law gain](https://mithqal.ma/fr/2027/): draft law, not yet enacted.
 - [Gross to net salary table, MAD 4,000 to 30,000](https://mithqal.ma/fr/net-salary/): net pay 2026 and 2027 (bill) for each amount, with a line-by-line page per amount (e.g. https://mithqal.ma/fr/net-salary/8000/).
 - [Year-end bonus / 13th month](https://mithqal.ma/fr/year-end-bonus/): net amount of a bonus taxed with the month's pay (CNSS up to MAD 6,000, AMO, monthly income tax scale).
+- [Seniority bonus](https://mithqal.ma/fr/seniority-bonus/): Labour Code art. 350 (5% after 2 years, 10% after 5, 15% after 12, 20% after 20, 25% after 25) and the net amount it adds.
+- [Auto-entrepreneur tax simulator](https://mithqal.ma/fr/auto-entrepreneur/): 0.5% / 1% of turnover, caps MAD 500,000 / 200,000, 30% withholding above MAD 80,000 from one client (2027 bill: MAD 100,000 and 20%, not enacted).
 - [Overtime](https://mithqal.ma/fr/tools/overtime/), [Severance and job-loss allowance](https://mithqal.ma/fr/tools/severance-job-loss/), [CNSS pension](https://mithqal.ma/fr/tools/cnss-pension/).
 
 ## Guides
+- [Income tax scale 2026 and 2027 bill](https://mithqal.ma/fr/income-tax-scale/): monthly and annual brackets with the amount to deduct, professional expenses, family reduction and a worked example.
 - [Minimum wage 2026 (SMIG/SMAG)](https://mithqal.ma/fr/smig-2026/): 17.92 MAD/hour, 3,422.72 MAD gross and 3,192.03 MAD net a month (191 h); SMAG 97.44 MAD/day.
 - [2027 Finance Law: what each salary gains](https://mithqal.ma/fr/blog/loi-de-finances-2027-salaire-net/)
 
