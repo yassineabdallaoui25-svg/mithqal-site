@@ -12,9 +12,14 @@
 - [Year-end bonus / 13th month](https://mithqal.ma/fr/year-end-bonus/): net amount of a bonus taxed with the month's pay (CNSS up to MAD 6,000, AMO, monthly income tax scale).
 - [Seniority bonus](https://mithqal.ma/fr/seniority-bonus/): Labour Code art. 350 (5% after 2 years, 10% after 5, 15% after 12, 20% after 20, 25% after 25) and the net amount it adds.
 - [Auto-entrepreneur tax simulator](https://mithqal.ma/fr/auto-entrepreneur/): 0.5% / 1% of turnover, caps MAD 500,000 / 200,000, 30% withholding above MAD 80,000 from one client (2027 bill: MAD 100,000 and 20%, not enacted).
+- [Family allowances CNSS](https://mithqal.ma/fr/family-allowances/): MAD 300 a month for each of the first 3 children, MAD 100 for the 4th to 6th (decree 2.23.715, Oct 2025).
+- [Paid leave](https://mithqal.ma/fr/paid-leave/): 1.5 working days per month, +1.5 per 5 years of service (max 30), value of untaken days (salary / 26).
+- [End of contract](https://mithqal.ma/fr/end-of-contract/): final settlement for dismissal, resignation, serious misconduct or end of fixed-term contract.
+- [Direct social aid](https://mithqal.ma/fr/direct-social-aid/): amounts per child 2026, MAD 500 household minimum, MAD 600 from January 2027 (draft decree 2.26.838).
 - [Overtime](https://mithqal.ma/fr/tools/overtime/), [Severance and job-loss allowance](https://mithqal.ma/fr/tools/severance-job-loss/), [CNSS pension](https://mithqal.ma/fr/tools/cnss-pension/).
 
 ## Guides
+- [CNSS retirement](https://mithqal.ma/fr/cnss-retirement/): age 60, pension from 1,320 days, 50% at 3,240 days up to 70%, MAD 6,000 cap (max MAD 4,200 a month).
 - [Income tax scale 2026 and 2027 bill](https://mithqal.ma/fr/income-tax-scale/): monthly and annual brackets with the amount to deduct, professional expenses, family reduction and a worked example.
 - [Minimum wage 2026 (SMIG/SMAG)](https://mithqal.ma/fr/smig-2026/): 17.92 MAD/hour, 3,422.72 MAD gross and 3,192.03 MAD net a month (191 h); SMAG 97.44 MAD/day.
 - [2027 Finance Law: what each salary gains](https://mithqal.ma/fr/blog/loi-de-finances-2027-salaire-net/)

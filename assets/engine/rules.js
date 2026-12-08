@@ -127,6 +127,21 @@
       url: 'https://www.finances.gov.ma',
       note: 'Presented by the minister to the Chambre des conseillers (Nov 2026). Not promulgated as of 08/12/2026.'
     },
+    'decret-af': {
+      title: 'Décret n° 2.08.358 (9 juillet 2008) modifié — allocations familiales CNSS: 300 DH par mois pour chacun des 3 premiers enfants, 100 DH pour les 4e à 6e (décret n° 2.23.715 adopté le 23/10/2025, effet au 1/1/2023)',
+      url: 'https://www.cnss.ma',
+      note: 'Verified 08/12/2026. 108 days declared over 6 months, salary at least 60 % of SMIG; children under 12, 18 if apprentice, 21 if student, no limit if disabled before 21.'
+    },
+    'decret-asd': {
+      title: 'Loi n° 58.23 et décret n° 2.23.1067 modifié (version du 30/07/2026) — aide sociale directe: 300 DH par enfant (rangs 1 à 3) de moins de 6 ans ou scolarisé, 200 DH non scolarisé, 36 / 24 DH rangs 4 à 6; minimum 500 DH par ménage',
+      url: 'https://adala.justice.gov.ma',
+      note: 'Verified 08/12/2026. Paternal-orphan supplement 100 DH (3 children max), disability supplement 100 DH, birth grant 2,000 / 1,000 DH, school-start grant 200 / 300 DH per child each September.'
+    },
+    'decret-asd-2027': {
+      title: 'Projet de décret n° 2.26.838 (approuvé en Conseil de gouvernement le 12/11/2026) — minimum de l’aide sociale directe porté de 500 à 600 DH au 1er janvier 2027, puis hausses jusqu’à 1 000 DH en 2031',
+      url: 'https://www.maroc.ma',
+      note: 'Not published in the Bulletin officiel as of 08/12/2026.'
+    },
     'cnss-rates': {
       title: 'CNSS — taux de cotisation (prestations sociales 4,48 % salarié plafonné à 6 000 MAD, dont IPE 0,19 %; AMO 2,26 % sans plafond)',
       url: 'https://www.cnss.ma',
@@ -279,5 +294,23 @@
     }
   };
 
-  return deepFreeze({ RULES, SOURCES, PENSION_CNSS, JOB_LOSS, WORK, SENIORITY, AUTO_ENTREPRENEUR, SUPPORTED_YEARS: Object.keys(RULES).map(Number) });
+  /* CNSS family allowances, private sector (decree 2.08.358 as amended; ranks 4-6 raised to 100 MAD by decree 2.23.715,
+     adopted 23/10/2025, retroactive to 1/1/2023). */
+  const FAMILY_ALLOWANCES = {
+    id: 'MA-AF-2026.1', status: 'official', verifiedOn: '2026-12-08',
+    ranks: [{ upTo: 3, monthly: 300 }, { upTo: 6, monthly: 100 }], maxChildren: 6,
+    minDaysIn6Months: 108, minSalaryShareOfSmig: 0.60, ageLimits: { general: 12, apprentice: 18, student: 21 }, backPayMonths: 6,
+    sources: ['decret-af']
+  };
+
+  /* Direct social aid (law 58.23, decree 2.23.1067 as amended). Monthly amounts per child, ranks 1-3 / 4-6, 2026 column.
+     2027: draft decree 2.26.838 (approved 12/11/2026, not yet published) raises the household minimum to 600 MAD. */
+  const DIRECT_AID = {
+    2026: { status: 'official', minimum: 500, child: { young: [300, 36], schooled: [300, 36], notSchooled: [200, 24] }, orphanSupplement: 100, orphanMax: 3,
+      disabledSupplement: 100, maxChildren: 6, birth: [2000, 1000], schoolStart: { primary: 200, secondary: 300 }, sources: ['decret-asd'] },
+    2027: { status: 'draft', minimum: 600, child: { young: [300, 36], schooled: [300, 36], notSchooled: [200, 24] }, orphanSupplement: 100, orphanMax: 3,
+      disabledSupplement: 100, maxChildren: 6, birth: [2000, 1000], schoolStart: { primary: 200, secondary: 300 }, sources: ['decret-asd', 'decret-asd-2027'] }
+  };
+
+  return deepFreeze({ RULES, SOURCES, PENSION_CNSS, JOB_LOSS, WORK, SENIORITY, AUTO_ENTREPRENEUR, FAMILY_ALLOWANCES, DIRECT_AID, SUPPORTED_YEARS: Object.keys(RULES).map(Number) });
 });
