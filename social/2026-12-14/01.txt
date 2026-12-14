@@ -1,0 +1,7 @@
+QUIZ · INVENTAIRE
+Stock final 2026 surévalué de 50 000 MAD. Effet sur le résultat 2026 ?
+A	+50 000 MAD : résultat trop élevé
+B	−50 000 MAD : résultat trop faible
+C	Aucun effet sur le résultat
+
+A, B ou C ? Réponds en commentaire avant de lire la légende.

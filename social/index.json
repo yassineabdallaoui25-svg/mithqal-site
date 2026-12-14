@@ -428,6 +428,20 @@
    "voice_done": true,
    "script_done": true,
    "repost_of": "2026-12-01 (jamais publié)"
+  },
+  {
+   "n": 28,
+   "date": "2026-12-14",
+   "time": "20:00",
+   "title": "Quiz stock final surévalué",
+   "caption": "Stock final 2026 surévalué de 50 000 MAD. Effet sur le résultat 2026 ?\n👇 Réponds en commentaire AVANT de lire la suite.\n.\n.\n.\n✅ Réponse : A, le résultat est trop élevé de 50 000 MAD. Résultat = ventes − (achats + stock initial − stock final) : plus le stock final est gros, plus les charges baissent.\nLe piège : l'erreur se retourne en 2027, car ce stock devient le stock initial et le résultat 2027 baisse d'autant.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-14/01.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-14/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
   }
  ]
 }
