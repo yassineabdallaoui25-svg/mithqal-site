@@ -43,6 +43,13 @@ Horaires : **inchangés** (14:00 et 20:00, studio.json non modifié). Hors post 
 
 Si le stock n'est pas rétabli, aucun de ces tests n'est mesurable : le seul indicateur de la semaine devient « créneaux publiés / 14 ».
 
+## Rattrapage et discipline (décidé le 14/12 avec Yassine)
+
+- Cause des pannes du Rédacteur : **limite d'utilisation du compte atteinte** (USAGE_LIMIT_REACHED à la relance du 14/12 ; mêmes symptômes les 06/12 et 13/12). Les passages de 10 posts sont trop lourds.
+- Nouveau rythme : **4 posts par passage, dimanche, mardi et jeudi à 9 h 57**, envoi sur le dépôt dès 2 posts prêts.
+- Garde-fou : chaque jour à 10 h 13, la Publication compte les créneaux des 4 prochains jours ; s'il y en a moins de 6 sur 8, elle relance le Rédacteur et prévient Yassine.
+- Rattrapage : les jours du 11 au 14/12 ne peuvent pas être publiés après coup. On compense en remettant nos formats les plus forts en tête : 15/12 « Voiture, partie 2 : leasing / LLD » (14:00) + quiz (20:00) ; 16/12 Short en darija SMIG / salaire 2027 (14:00) + quiz (20:00). Ensuite, plus aucun jour vide.
+
 ## Hors équipe (en attente)
 
 - Site : mettre « السميك في المغرب 2027 القطاع الخاص » en tête du `<title>` et de la meta description de /ar/blog/loi-de-finances-2027-salaire-net/ (82 impressions, 0 clic). Aucun agent n'édite le site : à faire lors d'une prochaine session site.
