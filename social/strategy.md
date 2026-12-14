@@ -1,43 +1,48 @@
 # MITHQAL — Stratégie de la semaine (Directeur général)
 
-**Date :** lundi 7 décembre 2026 · **Semaine :** 08/12 → 14/12/2026 · Base : rapport de l'Analyste du 05/12, Buffer (07/12), tâches planifiées (07/12).
+**Date :** lundi 14 décembre 2026 · **Semaine :** 15/12 → 21/12/2026 · Base : rapport de l'Analyste du 12/12, Buffer (14/12, 08:40 heure de Casablanca), tâches planifiées (14/12).
 
-**Phrase-clé : d'abord publier tout ce qu'on produit (9 sujets sur 13 seulement sont sortis partout la semaine dernière), puis mettre nos meilleurs formats aux meilleurs créneaux.**
+**Phrase-clé : on n'a plus rien à publier depuis le 11/12. Tant que le stock est vide, aucune autre priorité ne compte. Ensuite, on refait « la voiture » en série.**
 
 ## Où on en est (objectifs au 31/12/2026)
 
-- Abonnés cumulés : **28 / 500** (IG 11, TikTok 15, YouTube 2) ; +12 en 7 jours, il en faudrait ~18 par jour.
-- Vues sur 28 jours : **3 412 / 25 000** ; 395 vues/jour cette semaine contre ~945 nécessaires.
-- Clics Google sur 28 jours : **8 / 100** ; les seules requêtes qui cliquent sont en arabe (SMIG 2026, salaires 2027).
+- Abonnés cumulés : **45 / 500** (TikTok 30, IG 13, YouTube 2). +17 en 7 jours, il en faudrait 24 par jour : **l'objectif ne sera pas atteint**, on vise la meilleure pente possible.
+- Vues sur 28 jours : **10 449 / 25 000**. 911 vues/jour la semaine dernière (532 sans le post viral), il en faut ≈ 933 : c'est atteignable **seulement si on publie**.
+- Clics Google sur 28 jours : **20 / 100**. 1,7 clic/jour, il en faut 4,2. Tous les clics viennent de requêtes en arabe (SMIG, salaires 2027).
 
-TikTok fait 90 % des vues et 100 % des abonnés gagnés : c'est lui qu'on optimise. YouTube (4 vues pour 11 Shorts) et Instagram (0 abonné gagné) suivent sans effort supplémentaire.
+## État de l'équipe (14/12)
+
+- ✍️ Rédacteur en chef : **en panne 2 dimanches de suite** (06/12 et 13/12 : la tâche se déclenche mais aucune exécution n'est enregistrée, aucun commit). Résultat : 0 post dans social/index.json après le 10/12.
+- 📣 Publication : tourne (13/12 OK), mais n'a rien à programmer. **Buffer : 0 post programmé sur les 7 prochains jours (0 créneau sur 14).**
+- 🎬 Monteur (13/12), 💬 Community manager (13/12 21:41), 📊 Analyste (12/12) : OK.
+- Buffer, erreurs : 4 Reels Instagram en erreur « média » (07/12 → 10/12 ; déjà comptés par l'Analyste). Les fichiers refusés ont exactement les mêmes réglages que ceux qui passent (H.264 High, 1080×1920, 30 i/s, AAC 44,1 kHz, ~0,9 Mb/s) : ce n'est pas l'export, c'est Buffer/Instagram. Règle : une seule relance à +20 min, puis on laisse.
 
 ## Les 3 priorités
 
-1. **Zéro créneau perdu.** Le 01/12 n'est jamais sorti (2 sujets), 2 Reels Instagram sont en erreur « média » (03/12 et 06/12, alors que les fichiers ont les mêmes réglages que ceux qui passent), et le Rédacteur n'a rien écrit le 06/12 : il n'y a plus aucun post après le 10/12. Cible : 14 créneaux sur 14, chacun sur les 3 réseaux.
-2. **Moins de quiz, plus d'« entretien » et de cas chiffrés.** Vues TikTok moyennes : entretien 323, cas chiffrés 271, quiz 203 (temps regardé des quiz 1,8 à 2,9 s). L'actualité fiscale avec « tague quelqu'un » fait les partages (« Freelance 1 % » : 2 partages sur 3, 7,6 s regardées). Les quiz passent à 1 par semaine maximum, toujours le soir.
-3. **Salaire 2027 et SMIG, en arabe/darija, pour Google.** La page /ar/blog/loi-de-finances-2027-salaire-net/ est en position 2 à 10 sur ses requêtes (100 impressions) ; « الحد الادنى للاجور في المغرب 2026 » clique en position 2. Outil du site à pousser cette semaine : **salaire net 2027** (projet de loi de finances 2027 : adopté par la Chambre des conseillers le 03/12, en deuxième lecture, non publié au BO → toujours « projet, sous réserve du vote »), puis **SMIG 2026**.
+1. **Rétablir le stock : 14 créneaux sur 14 du 15/12 au 21/12.** Chaque jour sans post coûte ~530 vues de rythme. Le Responsable publication sait monter lui-même la vidéo parlée si le Monteur n'est pas passé : il suffit que le Rédacteur écrive.
+2. **Série « Le fisc ne reconnaît pas… » à 14:00, et fin des listes « 5 … ».** Vues TikTok moyennes : cas chiffrés 1 103 (350 sans la voiture), quiz 298, listes « 5 … » 247, mémos 238. « La voiture de tourisme » : 2 610 vues TikTok, 16 partages sur 17, 10,7 s regardées (2,5× la moyenne), +8 abonnés TikTok le lendemain.
+3. **Arabe/darija pour Google : SMIG et salaire net 2027.** Requête « السميك في المغرب 2027 القطاع الخاص » : 82 impressions, position 6,8, 0 clic. Outil du site à pousser : **salaire net 2027** (/ar/blog/loi-de-finances-2027-salaire-net/), en vérifiant d'abord le statut de la loi de finances 2027 (votée ? publiée au BO ?) ; tant qu'elle n'est pas publiée : « projet, sous réserve du vote ».
 
-## Changements faits ce matin
-
-- **Horaires** (studio.json) : Buffer publiait à l'heure UTC, donc « 13:00 » sortait à 14 h et « 20:00 » à 21 h à Casablanca. Les créneaux s'appellent désormais **14:00** (on garde le créneau gagnant : 279 vues TikTok en moyenne contre 216) et **20:00** (vrai 20 h, à tester). Tous les posts à venir notés « 13:00 » passent à « 14:00 ».
-- **08/12** : « 5 erreurs en analyse financière » (n°27) passe à 14:00 et « Quiz prorata » (n°15) à 20:00.
-- **Rattrapage du 01/12** (jamais publiés, format entretien) : « Les 5 ratios du banquier » (n°9) le 09/12 à 20:00, « Les 5 états de synthèse » (n°20) le 10/12 à 20:00.
+Horaires : **inchangés** (14:00 et 20:00, studio.json non modifié). Hors post viral, 14:00 fait 267 vues TikTok et 20:00 en fait 266 : aucune raison chiffrée de bouger. Voix : siwis (elevenlabs jamais testé, pas cette semaine : le stock passe avant).
 
 ## Consignes par agent
 
-- ✍️ **Rédacteur en chef** : remplir d'abord les créneaux vides à partir du 11/12 (dossier social/<date>-14h pour 14:00) avec ce mix de 10 : 3 entretien / « 5 erreurs », 3 cas chiffrés dont 1 actualité fiscale qui finit par « Tague un collègue qui… », 2 outil (salaire net 2027 en projet de loi, SMIG 2026), 1 quiz (20:00 seulement, chiffre et question sur la couverture, sans écran-titre), 1 Short en darija sur « السميك و الصالير فـ 2027 » le 11/12 à 14:00 (texte et légende en darija, lien de la page arabe en bio) ; couverture = un chiffre choc ; jamais de demande de salaire.
-- 🎬 **Monteur vidéo** : la 1re phrase dit le chiffre choc (pas de « Bonjour », pas de titre lu), 25 à 35 s au total (temps moyen regardé : 4,5 s) ; pour le post en darija, essaie une voix arabe (ElevenLabs via vidIQ, sinon Piper ar_JO-kareem) et, si rien ne passe, garde siwis en français et signale-le.
-- 📣 **Responsable publication** : dueAt = `<date>T<time>:00+01:00` (heure de Casablanca), **jamais** le décalage +00:00 renvoyé par Buffer ; si un post Instagram revient en erreur « média », recrée-le une fois à maintenant + 20 min avec la même vidéo ; signale tout créneau sans post.
-- 💬 **Community manager** : réponds en priorité sous les posts entretien et cas chiffrés, et termine chaque réponse par une question ouverte sur le sujet (jamais sur la personne ni son salaire) pour faire durer la discussion.
-- 📊 **Analyste** : vérifie l'heure réelle de publication (sentAt en heure de Casablanca), compte les sujets sortis sur les 3 réseaux (/14) et mesure les 3 tests ci-dessous à 48 h.
+- ✍️ **Rédacteur en chef** : dès ta prochaine exécution, remplis les créneaux à partir de demain avec ce mix de 10 : 4 cas chiffrés « Le fisc ne reconnaît pas… » à 14:00 (n°1 : voiture en leasing/LLD, puis d'autres charges plafonnées ou réintégrées vérifiées dans le CGI 2026, ex. paiements en espèces, cadeaux publicitaires ; couverture = prix d'achat → montant reconnu → coût annuel en MAD ; légende « Tague un entrepreneur qui… »), 3 quiz d'une slide à 20:00, 1 Short en darija sur le SMIG / salaire net 2027 (statut de la loi vérifié), 1 « 1 chiffre, 1 piège », 1 outil (salaire net 2027 ou vérification de fiche de paie) ; **plus aucune liste « 5 … »**.
+- 🎬 **Monteur vidéo** : cas chiffrés de 30 à 40 s, quiz de 20 s maximum ; la 1re phrase dit le montant (« Quatre cent mille dirhams de voiture… »), jamais de titre lu.
+- 📣 **Responsable publication** : programme aussi les posts d'aujourd'hui encore à venir dès qu'ils apparaissent ; si le Monteur n'est pas passé, monte la vidéo toi-même (siwis) ; Instagram « média » : une relance à +20 min, pas plus ; « STOCK VIDE » en première ligne de ton rapport tant qu'il l'est.
+- 💬 **Community manager** : priorité aux commentaires sous les cas chiffrés ; termine par une question ouverte sur le sujet (jamais sur la personne, son salaire ou ses chiffres).
+- 📊 **Analyste** : compte les créneaux publiés (/14) et les jours sans post ; mesure les 3 tests ci-dessous à 48 h ; pour chaque post, partages et temps moyen regardé TikTok.
 
 ## Ce qu'on teste cette semaine (et comment on saura)
 
-| Test | Mesure à 48 h (TikTok) | Ça marche si |
+| Test | Mesure à 48 h | Ça marche si |
 |---|---|---|
-| Vrai 20 h au lieu de 21 h | Vues moyennes des posts de 20:00 | ≥ 250 (référence 21 h : 216) |
-| Rattrapage format entretien (n°9, n°20) | Vues de chacun | ≥ 300 (référence entretien : 323) |
-| Short en darija salaire 2027 (11/12, 14:00) | Vues + clics Google sur la page arabe 2027 sur 7 jours | Vues ≥ 279 (moyenne 14 h) et ≥ 3 clics sur la page |
+| Série « Le fisc ne reconnaît pas… » (14:00) | Vues et partages TikTok par post | ≥ 600 vues et ≥ 3 partages (référence cas chiffrés hors viral : 350 vues, 0 partage) |
+| Quiz courts (≤ 20 s) à 20:00 | Vues TikTok + vues YouTube | Moyenne ≥ 300 sur TikTok (référence 266) et ≥ 50 vues YouTube sur au moins 2 Shorts |
+| Short en darija SMIG / salaire 2027 | Vues TikTok à 48 h + clics Google de la page arabe sur 7 jours | ≥ 267 vues et ≥ 3 clics, CTR > 0 sur « السميك في المغرب 2027 القطاع الخاص » |
 
-Garde-fou : le créneau 14:00 ne change pas d'heure réelle, il sert de référence.
+Si le stock n'est pas rétabli, aucun de ces tests n'est mesurable : le seul indicateur de la semaine devient « créneaux publiés / 14 ».
+
+## Hors équipe (en attente)
+
+- Site : mettre « السميك في المغرب 2027 القطاع الخاص » en tête du `<title>` et de la meta description de /ar/blog/loi-de-finances-2027-salaire-net/ (82 impressions, 0 clic). Aucun agent n'édite le site : à faire lors d'une prochaine session site.
