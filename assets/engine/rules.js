@@ -138,9 +138,9 @@
       note: 'Verified 08/12/2026. Paternal-orphan supplement 100 DH (3 children max), disability supplement 100 DH, birth grant 2,000 / 1,000 DH, school-start grant 200 / 300 DH per child each September.'
     },
     'decret-asd-2027': {
-      title: 'Projet de décret n° 2.26.838 (approuvé en Conseil de gouvernement le 12/11/2026) — minimum de l’aide sociale directe porté de 500 à 600 DH au 1er janvier 2027, puis hausses jusqu’à 1 000 DH en 2031',
+      title: 'Décret n° 2.26.838 du 25/11/2026 modifiant le décret n° 2.23.1067 (Bulletin officiel n° 7567 du 07/12/2026) — minimum de l’aide sociale directe porté de 500 à 600 DH au 1er janvier 2027',
       url: 'https://www.maroc.ma',
-      note: 'Not published in the Bulletin officiel as of 08/12/2026.'
+      note: 'Published in the Bulletin officiel no. 7567 (07/12/2026). Checked 15/12/2026.'
     },
     'cnss-rates': {
       title: 'CNSS — taux de cotisation (prestations sociales 4,48 % salarié plafonné à 6 000 MAD, dont IPE 0,19 %; AMO 2,26 % sans plafond)',
@@ -304,11 +304,11 @@
   };
 
   /* Direct social aid (law 58.23, decree 2.23.1067 as amended). Monthly amounts per child, ranks 1-3 / 4-6, 2026 column.
-     2027: draft decree 2.26.838 (approved 12/11/2026, not yet published) raises the household minimum to 600 MAD. */
+     2027: decree 2.26.838 (BO 7567, 07/12/2026) raises the household minimum to 600 MAD. */
   const DIRECT_AID = {
     2026: { status: 'official', minimum: 500, child: { young: [300, 36], schooled: [300, 36], notSchooled: [200, 24] }, orphanSupplement: 100, orphanMax: 3,
       disabledSupplement: 100, maxChildren: 6, birth: [2000, 1000], schoolStart: { primary: 200, secondary: 300 }, sources: ['decret-asd'] },
-    2027: { status: 'draft', minimum: 600, child: { young: [300, 36], schooled: [300, 36], notSchooled: [200, 24] }, orphanSupplement: 100, orphanMax: 3,
+    2027: { status: 'official', minimum: 600, child: { young: [300, 36], schooled: [300, 36], notSchooled: [200, 24] }, orphanSupplement: 100, orphanMax: 3,
       disabledSupplement: 100, maxChildren: 6, birth: [2000, 1000], schoolStart: { primary: 200, secondary: 300 }, sources: ['decret-asd', 'decret-asd-2027'] }
   };
 
