@@ -23,7 +23,21 @@
     }
   } catch (e) { /* storage blocked: tracking simply degrades */ }
 
+  // Calculators run once on load with their default amount, which used to send 'calc_used' on every page view.
+  // Hold that event until the visitor actually changes a value or presses a button in the page content.
+  let interacted = false, pending = null;
+  const onUse = function (e) {
+    if (interacted || !e.isTrusted) return;
+    const t = e.target;
+    if (!t || !t.closest || t.closest('header, nav, footer, #srch-q, [type=search]')) return;
+    if (e.type === 'click' && !t.closest('main button, main [role=button]')) return;
+    interacted = true;
+    if (pending) { const p = pending; pending = null; window.mqTrack(p[0], p[1]); }
+  };
+  ['input', 'change', 'click'].forEach(function (ev) { document.addEventListener(ev, onUse, true); });
+
   window.mqTrack = function (name, props) {
+    if (name === 'calc_used' && !interacted) { pending = [name, props]; return; }
     props = Object.assign({ page: location.pathname, lang: document.documentElement.lang }, props || {});
     try { const u = JSON.parse(sessionStorage.getItem('mq-utm') || 'null'); if (u) props.utm = u.s + '/' + u.c; } catch (e) {}
     if (debug) console.log('[mqTrack]', name, props);
