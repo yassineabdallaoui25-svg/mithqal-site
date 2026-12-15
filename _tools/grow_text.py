@@ -379,6 +379,15 @@ TOOLS.append(('loan', '/home-loan/', '⌂'))
 TOOL_TXT['fr']['loan'] = ('Simulateur de crédit immobilier', 'Mensualité, capacité d’emprunt, frais d’achat et aide au logement.')
 TOOL_TXT['en']['loan'] = ('Home loan calculator', 'Monthly payment, borrowing capacity, buying costs and housing aid.')
 TOOL_TXT['ar']['loan'] = ('محاكي القرض العقاري', 'القسط الشهري وقدرة الاقتراض ومصاريف الشراء ودعم السكن.')
+# vehicle tax (vignette) and tax on rental income (content lot 6, 15/12/2026)
+TOOLS.append(('vtax', '/vehicle-tax/', '◈'))
+TOOL_TXT['fr']['vtax'] = ('Vignette 2027', 'Tarif selon les chevaux et le carburant, pénalités de retard.')
+TOOL_TXT['en']['vtax'] = ('Vehicle tax (vignette) 2027', 'Rate by horsepower and fuel, late penalties.')
+TOOL_TXT['ar']['vtax'] = ('لافينييت 2027', 'التعريفة حسب القوة الجبائية والوقود، وغرامات التأخير.')
+TOOLS.append(('rtax', '/rental-income-tax/', '⌂'))
+TOOL_TXT['fr']['rtax'] = ('Impôt sur les loyers', 'IR sur tes revenus fonciers, avec ton salaire, en 2026 et 2027.')
+TOOL_TXT['en']['rtax'] = ('Tax on rental income', 'Income tax on your rent, with your salary, in 2026 and 2027.')
+TOOL_TXT['ar']['rtax'] = ('الضريبة على الكراء', 'الضريبة على دخولك العقارية مع راتبك، في 2026 و2027.')
 
 WHERE = {
     'fr': {'title': 'Sur 100 DH payés par ton employeur', 'net': 'Pour toi (net)', 'cnss': 'CNSS', 'ir': 'Impôt (IR)', 'amo': 'AMO', 'emp': 'Charges patronales', 'aria': 'Répartition de 100 DH de coût employeur'},

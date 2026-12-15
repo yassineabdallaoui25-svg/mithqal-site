@@ -29,5 +29,6 @@ end of contract, direct social aid), then the "keep reading" guide cards on ever
     node _tools/lot2_numbers.js > /tmp/mq_lot2.json && python3 _tools/lot2.py /tmp/mq_numbers.json /tmp/mq_lot2.json
     node _tools/lot3_numbers.js > /tmp/mq_lot3.json && python3 _tools/lot3.py /tmp/mq_numbers.json /tmp/mq_lot3.json
     python3 _tools/reads.py /tmp/mq_lot1.json /tmp/mq_lot2.json /tmp/mq_lot3.json
+    node _tools/lot6_numbers.js > /tmp/mq_lot6.json && python3 _tools/lot6.py /tmp/mq_numbers.json /tmp/mq_lot6.json   # vignette + rental income tax
     python3 _tools/blog_guides.py   # « Guides pratiques » list on the blog index
     python3 _tools/og.py --missing && python3 _tools/build_search.py
