@@ -66,9 +66,9 @@ def cards():
             'en': (pc(b8['kept'], 'en'), 'of a one-month bonus is kept net', 'Year-end bonus and 13th month: the net amount'),
             'ar': (pc(b8['kept'], 'ar'), 'من منحة شهر تبقى صافية', 'منحة نهاية السنة والشهر 13: حساب الصافي')}),
         ('/income-tax-scale/', 'scale', {
-            'fr': ('0 → 37 %', 'les tranches de l’IR 2026', 'Barème de l’IR 2026 et projet 2027, mois par mois'),
+            'fr': ('0 → 37 %', 'les tranches de l’IR 2026', 'Barème de l’IR 2026 et 2027, mois par mois'),
             'en': ('0 → 37%', 'the 2026 income tax brackets', 'Income tax scale 2026 and the 2027 bill, monthly'),
-            'ar': ('0 ← 37٪', 'أشطر الضريبة على الدخل 2026', 'جدول الضريبة على الدخل 2026 ومشروع 2027 شهريًا')}),
+            'ar': ('0 ← 37٪', 'أشطر الضريبة على الدخل 2026', 'جدول الضريبة على الدخل 2026 و2027 شهريًا')}),
         ('/seniority-bonus/', 'clock', {
             'fr': ('+' + money(s5['netGain'], 'fr'), 'net en plus après 5 ans (8 000 DH)', 'Prime d’ancienneté : de 5 % à 25 %, calculée en net'),
             'en': ('+' + money(s5['netGain'], 'en'), 'extra net after 5 years (MAD 8,000)', 'Seniority bonus: 5% to 25%, worked out net'),

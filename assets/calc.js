@@ -18,7 +18,9 @@
   if (q.get('m') === 'net') $('input[name=mode][value=net]').checked = true;
   if (+q.get('b') > 0) $('#amount').value = +q.get('b');
   if (q.get('d') !== null && +q.get('d') >= 0) $('#dependants').value = Math.min(6, +q.get('d') | 0);
-  if (q.get('y') === '2027') $('#year').value = '2027';
+  // from 1 January 2027 (Morocco time) the 2027 Finance Law is the one in force: open on 2027 unless the link asks for 2026
+  const y27 = Date.now() >= Date.UTC(2026, 11, 31, 23, 0, 0);
+  if (q.get('y') === '2027' || (q.get('y') !== '2026' && y27 && $('#year option[value="2027"]'))) $('#year').value = '2027';
   const URLX = { pr: '#x-bonus', pa: '#x-panier', j: '#x-days', tr: '#x-transport', re: '#x-repr' };
   let hasExtras = false;
   Object.entries(URLX).forEach(([k, sel]) => { if ($(sel) && q.get(k) !== null && +q.get(k) >= 0) { $(sel).value = +q.get(k); if (k !== 'j' && +q.get(k) > 0) hasExtras = true; } });

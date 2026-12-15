@@ -19,7 +19,7 @@
   /* Social contributions (employee share, private sector, CNSS regime).
      4.48% = short- and long-term social benefits incl. the 0.19% job-loss allowance (IPE) since 1 Dec 2014,
      on gross capped at 6,000 MAD/month. AMO 2.26% on total gross, no ceiling.
-     Unchanged since 2024; no change announced in LF 2026 or PLF 2027. */
+     Unchanged since 2024; no change in LF 2026 or LF 2027. */
   const SOCIAL_CNSS_PRIVATE = {
     cnss: {
       employeeRate: 0.0448, monthlyCeiling: 6000,
@@ -53,9 +53,9 @@
       note: 'Family-charge reduction raised from 500 to 600 MAD per dependant, cap 3,600 MAD (6 persons).'
     },
     'plf-2027': {
-      title: 'Projet de loi de finances n° 60.26 pour 2027 — adopted by the Chambre des représentants (14/11/2026) and by the Chambre des conseillers (03/12/2026), back to the Chambre des représentants for a second reading',
+      title: 'Loi de finances n° 60-26 pour 2027 — dahir n° 1-26-95 du 10/12/2026, Bulletin officiel n° 7568 bis du 11/12/2026',
       url: 'https://www.finances.gov.ma',
-      note: 'Exempt band 60,000 MAD; 10/20/34/37 %; flat 45 % professional expenses capped at 35,000 MAD; family-charge reduction 700 MAD per dependant, cap 4,200 MAD (amendment of the Chambre des conseillers). Not promulgated. Checked 05/12/2026.'
+      note: 'Exempt band 60,000 MAD; 10/20/34/37 %; flat 45 % professional expenses capped at 35,000 MAD; family-charge reduction 700 MAD per dependant, cap 4,200 MAD . In force from 01/01/2027. Checked 15/12/2026.'
     },
     'cnss-pension': {
       title: 'CNSS — Pension de vieillesse (régime général): 50 % à 3 240 jours, +1 point par 216 jours, max. 70 %; salaire de référence = moyenne des 96 derniers mois déclarés, plafonné à 6 000 MAD; minimum 1 000 MAD',
@@ -123,9 +123,9 @@
       note: 'Verified 08/12/2026.'
     },
     'plf-2027-ae': {
-      title: 'Projet de loi de finances 60.26 pour 2027 — amendement à l’article 42 adopté par la Chambre des représentants: seuil par client porté à 100 000 DH, taux de la retenue ramené à 20 %',
+      title: 'Loi de finances n° 60-26 pour 2027 (BO n° 7568 bis du 11/12/2026) — seuil par client porté à 100 000 DH, taux de la retenue ramené à 20 %',
       url: 'https://www.finances.gov.ma',
-      note: 'Presented by the minister to the Chambre des conseillers (Nov 2026). Not promulgated as of 08/12/2026.'
+      note: 'Applies to payments from 01/01/2027. Checked 15/12/2026.'
     },
     'decret-af': {
       title: 'Décret n° 2.08.358 (9 juillet 2008) modifié — allocations familiales CNSS: 300 DH par mois pour chacun des 3 premiers enfants, 100 DH pour les 4e à 6e (décret n° 2.23.715 adopté le 23/10/2025, effet au 1/1/2023)',
@@ -183,14 +183,14 @@
       }
     },
     2027: {
-      id: 'MA-2027.0-PLF',
+      id: 'MA-2027.1-LF',
       year: 2027,
-      status: 'draft',
+      status: 'official',
       // where the bill stands; update as it moves. stage keys: tabled, first-reading, second-reading, promulgated
-      legislative: { bill: '60.26', stage: 'second-reading', date: '2026-12-03' },
+      legislative: { bill: '60.26', stage: 'promulgated', date: '2026-12-11' },
       effectiveFrom: '2027-01-01',
       effectiveTo: '2027-12-31',
-      verifiedOn: '2026-12-05',
+      verifiedOn: '2026-12-15',
       sector: { private: SOCIAL_CNSS_PRIVATE },
       // SMIG 2027 not yet decreed: 2026 value carried forward (the draft only changes income tax).
       allowances: {
@@ -210,7 +210,7 @@
         professionalExpenses: [
           { grossUpTo: null, rate: 0.45, annualCap: 35000 }
         ],
-        // Amendment adopted by the Chambre des conseillers (Dec 2026): 700 MAD per dependant, cap 4,200 MAD (6 persons).
+        // LF 2027 (art. 74-I): 700 MAD per dependant, cap 4,200 MAD (6 persons).
         familyReduction: { perDependantAnnual: 700, maxDependants: 6 },
         sources: ['plf-2027', 'cgi-2026']
       }
@@ -278,7 +278,7 @@
   };
 
   /* Auto-entrepreneur (CGI art. 42 bis, 42 ter, 73-III; withholding on services billed to one client art. 73-II-G-8°).
-     Rates apply to turnover collected. 2027: finance bill 60.26 amendment (threshold 100,000, rate 20 %), not promulgated. */
+     Rates apply to turnover collected. 2027: Finance Law 60-26 (threshold 100,000, rate 20 %), payments from 01/01/2027. */
   const AUTO_ENTREPRENEUR = {
     2026: {
       status: 'official', verifiedOn: '2026-12-08',
@@ -287,7 +287,7 @@
       sources: ['cgi-ae', 'lf-2023-ae']
     },
     2027: {
-      status: 'draft', verifiedOn: '2026-12-08',
+      status: 'official', verifiedOn: '2026-12-15',
       activities: { trade: { rate: 0.005, cap: 500000 }, services: { rate: 0.01, cap: 200000 } },
       oneClient: { threshold: 100000, rate: 0.20, servicesOnly: true },
       sources: ['cgi-ae', 'plf-2027-ae']
