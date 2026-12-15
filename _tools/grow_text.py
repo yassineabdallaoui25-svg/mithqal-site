@@ -374,6 +374,11 @@ TOOLS.insert(1, ('payslip', '/tools/payslip-check/', '✓'))
 TOOL_TXT['fr']['payslip'] = ('Vérifier ma fiche de paie', 'CNSS, AMO, IR et net : chaque ligne contrôlée.')
 TOOL_TXT['en']['payslip'] = ('Check my payslip', 'CNSS, AMO, income tax and net pay, line by line.')
 TOOL_TXT['ar']['payslip'] = ('تحقق من ورقة أجرك', 'الضمان الاجتماعي والتأمين عن المرض والضريبة والصافي، سطرًا بسطر.')
+# home loan simulator (content lot 4, 15/12/2026)
+TOOLS.append(('loan', '/home-loan/', '⌂'))
+TOOL_TXT['fr']['loan'] = ('Simulateur de crédit immobilier', 'Mensualité, capacité d’emprunt, frais d’achat et aide au logement.')
+TOOL_TXT['en']['loan'] = ('Home loan calculator', 'Monthly payment, borrowing capacity, buying costs and housing aid.')
+TOOL_TXT['ar']['loan'] = ('محاكي القرض العقاري', 'القسط الشهري وقدرة الاقتراض ومصاريف الشراء ودعم السكن.')
 
 WHERE = {
     'fr': {'title': 'Sur 100 DH payés par ton employeur', 'net': 'Pour toi (net)', 'cnss': 'CNSS', 'ir': 'Impôt (IR)', 'amo': 'AMO', 'emp': 'Charges patronales', 'aria': 'Répartition de 100 DH de coût employeur'},
