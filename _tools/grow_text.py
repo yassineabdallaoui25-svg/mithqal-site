@@ -388,6 +388,15 @@ TOOLS.append(('rtax', '/rental-income-tax/', '⌂'))
 TOOL_TXT['fr']['rtax'] = ('Impôt sur les loyers', 'IR sur tes revenus fonciers, avec ton salaire, en 2026 et 2027.')
 TOOL_TXT['en']['rtax'] = ('Tax on rental income', 'Income tax on your rent, with your salary, in 2026 and 2027.')
 TOOL_TXT['ar']['rtax'] = ('الضريبة على الكراء', 'الضريبة على دخولك العقارية مع راتبك، في 2026 و2027.')
+# tax on the sale of a property and VAT calculator (content lot 7, 15/12/2026)
+TOOLS.append(('ptax', '/property-sale-tax/', '⌂'))
+TOOL_TXT['fr']['ptax'] = ('Impôt sur la vente d’un bien', 'Profit foncier : 20 % du profit ou 3 % du prix, exonérations.')
+TOOL_TXT['en']['ptax'] = ('Tax on selling a property', 'Property gain: 20% of the gain or 3% of the price, exemptions.')
+TOOL_TXT['ar']['ptax'] = ('الضريبة على بيع عقار', 'الربح العقاري: 20٪ من الربح أو 3٪ من الثمن، والإعفاءات.')
+TOOLS.append(('vatc', '/vat-calculator/', '%'))
+TOOL_TXT['fr']['vatc'] = ('Calcul de la TVA', 'HT en TTC et TTC en HT, à 20 % et 10 %.')
+TOOL_TXT['en']['vatc'] = ('VAT calculator', 'Before tax to tax-inclusive and back, at 20% and 10%.')
+TOOL_TXT['ar']['vatc'] = ('حساب الضريبة على القيمة المضافة', 'من دون ضريبة إلى مع الضريبة والعكس، بسعر 20٪ و10٪.')
 
 WHERE = {
     'fr': {'title': 'Sur 100 DH payés par ton employeur', 'net': 'Pour toi (net)', 'cnss': 'CNSS', 'ir': 'Impôt (IR)', 'amo': 'AMO', 'emp': 'Charges patronales', 'aria': 'Répartition de 100 DH de coût employeur'},

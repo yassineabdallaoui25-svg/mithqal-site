@@ -5,7 +5,7 @@ Idempotent (between <!--mq-guides--> markers). Run after any guide page changes:
 import html
 import re
 
-GUIDES = ['vehicle-tax', 'rental-income-tax', 'net-salary', 'income-tax-scale', 'year-end-bonus', 'smig-2026', 'seniority-bonus', 'paid-leave',
+GUIDES = ['vehicle-tax', 'rental-income-tax', 'property-sale-tax', 'vat-calculator', 'net-salary', 'income-tax-scale', 'year-end-bonus', 'smig-2026', 'seniority-bonus', 'paid-leave',
           'end-of-contract', 'family-allowances', 'cnss-retirement', 'direct-social-aid', 'auto-entrepreneur', 'home-loan']
 TXT = {
     'fr': ('Guides pratiques', 'Les règles qui font ta fiche de paie et tes droits, avec un calculateur sur chaque page.', 'Guide'),
