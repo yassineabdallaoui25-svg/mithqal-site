@@ -209,9 +209,11 @@
     if (!isNum(targetNetMonthly) || targetNetMonthly <= 0) return { ok: false, errors: [{ field: 'targetNetMonthly', code: 'REQUIRED' }] };
     const base = Object.assign({}, otherInput || {});
     const netAt = g => { const r = calculate(Object.assign({}, base, { grossMonthly: g })); if (!r.ok) throw r; return r };
+    // a gross below the supplementary pension is invalid: start the search above it
+    const floor = Math.max(0, (Number(base.retirementMonthly) || 0) - (Number(base.taxableAllowancesMonthly) || 0));
     let probe;
-    try { probe = netAt(1) } catch (r) { return r }
-    let lo = 0, hi = Math.max(1000, targetNetMonthly * 2);
+    try { probe = netAt(Math.max(1, floor)) } catch (r) { return r }
+    let lo = floor, hi = Math.max(1000, floor * 2, targetNetMonthly * 2);
     while (netAt(hi).net.monthly < targetNetMonthly) { lo = hi; hi *= 2; if (hi > MAX_MONTHLY) return { ok: false, errors: [{ field: 'targetNetMonthly', code: 'TOO_LARGE' }] } }
     for (let i = 0; i < 80 && hi - lo > 0.001; i++) {
       const mid = (lo + hi) / 2;
@@ -219,7 +221,7 @@
     }
     // smallest gross in centimes that reaches the target
     let gross = Math.ceil(hi * 100) / 100;
-    while (gross > 0.01 && netAt(round2(gross - 0.01)).net.monthly >= targetNetMonthly) gross = round2(gross - 0.01);
+    while (gross - 0.01 >= Math.max(0.01, floor) && netAt(round2(gross - 0.01)).net.monthly >= targetNetMonthly) gross = round2(gross - 0.01);
     const result = netAt(gross);
     const diff = round2(result.net.monthly - targetNetMonthly);
     return Object.assign({ ok: true, mode: 'netToGross', targetNetMonthly, grossMonthly: gross, difference: diff,

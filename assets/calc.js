@@ -18,6 +18,8 @@
   if (q.get('m') === 'net') $('input[name=mode][value=net]').checked = true;
   if (+q.get('b') > 0) $('#amount').value = +q.get('b');
   if (q.get('d') !== null && +q.get('d') >= 0) $('#dependants').value = Math.min(6, +q.get('d') | 0);
+  if ($('#x-ins') && +q.get('mu') > 0) { $('#x-ins').value = +q.get('mu'); if (q.get('muu') === 'dh') $('#x-ins-u').value = 'dh'; }
+  if ($('#x-cimr') && +q.get('ci') > 0) $('#x-cimr').value = +q.get('ci');
   if ($('#x-raise') && +q.get('au') > 0) $('#x-raise').value = +q.get('au');
   if ($('#x-raise-u') && q.get('auu') === 'dh') $('#x-raise-u').value = 'dh';
   if ($('#seniority') && q.get('an') && $('#seniority option[value="' + (+q.get('an')) + '"]')) $('#seniority').value = String(+q.get('an'));
@@ -46,12 +48,19 @@
       transportZone: $('#x-zone') ? $('#x-zone').value : 'urban',
       representationMonthly: num('#x-repr')
     };
-    const anyExtra = extras.taxableAllowancesMonthly + extras.panierMonthly + extras.transportMonthly + extras.representationMonthly > 0 || seniorityYears > 0;
+    const anyExtra = extras.taxableAllowancesMonthly + extras.panierMonthly + extras.transportMonthly + extras.representationMonthly + num('#x-ins') + num('#x-cimr') > 0 || seniorityYears > 0;
     $('#amount-label').textContent = mode === 'net' ? L.amountNet : (seniorityYears > 0 && L.amountGrossSen ? L.amountGrossSen : L.amountGross);
     const out = $('#result');
     if (!(amount > 0)) { out.innerHTML = ''; return; }
 
-    const common = Object.assign({ dependants, year, seniorityYears }, extras);
+    // top-up health insurance (% of gross or DH a month) and supplementary pension (DH a month): deductible before income tax
+    const insVal = num('#x-ins'), insDh = $('#x-ins-u') && $('#x-ins-u').value === 'dh', cimr = num('#x-cimr');
+    const common = Object.assign({ dependants, year, seniorityYears, retirementMonthly: cimr, insuranceRate: insDh ? 0 : Math.min(20, insVal) }, extras);
+    if (insDh && insVal > 0) { // convert DH into a share of the gross the engine works with
+      const p0 = mode === 'net' ? S.grossFromNet(amount, common) : { ok: true, result: S.calculate(Object.assign({ grossMonthly: amount }, common)) };
+      const g0 = p0.ok && p0.result.ok ? p0.result.gross.monthly : 0;
+      if (g0 > 0) common.insuranceRate = Math.min(20, insVal / g0 * 100);
+    }
     let r, note = '';
     if (mode === 'net') {
       const g = S.grossFromNet(amount, common);
@@ -155,11 +164,15 @@
       rows.push(line(L2.taxableGross || L.gross, g, '', fill(F.gross, {}), '', 'ps-sub'));
       rows.push(line(L.lines.cnss, d.cnss, '− ', fill(F.cnss, { r: p2.format(dd.cnss.rate), b: dh(dd.cnss.base) }), fill(F.baseL, { b: dh(dd.cnss.base), r: p2.format(dd.cnss.rate) })));
       rows.push(line(L.lines.amo, d.amo, '− ', fill(F.amo, { r: p2.format(dd.amo.rate), b: dh(dd.amo.base) }), fill(F.baseL, { b: dh(dd.amo.base), r: p2.format(dd.amo.rate) })));
+      const I = L2.ins || {};
+      if (dd.insurance) rows.push(line(I.lIns, dd.insurance.monthly, '− ', fill(I.eIns, {}), fill(F.baseL, { b: dh(dd.insurance.base), r: p2.format(dd.insurance.rate) })));
+      if (dd.retirement) rows.push(line(I.lCimr, dd.retirement.monthly, '− ', fill(I.eCimr, {})));
       const T = r.tax;
       rows.push(line(L.lines.incomeTax, d.incomeTax, '− ', fill(F.ir, { g: dh(g), fp: dh(S.round2(T.professionalExpensesAnnual / 12)), fr: pct.format(T.professionalExpensesRate), ni: dh(T.netTaxableIncomeMonthly),
-        y: year, m: pct.format(T.marginalRate), fam: dh(T.familyReductionAnnual) }), esc(L.lines.marginal) + ' ' + pct.format(T.marginalRate)));
+        y: year, m: pct.format(T.marginalRate), fam: dh(T.familyReductionAnnual) }).replace(' − AMO =', ' − AMO' + ((dd.insurance || dd.retirement) && (L2.ins || {}).comp ? esc(L2.ins.comp) : '') + ' ='), esc(L.lines.marginal) + ' ' + pct.format(T.marginalRate)));
       if (exempt) rows.push(line(L2.exempt, exempt, '+ ', fill(F.exempt, {})));
-      rows.push(line(netLabel, r.net.monthly, '', fill(F.net, { x: exempt ? esc(F.netx) : '' }), '', 'ps-tot'));
+      const compTxt = (dd.insurance || dd.retirement) && I.comp ? esc(I.comp) : '';
+      rows.push(line(netLabel, r.net.monthly, '', fill(F.net, { x: compTxt + (exempt ? esc(F.netx) : '') }), '', 'ps-tot'));
       fiche = `<div class="ps"><div class="ps-h"><b>${fill(F.title, { y: year })}</b><span>${esc(F.hint)}</span></div>`
         + `<div class="ps-cols"><span>${esc(F.cols[0])}</span><span>${esc(F.cols[1])}</span></div>${rows.join('')}</div>`;
     }
@@ -189,6 +202,8 @@
       const xv = { pr: extras.taxableAllowancesMonthly, pa: extras.panierMonthly, tr: extras.transportMonthly, re: extras.representationMonthly };
       Object.entries(xv).forEach(([k, v]) => v > 0 ? u.searchParams.set(k, v) : u.searchParams.delete(k));
       seniorityYears > 0 ? u.searchParams.set('an', seniorityYears) : u.searchParams.delete('an');
+      insVal > 0 ? u.searchParams.set('mu', insVal) : u.searchParams.delete('mu'); insVal > 0 && insDh ? u.searchParams.set('muu', 'dh') : u.searchParams.delete('muu');
+      cimr > 0 ? u.searchParams.set('ci', cimr) : u.searchParams.delete('ci');
       raiseVal > 0 ? u.searchParams.set('au', raiseVal) : u.searchParams.delete('au');
       raiseVal > 0 && raiseDh ? u.searchParams.set('auu', 'dh') : u.searchParams.delete('auu');
       if (anyExtra) { u.searchParams.set('j', extras.workedDays == null ? 26 : extras.workedDays); extras.transportZone === 'outside' ? u.searchParams.set('tz', 'outside') : u.searchParams.delete('tz'); }

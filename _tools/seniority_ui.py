@@ -19,6 +19,7 @@ T = {
            'line': 'منحة الأقدمية ({p})', 'raise': 'الزيادة المتوقعة بعد سنة (اختياري)', 'units': ('٪', 'درهم في الشهر'), 'next': 'بعد سنة، مع زيادة {p} وقواعد {y}: يصبح أجرك الإجمالي {g} وصافيك {n}، أي {d} إضافية في الشهر ({a} في السنة).', 'bonus': 'منح أخرى خاضعة للضريبة (المردودية، الشهر الثالث عشر…)، بالدرهم في الشهر', 'amount': 'الأجر الأساسي الشهري (درهم)'},
 }
 YEARS = [0, 2, 5, 12, 20, 25]
+INS = {'fr': {'sum': 'Assurance et retraite complémentaires (facultatif)', 'ins': 'Assurance maladie complémentaire (mutuelle), part salarié', 'u': ('% du brut', 'DH par mois'), 'cimr': 'Retraite complémentaire (CIMR), part salarié, DH par mois', 'hint': 'Ces retenues baissent ton net, mais elles se déduisent du revenu imposable : ton IR baisse un peu.', 'lIns': 'Assurance complémentaire (mutuelle)', 'lCimr': 'Retraite complémentaire (CIMR)', 'eIns': 'Ta part de l’assurance maladie complémentaire de groupe. Elle est déduite de ton revenu imposable (article 59 du Code des impôts), ce qui réduit ton IR.', 'eCimr': 'Ta cotisation de retraite complémentaire (CIMR ou autre caisse). Elle est déduite de ton revenu imposable, ce qui réduit ton IR.', 'comp': ' − assurance et retraite complémentaires'}, 'en': {'sum': 'Top-up insurance and pension (optional)', 'ins': 'Top-up health insurance, employee share', 'u': ('% of gross', 'MAD a month'), 'cimr': 'Supplementary pension (CIMR), employee share, MAD a month', 'hint': 'These deductions lower your net pay, but they are deducted from taxable income: your income tax falls a little.', 'lIns': 'Top-up health insurance', 'lCimr': 'Supplementary pension (CIMR)', 'eIns': 'Your share of the group top-up health insurance. It is deducted from your taxable income (tax code article 59), which lowers your income tax.', 'eCimr': 'Your supplementary pension contribution (CIMR or another fund). It is deducted from your taxable income, which lowers your income tax.', 'comp': ' − top-up insurance and pension'}, 'ar': {'sum': 'التأمين والتقاعد التكميليان (اختياري)', 'ins': 'التأمين التكميلي عن المرض، حصة الأجير', 'u': ('٪ من الإجمالي', 'درهم في الشهر'), 'cimr': 'التقاعد التكميلي (CIMR)، حصة الأجير، بالدرهم في الشهر', 'hint': 'تخفض هذه الاقتطاعات صافيك، لكنها تُخصم من الدخل الخاضع للضريبة: تنخفض ضريبتك قليلًا.', 'lIns': 'التأمين التكميلي عن المرض', 'lCimr': 'التقاعد التكميلي (CIMR)', 'eIns': 'حصتك في التأمين التكميلي الجماعي عن المرض. تُخصم من دخلك الخاضع للضريبة (المادة 59 من المدونة العامة للضرائب)، فتنخفض ضريبتك.', 'eCimr': 'اشتراكك في التقاعد التكميلي (CIMR أو صندوق آخر). يُخصم من دخلك الخاضع للضريبة، فتنخفض ضريبتك.', 'comp': ' − التأمين والتقاعد التكميليان'}}
 DEP_OLD = {'fr': '<p>600 DH de réduction d’impôt par an et par personne à charge, dans la limite de 6 personnes.</p>',
            'en': '<p>MAD 600 tax reduction per year per dependant, up to 6 people.</p>',
            'ar': '<p>خصم ضريبي قدره 600 درهم سنويًا عن كل شخص متكفل به، في حدود 6 أشخاص.</p>'}
@@ -43,6 +44,15 @@ for l, t in T.items():
     assert i > 0 and j > i, p
     s = s[:j] + block + s[j:]
     s = s.replace(OLD_BONUS[l], t['bonus'])
+    s = re.sub(r'<!--mq-ins-->[\s\S]*?<!--/mq-ins-->', '', s)
+    I = INS[l]
+    ins = (f'<!--mq-ins--><details class="extras"><summary>{I["sum"]}</summary><div class="form extras-body">'
+           f'<label class="fld"><span>{I["ins"]}</span><span style="display:flex;gap:8px"><input id="x-ins" type="number" inputmode="decimal" min="0" step="0.1" value="" placeholder="0" style="flex:1">'
+           f'<select id="x-ins-u" style="width:auto" aria-label="{I["ins"]}"><option value="pct" selected>{I["u"][0]}</option><option value="dh">{I["u"][1]}</option></select></span></label>'
+           f'<label class="fld"><span>{I["cimr"]}</span><input id="x-cimr" type="number" inputmode="decimal" min="0" step="10" value="" placeholder="0"></label>'
+           f'<p class="fine" style="margin:0">{I["hint"]}</p></div></details><!--/mq-ins-->')
+    k = s.find('</div></details>', s.find('<details class="extras">')) + len('</div></details>')
+    s = s[:k] + ins + s[k:]
     s = s.replace(DEP_OLD[l], DEP_NEW[l])
     # i18n: label of the seniority line in the result
     k = s.find('"lines2": ') + len('"lines2": ')
@@ -50,6 +60,7 @@ for l, t in T.items():
     d['seniority'] = t['line']
     d['nextYear'] = t['next']
     d['fiche'] = FICHE[l]
+    d['ins'] = INS[l]
     s = s[:k] + json.dumps(d, ensure_ascii=False) + s[k + n:]
     m = re.search(r'"amountGross": "[^"]*"', s)
     if m:
