@@ -2,7 +2,8 @@
 """App pages v2 (16/12/2026): /{l}/salary/ and /{l}/budget/ rebuilt as short sales pages (promise, 3 benefits with
 screenshots, trust band, FAQ, one final call to action). Replaces the whole <main> of the 6 pages; the <head>
 (title, meta, JSON-LD) is kept. FAQ answers are kept word for word so they still match the FAQ JSON-LD.
-Idempotent. Run, then grow.py (it re-inserts the install box after the hero), then build_search.py:
+Idempotent. Run, then grow.py (it re-inserts the install box after the hero), then fake_door.py and
+og.py --missing (grow.py resets the PDF test button and share-image tags), then build_search.py:
     python3 _tools/app_pages.py
 """
 import html
