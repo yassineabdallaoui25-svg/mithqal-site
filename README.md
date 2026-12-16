@@ -31,5 +31,6 @@ end of contract, direct social aid), then the "keep reading" guide cards on ever
     python3 _tools/reads.py /tmp/mq_lot1.json /tmp/mq_lot2.json /tmp/mq_lot3.json
     node _tools/lot6_numbers.js > /tmp/mq_lot6.json && python3 _tools/lot6.py /tmp/mq_numbers.json /tmp/mq_lot6.json   # vignette + rental income tax
     node _tools/lot7_numbers.js > /tmp/mq_lot7.json && python3 _tools/lot7.py /tmp/mq_numbers.json /tmp/mq_lot7.json   # property sale tax + VAT
-    python3 _tools/blog_guides.py   # « Guides pratiques » list on the blog index
+    python3 _tools/blog_guides.py
+    python3 _tools/fake_door.py      # « PDF bientôt » demand-test button (salary calculator + home loan); --remove to take it off   # « Guides pratiques » list on the blog index
     python3 _tools/og.py --missing && python3 _tools/build_search.py
