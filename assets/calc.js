@@ -48,16 +48,21 @@
       transportZone: $('#x-zone') ? $('#x-zone').value : 'urban',
       representationMonthly: num('#x-repr')
     };
-    const anyExtra = extras.taxableAllowancesMonthly + extras.panierMonthly + extras.transportMonthly + extras.representationMonthly + num('#x-ins') + num('#x-cimr') > 0 || seniorityYears > 0;
+    const anyExtra = extras.taxableAllowancesMonthly + extras.panierMonthly + extras.transportMonthly + extras.representationMonthly + num('#x-ins') + num('#x-cimr') > 0 || seniorityYears > 0 || (mode !== 'net' && num('#x-raise') > 0);
     $('#amount-label').textContent = mode === 'net' ? L.amountNet : (seniorityYears > 0 && L.amountGrossSen ? L.amountGrossSen : L.amountGross);
     const out = $('#result');
     if (!(amount > 0)) { out.innerHTML = ''; return; }
 
+    // pay rise (PAF): added to the base salary in gross mode, so seniority, CNSS, AMO and IR follow it
+    const raiseVal = num('#x-raise'), raiseDh = $('#x-raise-u') && $('#x-raise-u').value === 'dh';
+    const raisePct = raiseDh ? 0 : Math.min(100, raiseVal);
+    const raiseAmt = mode === 'net' || !(raiseVal > 0) ? 0 : S.round2(raiseDh ? raiseVal : amount * raisePct / 100);
+    const grossIn = S.round2(amount + raiseAmt);
     // top-up health insurance (% of gross or DH a month) and supplementary pension (DH a month): deductible before income tax
     const insVal = num('#x-ins'), insDh = $('#x-ins-u') && $('#x-ins-u').value === 'dh', cimr = num('#x-cimr');
     const common = Object.assign({ dependants, year, seniorityYears, retirementMonthly: cimr, insuranceRate: insDh ? 0 : Math.min(20, insVal) }, extras);
     if (insDh && insVal > 0) { // convert DH into a share of the gross the engine works with
-      const p0 = mode === 'net' ? S.grossFromNet(amount, common) : { ok: true, result: S.calculate(Object.assign({ grossMonthly: amount }, common)) };
+      const p0 = mode === 'net' ? S.grossFromNet(amount, common) : { ok: true, result: S.calculate(Object.assign({ grossMonthly: grossIn }, common)) };
       const g0 = p0.ok && p0.result.ok ? p0.result.gross.monthly : 0;
       if (g0 > 0) common.insuranceRate = Math.min(20, insVal / g0 * 100);
     }
@@ -68,7 +73,7 @@
       r = g.result;
       if (!g.exact) note = `<p class="warn">${esc(L.inexact)} <b class="num">${dh(r.net.monthly)}</b></p>`;
     } else {
-      r = S.calculate(Object.assign({ grossMonthly: amount }, common));
+      r = S.calculate(Object.assign({ grossMonthly: grossIn }, common));
       if (!r.ok) { out.innerHTML = ''; return; }
     }
     const d = Object.fromEntries(r.deductions.map(x => [x.key, x.monthly]));
@@ -90,20 +95,24 @@
     // what the employer pays in total (2026 employer rates: 8.98 % capped at 6 000 DH, 6.40 % + 4.11 % + 1.60 % uncapped)
     const capB = Math.min(g, 6000), charges = S.round2(S.round2(capB * 0.0898) + S.round2(g * 0.064) + S.round2(g * 0.0411) + S.round2(g * 0.016));
     const cost = S.round2(g + exempt + charges);
-    // projection: the same job in a year, with the expected raise added to the gross pay, and next year's rules
-    const raiseVal = num('#x-raise'), raiseDh = $('#x-raise-u') && $('#x-raise-u').value === 'dh';
-    const raisePct = raiseDh ? 0 : Math.min(100, raiseVal);
-    if (raiseVal > 0 && L2.nextYear) {
-      const ny = S.SUPPORTED_YEARS.includes(year + 1) ? year + 1 : year;
-      // a raise in DH is added to the gross as is; a raise in % applies to the whole gross (base and seniority bonus alike)
-      const nx = raiseDh ? { taxableAllowancesMonthly: S.round2(common.taxableAllowancesMonthly + raiseVal) } : { grossMonthly: S.round2(base * (1 + raisePct / 100)),
-        taxableAllowancesMonthly: S.round2(common.taxableAllowancesMonthly * (1 + raisePct / 100)) };
-      const o = S.calculate(Object.assign({}, common, { grossMonthly: base, year: ny }, nx));
+    // with a raise: how much it adds to the net (same year, same rules)
+    if (raiseAmt > 0 && L2.nextYear) {
+      const o = S.calculate(Object.assign({}, common, { grossMonthly: amount }));
+      if (o.ok) {
+        const dm = S.round2(r.net.monthly - o.net.monthly);
+        const pTxt = raiseDh ? dh(raiseVal) : pct.format(raisePct / 100);
+        cmp = `<p class="cmp">${esc(L2.nextYear).replace('{p}', esc(pTxt)).replace('{n}', `<b class="num">${dh(o.net.monthly)}</b>`)
+          .replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>` + cmp;
+      }
+    }
+    // net mode: the base needed today, then what the raise does to it
+    if (mode === 'net' && raiseVal > 0 && L2.nRaise) {
+      const b2 = S.round2(raiseDh ? base + raiseVal : base * (1 + raisePct / 100));
+      const o = S.calculate(Object.assign({}, common, { grossMonthly: b2 }));
       if (o.ok) {
         const dm = S.round2(o.net.monthly - r.net.monthly);
-        const pTxt = raiseDh ? dh(raiseVal) : pct.format(raisePct / 100);
-        cmp += `<p class="cmp">${esc(L2.nextYear).replace('{p}', esc(pTxt)).replace('{y}', ny).replace('{g}', `<b class="num">${dh(o.gross.monthly)}</b>`)
-          .replace('{n}', `<b class="num">${dh(o.net.monthly)}</b>`).replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>`;
+        cmp = `<p class="cmp">${esc(L2.nRaise).replace('{p}', esc(raiseDh ? dh(raiseVal) : pct.format(raisePct / 100))).replace('{s}', `<b class="num">${dh(b2)}</b>`)
+          .replace('{n}', `<b class="num">${dh(o.net.monthly)}</b>`).replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>` + cmp;
       }
     }
     let emp = '';
@@ -131,7 +140,8 @@
     const row = (label, value, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${esc(label)}</td><td class="num">${value}</td></tr>`;
     let top = '';
     if (anyExtra) {
-      top += row(L2.base, dh(base));
+      top += row(L2.base, dh(base - raiseAmt));
+      if (raiseAmt > 0 && L2.lRaise) top += row(L2.lRaise.replace('{p}', raiseDh ? dh(raiseVal) : pct.format(raisePct / 100)), dh(raiseAmt));
       if (r.components.seniorityMonthly) top += row((L2.seniority || '').replace('{p}', pct.format(r.components.seniorityRate)), dh(r.components.seniorityMonthly));
       if (r.components.taxableBonusesMonthly) top += row(L2.bonuses, dh(r.components.taxableBonusesMonthly));
       if (r.components.allowanceExcessMonthly) top += row(L2.excess, dh(r.components.allowanceExcessMonthly));
@@ -157,7 +167,9 @@
       const line = (label, amount, sign, expl, sub, cls) => `<details class="ps-row${cls ? ' ' + cls : ''}"><summary><span class="ps-l">${esc(label)}${sub ? `<small>${sub}</small>` : ''}</span>`
         + `<span class="num ps-a">${sign}${dh(amount)}</span></summary><p>${expl}</p></details>`;
       const c = r.components, rows = [];
-      rows.push(line(L2.base || L.gross, base, '', fill(F.base, {})));
+      const raiseTxt = raiseDh ? dh(raiseVal) : pct.format(raisePct / 100);
+      rows.push(line(L2.base || L.gross, base - raiseAmt, '', fill(F.base, {})));
+      if (raiseAmt > 0 && L2.lRaise) rows.push(line(L2.lRaise.replace('{p}', raiseTxt), raiseAmt, '+ ', fill(L2.eRaise, { b: dh(amount), r: dh(raiseAmt), s: dh(base) })));
       if (c.seniorityMonthly) rows.push(line((L2.seniority || '').replace('{p}', pct.format(c.seniorityRate)), c.seniorityMonthly, '+ ', fill(F.sen, { p: pct.format(c.seniorityRate), b: dh(base) }), fill(F.baseL, { b: dh(base), r: pct.format(c.seniorityRate) })));
       if (c.taxableBonusesMonthly) rows.push(line(L2.bonuses, c.taxableBonusesMonthly, '+ ', fill(F.bonus, {})));
       if (c.allowanceExcessMonthly) rows.push(line(L2.excess, c.allowanceExcessMonthly, '+ ', fill(F.excess, {})));
