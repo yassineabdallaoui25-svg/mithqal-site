@@ -507,3 +507,24 @@ a.device:focus-visible{outline:3px solid var(--gold-soft);outline-offset:6px}
   .ap-ctas .btn{flex:1 1 100%;text-align:center;justify-content:center}
 }
 @media (max-width:520px){.ap-trust{grid-template-columns:1fr}}
+/* ---- salary calculator: result as an explained payslip ---- */
+@media (min-width:861px){#calc .res{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}}
+.ps{margin:18px 0 6px;border:1px solid var(--line-light,#CADCDA);border-radius:14px;overflow:hidden;background:#fff}
+.ps-h{display:grid;gap:2px;padding:12px 14px;background:var(--paper-2,#F3F8F7);border-bottom:1px dashed #CADCDA}
+.ps-h b{font-size:.95rem}.ps-h span{font-size:.8rem;color:var(--text-dark-muted,#475F5F)}
+.ps-cols{display:flex;justify-content:space-between;padding:8px 14px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dark-muted,#475F5F);border-bottom:1px solid #E3ECEB}
+.ps-row{border-bottom:1px solid #EEF3F2}
+.ps-row summary{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 14px;cursor:pointer;list-style:none}
+.ps-row summary::-webkit-details-marker{display:none}
+.ps-row summary:hover{background:#F6FAF9}
+.ps-l{display:grid;gap:2px}.ps-l small{font-size:.75rem;color:var(--text-dark-muted,#475F5F);font-weight:400}
+.ps-l::before{content:"ⓘ";display:none}
+.ps-row summary .ps-l{position:relative;padding-inline-start:18px}
+.ps-row summary .ps-l::after{content:"›";position:absolute;inset-inline-start:0;top:0;color:var(--gold-dark,#755B29);font-weight:700;transition:transform .15s}
+.ps-row[open] summary .ps-l::after{transform:rotate(90deg)}
+html[dir=rtl] .ps-row summary .ps-l::after{content:"‹"}html[dir=rtl] .ps-row[open] summary .ps-l::after{transform:rotate(-90deg)}
+.ps-a{white-space:nowrap;font-weight:600}
+.ps-row p{margin:0;padding:0 14px 12px 32px;font-size:.86rem;line-height:1.5;color:var(--text-dark-muted,#475F5F)}
+html[dir=rtl] .ps-row p{padding:0 32px 12px 14px}
+.ps-sub summary{background:#F6FAF9;font-weight:600}
+.ps-tot{border-bottom:0}.ps-tot summary{background:var(--paper,#E0ECEB);font-weight:700;font-size:1.02rem}

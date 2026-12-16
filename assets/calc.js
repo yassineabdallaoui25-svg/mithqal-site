@@ -138,18 +138,37 @@
         `<li class="${it.excess > 0 ? 'no' : 'ok'}">${esc(LA[it.key] || it.key)} : <span class="num">${dh(it.amount)}</span>, ${esc(LA.of)} <span class="num">${dh(it.exempt)}</span> ${esc(LA.exempt)} <small>(${esc(capText(it))})</small></li>`).join('') + '</ul>';
     }
 
+    // the result as a payslip: one line per item, tap a line to read how it is computed
+    const F = L2.fiche;
+    let fiche = '';
+    if (F) {
+      const p2 = new Intl.NumberFormat(L.numLocale, { style: 'percent', maximumFractionDigits: 2 });
+      const fill = (t, o) => esc(t).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+      const dd = Object.fromEntries(r.deductions.map(x => [x.key, x]));
+      const line = (label, amount, sign, expl, sub, cls) => `<details class="ps-row${cls ? ' ' + cls : ''}"><summary><span class="ps-l">${esc(label)}${sub ? `<small>${sub}</small>` : ''}</span>`
+        + `<span class="num ps-a">${sign}${dh(amount)}</span></summary><p>${expl}</p></details>`;
+      const c = r.components, rows = [];
+      rows.push(line(L2.base || L.gross, base, '', fill(F.base, {})));
+      if (c.seniorityMonthly) rows.push(line((L2.seniority || '').replace('{p}', pct.format(c.seniorityRate)), c.seniorityMonthly, '+ ', fill(F.sen, { p: pct.format(c.seniorityRate), b: dh(base) }), fill(F.baseL, { b: dh(base), r: pct.format(c.seniorityRate) })));
+      if (c.taxableBonusesMonthly) rows.push(line(L2.bonuses, c.taxableBonusesMonthly, '+ ', fill(F.bonus, {})));
+      if (c.allowanceExcessMonthly) rows.push(line(L2.excess, c.allowanceExcessMonthly, '+ ', fill(F.excess, {})));
+      rows.push(line(L2.taxableGross || L.gross, g, '', fill(F.gross, {}), '', 'ps-sub'));
+      rows.push(line(L.lines.cnss, d.cnss, '− ', fill(F.cnss, { r: p2.format(dd.cnss.rate), b: dh(dd.cnss.base) }), fill(F.baseL, { b: dh(dd.cnss.base), r: p2.format(dd.cnss.rate) })));
+      rows.push(line(L.lines.amo, d.amo, '− ', fill(F.amo, { r: p2.format(dd.amo.rate), b: dh(dd.amo.base) }), fill(F.baseL, { b: dh(dd.amo.base), r: p2.format(dd.amo.rate) })));
+      const T = r.tax;
+      rows.push(line(L.lines.incomeTax, d.incomeTax, '− ', fill(F.ir, { g: dh(g), fp: dh(S.round2(T.professionalExpensesAnnual / 12)), fr: pct.format(T.professionalExpensesRate), ni: dh(T.netTaxableIncomeMonthly),
+        y: year, m: pct.format(T.marginalRate), fam: dh(T.familyReductionAnnual) }), esc(L.lines.marginal) + ' ' + pct.format(T.marginalRate)));
+      if (exempt) rows.push(line(L2.exempt, exempt, '+ ', fill(F.exempt, {})));
+      rows.push(line(netLabel, r.net.monthly, '', fill(F.net, { x: exempt ? esc(F.netx) : '' }), '', 'ps-tot'));
+      fiche = `<div class="ps"><div class="ps-h"><b>${fill(F.title, { y: year })}</b><span>${esc(F.hint)}</span></div>`
+        + `<div class="ps-cols"><span>${esc(F.cols[0])}</span><span>${esc(F.cols[1])}</span></div>${rows.join('')}</div>`;
+    }
     out.innerHTML = `
       ${r.isEstimate ? `<p class="warn">${esc(L.draftBanner)}</p>` : ''}
       ${headline}
       ${note}
       ${where}
-      <table><tbody>
-        ${top}
-        <tr><td>${esc(L.lines.cnss)}</td><td class="num">− ${dh(d.cnss)}</td></tr>
-        <tr><td>${esc(L.lines.amo)}</td><td class="num">− ${dh(d.amo)}</td></tr>
-        <tr><td>${esc(L.lines.incomeTax)}</td><td class="num">− ${dh(d.incomeTax)}</td></tr>
-        ${bottom}
-      </tbody></table>
+      ${fiche}
       ${allow}
       ${cmp}
       ${emp}
