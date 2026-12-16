@@ -1,0 +1,227 @@
+# -*- coding: utf-8 -*-
+"""App pages v2 (16/12/2026): /{l}/salary/ and /{l}/budget/ rebuilt as short sales pages (promise, 3 benefits with
+screenshots, trust band, FAQ, one final call to action). Replaces the whole <main> of the 6 pages; the <head>
+(title, meta, JSON-LD) is kept. FAQ answers are kept word for word so they still match the FAQ JSON-LD.
+Idempotent. Run, then grow.py (it re-inserts the install box after the hero), then build_search.py:
+    python3 _tools/app_pages.py
+"""
+import html
+import json
+import os
+import re
+from urllib.parse import quote
+
+ROOT = os.path.join(os.path.dirname(__file__), '..')
+E = lambda s: html.escape(s, quote=True)
+CONTACT = 'yassine.abdallaoui25@gmail.com'
+LANGS = ('fr', 'en', 'ar')
+MAIL = {
+    'fr': ('Bêta MITHQAL', 'Salam,\n\nJe veux tester {app}.\nMon adresse Gmail (compte Google Play) : \n\nMerci !'),
+    'en': ('MITHQAL beta', 'Hi,\n\nI’d like to test {app}.\nMy Gmail address (Google Play account): \n\nThanks!'),
+    'ar': ('تجربة MITHQAL', 'السلام عليكم،\n\nأريد تجربة {app}.\nعنوان Gmail الخاص بي (حساب Google Play): \n\nشكرًا!'),
+}
+PRIV = {'salary': {'fr': '/salary/privacy/#fr', 'en': '/salary/privacy/#en', 'ar': '/salary/privacy/#ar'},
+        'budget': {l: f'/{l}/budget/privacy/' for l in LANGS}}
+NUM = re.compile(r'(\d)\.(\d{3})')
+
+T = {
+    'salary': {
+        'fr': {
+            'eyebrow': 'MITHQAL Salary · Android, en bêta', 'h1': 'Sache exactement ce qui arrive sur ton compte.',
+            'lede': 'Ton net au dirham près, ta fiche de paie vérifiée ligne par ligne, et le vrai effet d’une augmentation, d’un départ ou de la retraite. Avec les règles marocaines 2026 et 2027.',
+            'cta1': ('Calculer mon salaire maintenant', '/fr/tools/salary-calculator/'), 'cta2': 'Rejoindre la bêta Android',
+            'under': 'Gratuit · sans compte · tes chiffres restent sur ton téléphone',
+            'ben': [
+                (2, 'Ton net, au dirham près', 'Entre ton brut : l’app détaille CNSS, AMO, frais professionnels et IR, avec tes personnes à charge.',
+                 ['10 000 DH brut = 8 903,64 DH net en 2026', '+442,71 DH par mois dès janvier 2027, avec la nouvelle loi de finances']),
+                (8, 'Ta fiche de paie, enfin claire', 'Prends ta fiche en photo : l’app la lit sur ton téléphone, contrôle chaque ligne et t’explique ce qu’elle veut dire.',
+                 ['La photo n’est jamais envoyée ni gardée', 'Vérifie que ton employeur te déclare bien à la CNSS']),
+                (3, 'Chaque décision, chiffrée avant de la prendre', 'Avant de signer, vois ce qui change vraiment dans ta poche.',
+                 ['Augmentation : +1 000 DH brut = +759,18 DH net', 'Départ : indemnités et chômage CNSS estimés', 'Retraite : ta pension CNSS à 60 ans', 'Heures sup : ce qu’il te reste vraiment']),
+            ],
+            'more': 'D’autres écrans', 'shots': [4, 5, 6, 7],
+            'trust_h': 'Pensée pour toi, pas pour tes données',
+            'trust': [('Sans compte', 'Pas d’inscription, pas de mot de passe.'), ('Sur ton téléphone', 'Tes montants ne quittent pas ton appareil.'),
+                      ('Règles sourcées', 'Code des impôts, CNSS, lois de finances 2026 et 2027.'), ('Ta langue', 'Français, darija et anglais.')],
+            'priv': 'Politique de confidentialité de l’app', 'faq_h': 'Questions fréquentes',
+            'final_h': 'Prêt à vérifier ta prochaine fiche de paie ?', 'final_p': 'Essaie le calcul tout de suite sur le site, ou rejoins la bêta pour avoir l’app complète sur Android.',
+        },
+        'en': {
+            'eyebrow': 'MITHQAL Salary · Android, in beta', 'h1': 'Know exactly what lands in your account.',
+            'lede': 'Your net pay to the dirham, your payslip checked line by line, and the real effect of a raise, leaving a job or retiring. With Morocco’s 2026 and 2027 rules.',
+            'cta1': ('Calculate my salary now', '/en/tools/salary-calculator/'), 'cta2': 'Join the Android beta',
+            'under': 'Free · no account · your numbers stay on your phone',
+            'ben': [
+                (2, 'Your net pay, to the dirham', 'Enter your gross pay: the app breaks down CNSS, AMO, professional expenses and income tax, with your dependants.',
+                 ['MAD 10,000 gross = MAD 8,903.64 net in 2026', 'MAD 442.71 more a month from January 2027, with the new Finance Law']),
+                (8, 'Your payslip, finally clear', 'Take a photo of your payslip: the app reads it on your phone, checks every line and explains what it means.',
+                 ['The photo is never sent or kept', 'Check that your employer declares you to the CNSS']),
+                (3, 'Every decision, in numbers before you make it', 'Before you sign, see what really changes in your pocket.',
+                 ['Raise: MAD 1,000 more gross = MAD 759.18 more net', 'Leaving: severance and CNSS job-loss allowance estimated', 'Retirement: your CNSS pension at 60', 'Overtime: what you really keep']),
+            ],
+            'more': 'More screens', 'shots': [4, 5, 6, 7],
+            'trust_h': 'Built for you, not for your data',
+            'trust': [('No account', 'No sign-up, no password.'), ('On your phone', 'Your amounts never leave your device.'),
+                      ('Sourced rules', 'Tax code, CNSS, 2026 and 2027 Finance Laws.'), ('Your language', 'French, Darija and English.')],
+            'priv': 'App privacy policy', 'faq_h': 'Frequently asked questions',
+            'final_h': 'Ready to check your next payslip?', 'final_p': 'Try the calculation right now on the website, or join the beta to get the full app on Android.',
+        },
+        'ar': {
+            'eyebrow': 'MITHQAL Salary · أندرويد، نسخة تجريبية', 'h1': 'اعرف بالضبط ما يصل إلى حسابك.',
+            'lede': 'راتبك الصافي بالدرهم، وورقة أجرك مراجعة سطرًا بسطر، والأثر الحقيقي للزيادة أو المغادرة أو التقاعد. بقواعد المغرب لسنتي 2026 و2027.',
+            'cta1': ('احسب راتبي الآن', '/ar/tools/salary-calculator/'), 'cta2': 'انضم إلى النسخة التجريبية على أندرويد',
+            'under': 'مجاني · دون حساب · أرقامك تبقى في هاتفك',
+            'ben': [
+                (2, 'راتبك الصافي بالدرهم', 'أدخل راتبك الإجمالي: يفصّل التطبيق الضمان الاجتماعي والتأمين عن المرض والمصاريف المهنية والضريبة على الدخل، مع الأشخاص المتكفل بهم.',
+                 ['10.000 درهم إجمالي = 8.903,64 درهم صافٍ في 2026', '442,71 درهم إضافية في الشهر ابتداء من يناير 2027 مع قانون المالية الجديد']),
+                (8, 'ورقة أجرك، واضحة أخيرًا', 'التقط صورة لورقة أجرك: يقرؤها التطبيق في هاتفك، ويراجع كل سطر، ويشرح لك معناه.',
+                 ['لا تُرسل الصورة ولا تُحفظ أبدًا', 'تحقق من أن مشغّلك يصرّح بك لدى الضمان الاجتماعي']),
+                (3, 'كل قرار، بالأرقام قبل أن تتخذه', 'قبل أن توقّع، اعرف ما الذي يتغير فعلًا في جيبك.',
+                 ['الزيادة: 1.000 درهم إجمالي إضافية = 759,18 درهم صافية', 'المغادرة: تقدير التعويضات والتعويض عن فقدان الشغل', 'التقاعد: معاشك من الضمان الاجتماعي في 60 سنة', 'الساعات الإضافية: ما يبقى لك فعلًا']),
+            ],
+            'more': 'شاشات أخرى', 'shots': [4, 5, 6, 7],
+            'trust_h': 'صُمّم من أجلك، لا من أجل بياناتك',
+            'trust': [('دون حساب', 'لا تسجيل ولا كلمة مرور.'), ('في هاتفك', 'لا تغادر مبالغك جهازك.'),
+                      ('قواعد موثقة', 'المدونة العامة للضرائب، الضمان الاجتماعي، قانونا المالية 2026 و2027.'), ('بلغتك', 'الفرنسية والدارجة والإنجليزية.')],
+            'priv': 'سياسة خصوصية التطبيق', 'faq_h': 'أسئلة شائعة',
+            'final_h': 'مستعد لمراجعة ورقة أجرك القادمة؟', 'final_p': 'جرّب الحساب الآن على الموقع، أو انضم إلى النسخة التجريبية للحصول على التطبيق كاملًا على أندرويد.',
+        },
+    },
+    'budget': {
+        'fr': {
+            'eyebrow': 'MITHQAL Budget · Android, en bêta', 'h1': 'Sache où part ton argent, sans te compliquer la vie.',
+            'lede': 'Note une dépense en quelques secondes, sois prévenu avant de dépasser ton budget, et garde la trace de tes dettes et de ton épargne. Sans compte, même sans internet.',
+            'cta1': ('Voir l’app en images', '#ecrans'), 'cta2': 'Rejoindre la bêta Android', 'primary': 2,
+            'under': 'Gratuit · sans compte · marche sans internet',
+            'ben': [
+                (2, 'Une dépense ? Quelques secondes', 'Des catégories pensées pour la vie au Maroc : loyer, courses, taxi, couffin, Aïd. L’app suit à la fois tes espèces et ta banque.',
+                 ['Revenus, dépenses et transferts espèces ↔ banque', 'Ton solde du mois en un coup d’œil']),
+                (3, 'Des budgets qui te préviennent', 'Choisis un modèle prêt à l’emploi ou fixe tes montants : l’app t’alerte avant qu’il soit trop tard.',
+                 ['Alerte à 80 % du budget', 'Alerte en cas de dépassement']),
+                (4, 'Dettes et épargne sous contrôle', 'Ce que tu dois, ce qu’on te doit, et ce que tu mets de côté pour tes projets.',
+                 ['« Je dois » et « On me doit », remboursements partiels', 'Objectifs d’épargne : Aïd, vacances, voiture…']),
+            ],
+            'more': 'D’autres écrans', 'shots': [5, 6, 7, 8],
+            'trust_h': 'Ton argent reste à toi',
+            'trust': [('Sans internet', 'L’app marche hors connexion.'), ('Sans compte', 'Pas d’inscription, pas de mot de passe.'),
+                      ('Sur ton téléphone', 'Tes chiffres ne sont envoyés à personne.'), ('Ta langue', 'Français, darija et anglais, en dirhams.')],
+            'priv': 'Politique de confidentialité de l’app', 'faq_h': 'Questions fréquentes',
+            'final_h': 'Prends le contrôle de ton mois', 'final_p': 'Rejoins la bêta : tu reçois le lien d’installation Google Play par e-mail. C’est gratuit.',
+        },
+        'en': {
+            'eyebrow': 'MITHQAL Budget · Android, in beta', 'h1': 'See where your money goes, without the hassle.',
+            'lede': 'Log a spend in seconds, get warned before you blow your budget, and keep track of your debts and savings. No account, even offline.',
+            'cta1': ('See the app', '#ecrans'), 'cta2': 'Join the Android beta', 'primary': 2,
+            'under': 'Free · no account · works offline',
+            'ben': [
+                (2, 'A spend? A few seconds', 'Categories made for life in Morocco: rent, groceries, taxi, couffin, Eid. The app tracks both your cash and your bank.',
+                 ['Income, spending and cash ↔ bank transfers', 'Your month’s balance at a glance']),
+                (3, 'Budgets that warn you', 'Pick a ready-made template or set your own amounts: the app alerts you before it is too late.',
+                 ['Alert at 80% of the budget', 'Alert when you go over']),
+                (4, 'Debts and savings under control', 'What you owe, what you are owed, and what you put aside for your plans.',
+                 ['“I owe” and “Owed to me”, partial repayments', 'Savings goals: Eid, holidays, a car…']),
+            ],
+            'more': 'More screens', 'shots': [5, 6, 7, 8],
+            'trust_h': 'Your money stays yours',
+            'trust': [('Offline', 'The app works without internet.'), ('No account', 'No sign-up, no password.'),
+                      ('On your phone', 'Your numbers are sent to no one.'), ('Your language', 'French, Darija and English, in dirhams.')],
+            'priv': 'App privacy policy', 'faq_h': 'Frequently asked questions',
+            'final_h': 'Take control of your month', 'final_p': 'Join the beta: you get the Google Play install link by email. It is free.',
+        },
+        'ar': {
+            'eyebrow': 'MITHQAL Budget · أندرويد، نسخة تجريبية', 'h1': 'اعرف أين يذهب مالك، دون تعقيد.',
+            'lede': 'سجّل مصروفًا في ثوانٍ، وتلقَّ تنبيهًا قبل تجاوز ميزانيتك، وتابع ديونك وادخارك. دون حساب، وحتى دون إنترنت.',
+            'cta1': ('شاهد التطبيق', '#ecrans'), 'cta2': 'انضم إلى النسخة التجريبية على أندرويد', 'primary': 2,
+            'under': 'مجاني · دون حساب · يعمل دون إنترنت',
+            'ben': [
+                (2, 'مصروف؟ بضع ثوانٍ', 'فئات مصممة للحياة في المغرب: الكراء، التقضية، الطاكسي، القفة، العيد. ويتابع التطبيق نقودك وحسابك البنكي معًا.',
+                 ['المداخيل والمصاريف والتحويل بين النقد والبنك', 'رصيد الشهر في لمحة']),
+                (3, 'ميزانيات تنبهك', 'اختر نموذجًا جاهزًا أو حدد مبالغك: ينبهك التطبيق قبل فوات الأوان.',
+                 ['تنبيه عند 80٪ من الميزانية', 'تنبيه عند التجاوز']),
+                (4, 'الديون والادخار تحت السيطرة', 'ما عليك، وما لك عند الآخرين، وما تدخره لمشاريعك.',
+                 ['«عليّ» و«لي»، مع التسديد الجزئي', 'أهداف الادخار: العيد، العطلة، السيارة…']),
+            ],
+            'more': 'شاشات أخرى', 'shots': [5, 6, 7, 8],
+            'trust_h': 'مالك يبقى لك',
+            'trust': [('دون إنترنت', 'يعمل التطبيق دون اتصال.'), ('دون حساب', 'لا تسجيل ولا كلمة مرور.'),
+                      ('في هاتفك', 'لا تُرسل أرقامك إلى أحد.'), ('بلغتك', 'الفرنسية والدارجة والإنجليزية، بالدرهم.')],
+            'priv': 'سياسة خصوصية التطبيق', 'faq_h': 'أسئلة شائعة',
+            'final_h': 'تحكّم في شهرك', 'final_p': 'انضم إلى النسخة التجريبية: يصلك رابط التثبيت من Google Play عبر البريد الإلكتروني. مجانًا.',
+        },
+    },
+}
+ALT = {'salary': {'fr': 'Écran de MITHQAL Salary', 'en': 'MITHQAL Salary screen', 'ar': 'شاشة من MITHQAL Salary'},
+       'budget': {'fr': 'Écran de MITHQAL Budget', 'en': 'MITHQAL Budget screen', 'ar': 'شاشة من MITHQAL Budget'}}
+ICONS = ['◎', '▣', '✓', '✦']
+
+
+def salary_img(l, n, sizes, lazy=True, alt=''):
+    b = f'/assets/screens/salary/{l}/{n:02d}'
+    return (f'<span class="device"><span class="dv-screen"><picture><source type="image/avif" srcset="{b}-270.avif 270w, {b}-405.avif 405w, {b}-540.avif 540w" sizes="{sizes}">'
+            f'<img src="{b}-540.webp" srcset="{b}-270.webp 270w, {b}-405.webp 405w, {b}-540.webp 540w" sizes="{sizes}" alt="{E(alt)}" width="540" height="1200"'
+            f'{" loading=\"lazy\"" if lazy else " fetchpriority=\"high\""} decoding="async"></picture></span></span>')
+
+
+def budget_img(n, lazy=True, alt=''):
+    b = f'/assets/screens/budget/{n:02d}'
+    return (f'<span class="ap-card"><img src="{b}.webp" srcset="{b}-sm.webp 270w, {b}.webp 540w" sizes="(max-width:820px) 70vw, 300px" alt="{E(alt)}" width="540" height="960"'
+            f'{" loading=\"lazy\"" if lazy else " fetchpriority=\"high\""} decoding="async"></span>')
+
+
+def img(app, l, n, sizes='(max-width:820px) 64vw, 260px', lazy=True, alt=''):
+    return salary_img(l, n, sizes, lazy, alt) if app == 'salary' else budget_img(n, lazy, alt)
+
+
+def mailto(l, app):
+    subj, body = MAIL[l]
+    return f'mailto:{CONTACT}?subject={quote(subj)}&body={quote(body.format(app="MITHQAL " + app.capitalize()))}'
+
+
+def main(app, l, faq):
+    t = T[app][l]
+    alt = ALT[app][l]
+    mail = mailto(l, app)
+    beta = f'<a class="btn{{c}}" href="{E(mail)}" data-track="beta_mail" data-app="{app}" data-where="{app}_{{w}}">{E(t["cta2"])}</a>'
+    other = f'<a class="btn{{c}}" href="{E(t["cta1"][1])}" data-track="{"cta_calc" if app == "salary" else "see_screens"}" data-where="{app}_{{w}}">{E(t["cta1"][0])}</a>'
+    beta_first = t.get('primary') == 2
+
+    def ctas(w):
+        a, b = (beta, other) if beta_first else (other, beta)
+        return f'<div class="ap-ctas">{a.format(c="", w=w)}{b.format(c=" ghost", w=w)}</div>'
+
+    if app == 'salary':
+        visual = (f'<div class="ap-phones" aria-hidden="false"><div class="ap-back">{salary_img(l, 1, "(max-width:820px) 46vw, 220px", True, alt)}</div>'
+                  f'<div class="ap-front">{salary_img(l, 2, "(max-width:820px) 52vw, 260px", False, alt)}</div></div>')
+    else:
+        visual = f'<div class="ap-hero-card">{budget_img(1, False, alt)}</div>'
+    hero = (f'<section class="sec hero ap-hero"><div class="wrap"><div class="ap-copy"><p class="ap-eyebrow">{E(t["eyebrow"])}</p>'
+            f'<h1>{E(t["h1"])}</h1><p class="lede">{E(t["lede"])}</p>{ctas("hero")}<p class="ap-under">{E(t["under"])}</p></div>{visual}</div></section>\n')
+    rows = ''
+    for i, (n, h, p, pts) in enumerate(t['ben']):
+        li = ''.join(f'<li>{E(x)}</li>' for x in pts)
+        rows += (f'<div class="ap-ben{" rev" if i % 2 else ""}"><div class="ap-ben-img">{img(app, l, n, alt=alt)}</div>'
+                 f'<div class="ap-ben-txt"><span class="ap-num">{i + 1:02d}</span><h2>{E(h)}</h2><p>{E(p)}</p><ul class="ap-pts">{li}</ul></div></div>')
+    bens = f'<section class="sec paper ap-bens"><div class="wrap">{rows}</div></section>\n'
+    shots = ''.join(f'<li>{img(app, l, n, "(max-width:600px) 56vw, 200px", True, alt)}</li>' for n in t['shots'])
+    gallery = (f'<section class="sec tight shots-sec" id="ecrans"><div class="wrap"><h2>{E(t["more"])}</h2>'
+               f'<ul class="shots ap-shots" tabindex="0" aria-label="{E(t["more"])}">{shots}</ul></div></section>\n')
+    trust = ''.join(f'<li><span class="ap-ic" aria-hidden="true">{ICONS[i]}</span><b>{E(a)}</b><span>{E(b)}</span></li>' for i, (a, b) in enumerate(t['trust']))
+    faqh = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+    tail = (f'<section class="sec ap-trust-sec"><div class="wrap"><h2>{E(t["trust_h"])}</h2><ul class="ap-trust">{trust}</ul>'
+            f'<p class="fine"><a href="{PRIV[app][l]}">{E(t["priv"])}</a></p></div></section>\n'
+            f'<section class="sec paper"><div class="wrap prose"><h2>{E(t["faq_h"])}</h2>{faqh}</div></section>\n'
+            f'<section class="sec ap-final"><div class="wrap"><h2>{E(t["final_h"])}</h2><p class="lede">{E(t["final_p"])}</p>{ctas("final")}</div></section>\n')
+    return '<main id="main">\n' + hero + bens + gallery + tail + '</main>'
+
+
+if __name__ == '__main__':
+    faqs = json.load(open('/tmp/app_faq.json', encoding='utf-8')) if os.path.exists('/tmp/app_faq.json') else {}
+    for app in ('salary', 'budget'):
+        for l in LANGS:
+            p = os.path.join(ROOT, l, app, 'index.html')
+            s = open(p, encoding='utf-8').read()
+            m = re.search(r'<main[\s\S]*?</main>', s)
+            faq = faqs.get(f'{l}/{app}') or re.findall(r'<details[^>]*><summary>([\s\S]*?)</summary><p>([\s\S]*?)</p></details>', m.group(0))
+            s = s[:m.start()] + main(app, l, faq) + s[m.end():]
+            open(p, 'w', encoding='utf-8').write(s)
+    print('ok 6 pages')
