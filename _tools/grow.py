@@ -287,6 +287,9 @@ def manifests():
         wr(f'{l}/manifest.webmanifest', json.dumps(m, ensure_ascii=False, indent=1))
 
 
+SHOW_INSTALL = False
+
+
 def pwa_head_all():
     for f in glob.glob(os.path.join(ROOT, '*', '**', 'index.html'), recursive=True) + [os.path.join(ROOT, 'salary', 'privacy', 'index.html')]:
         rel = os.path.relpath(f, ROOT); l = rel.split('/')[0]
@@ -299,9 +302,10 @@ def pwa_head_all():
             s = s.replace('</body>', '<script src="/assets/pwa.js" defer></script>\n</body>', 1)
         # install box: home (under the quick calculator), app pages (after the hero)
         s = re.sub(r'<!--mq-inst-->.*?<!--/mq-inst-->\n?', '', s, flags=re.S)
-        if rel == f'{l}/index.html':
+        # install box removed from the site (16/12/2026): set SHOW_INSTALL = True to bring it back
+        if SHOW_INSTALL and rel == f'{l}/index.html':
             s = s.replace('<!--/mq-qc-->', '<!--/mq-qc-->\n<!--mq-inst-->' + install_box(l, 'home') + '<!--/mq-inst-->', 1)
-        elif rel in (f'{l}/salary/index.html', f'{l}/budget/index.html', f'{l}/qnach/index.html', f'{l}/beta/index.html'):
+        elif SHOW_INSTALL and rel in (f'{l}/salary/index.html', f'{l}/budget/index.html', f'{l}/qnach/index.html', f'{l}/beta/index.html'):
             i = s.find('</section>', s.find('<main'))
             s = s[:i + 10] + f'\n<!--mq-inst--><section class="sec tight inst-sec"><div class="wrap">{install_box(l, rel.split("/")[1])}</div></section><!--/mq-inst-->' + s[i + 10:]
         if s != o:
