@@ -507,6 +507,56 @@ a.device:focus-visible{outline:3px solid var(--gold-soft);outline-offset:6px}
   .ap-ctas .btn{flex:1 1 100%;text-align:center;justify-content:center}
 }
 @media (max-width:520px){.ap-trust{grid-template-columns:1fr}}
+/*mq-ap3*/
+/* app pages v3: one layout for Salary and Budget */
+.device.dv-bd{border-radius:13% / 7.5%}
+.device.dv-bd .dv-screen{border-radius:10.5% / 6.05%}
+.device.dv-bd .dv-screen::before{display:none}
+.ap-phones .ap-front{animation:apFloat 6s ease-in-out infinite}
+.ap-phones .ap-back{animation:apFloatB 7s ease-in-out infinite}
+@keyframes apFloat{50%{transform:translateY(-10px)}}
+@keyframes apFloatB{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-7deg) translateY(6px)}}
+.ap-hook{margin-top:24px;padding:18px 20px;border:1px solid rgba(235,203,139,.34);border-radius:var(--r-lg);
+  background:linear-gradient(160deg,rgba(212,170,85,.13),rgba(15,59,63,.55) 55%);box-shadow:0 18px 44px -26px rgba(0,0,0,.7);max-width:560px}
+.ap-hook-t{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:600;color:var(--gold-soft);font-size:.95rem}
+.ap-live{width:9px;height:9px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(111,217,168,.6);animation:apPulse 2s infinite;flex:none}
+@keyframes apPulse{70%{box-shadow:0 0 0 9px rgba(111,217,168,0)}100%{box-shadow:0 0 0 0 rgba(111,217,168,0)}}
+.ap-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ap-chip{font:500 .88rem var(--f);color:var(--ink);background:rgba(234,243,242,.06);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.ap-chip.on,.ap-chip:hover{border-color:var(--gold-soft);color:var(--gold-soft);background:rgba(212,170,85,.12)}
+.ap-hook-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.ap-hook-l{display:grid;gap:6px;font-size:.85rem;color:var(--ink-muted)}
+.ap-hook-in{display:flex;align-items:center;gap:8px;background:var(--night);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:50px}
+.ap-hook-in:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,170,85,.22)}
+.ap-hook-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:600 1.2rem var(--f);font-variant-numeric:tabular-nums}
+.ap-hook-in i{font-style:normal;color:var(--ink-muted);font-size:.85rem;white-space:nowrap}
+.ap-hook-res{display:grid;gap:2px;font-size:.85rem;color:var(--ink-muted)}
+.ap-big{display:flex;align-items:baseline;gap:6px;font-weight:700}.ap-big i{font-style:normal;color:var(--gold-soft);font-size:1rem}
+.ap-hook-res output{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:700;color:var(--gold-soft);line-height:1.1}
+.ap-hook-sub{margin:12px 0 0;font-weight:500;color:var(--up);white-space:normal}
+.ap-hook-note{margin:4px 0 0;font-size:.8rem;color:var(--ink-muted)}
+.ap-hook .ap-hook-sub:empty{display:none}
+.ap-hero .ap-ctas{margin-top:20px}
+.ap-steps-sec h2{text-align:center}
+.ap-steps{list-style:none;padding:0;margin:28px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;counter-reset:s}
+.ap-steps li{position:relative;display:grid;gap:6px;padding:22px;border-radius:var(--r);background:#fff;border:1px solid var(--line-light);box-shadow:0 14px 30px -24px rgba(4,25,27,.5)}
+.ap-steps li span:not(.ap-step){color:var(--text-dark-muted)}
+.ap-step{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--on-gold);font-weight:700;margin-bottom:6px}
+.ap-steps-cta{justify-content:center}
+.ap-other{display:flex;align-items:center;gap:20px;max-width:560px;margin:40px auto 0;padding:16px 22px 16px 16px;text-align:start;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--r-lg);background:rgba(15,59,63,.7);transition:transform .2s,border-color .2s}
+.ap-other:hover{transform:translateY(-3px);border-color:var(--gold-soft)}
+.ap-other-img{width:92px;flex:none}
+.ap-other-txt{display:grid;gap:3px}
+.ap-other-txt small{color:var(--gold-soft);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.ap-other-txt b{font-size:1.2rem}
+.ap-other-txt span{color:var(--ink-muted);font-size:.95rem}
+.ap-other-txt em{font-style:normal;color:var(--gold-soft);font-weight:600;margin-top:4px}
+[dir=rtl] .ap-other-txt em{direction:rtl}
+@media (max-width:820px){.ap-hook{max-width:none}.ap-steps{grid-template-columns:1fr}}
+@media (max-width:460px){.ap-hook-row{grid-template-columns:1fr;gap:12px}.ap-other{gap:14px}.ap-other-img{width:72px}}
+@media (prefers-reduced-motion:reduce){.ap-phones .ap-front,.ap-phones .ap-back,.ap-live{animation:none}.ap-other{transition:none}}
+/*/mq-ap3*/
 /* ---- salary calculator: result as an explained payslip ---- */
 
 .ps{margin:18px 0 6px;border:1px solid var(--line-light,#CADCDA);border-radius:14px;overflow:hidden;background:#fff}
