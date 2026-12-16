@@ -30,6 +30,7 @@
     year: 2026, sector: 'private', grossMonthly: 0,
     taxableAllowancesMonthly: 0, nonTaxableAllowancesMonthly: 0,
     dependants: 0, retirementMonthly: 0, otherWithholdingsMonthly: 0,
+    seniorityYears: 0, // years with the employer: seniority bonus on the base salary (Labour Code art. 350-353, R.SENIORITY)
     insuranceRate: 0, // complementary health insurance, employee share, % of gross (CGI art. 59-IV)
     // allowances with legal exempt ceilings (CNSS arrêté 1314-25, DGI note 13/03/2017); excess becomes taxable salary
     panierMonthly: 0, workedDays: null, transportMonthly: 0, transportZone: 'urban', representationMonthly: 0
@@ -55,6 +56,7 @@
     if (input.workedDays != null && (!Number.isInteger(input.workedDays) || input.workedDays < 0 || input.workedDays > 31)) errors.push({ field: 'workedDays', code: 'INVALID_DAYS' });
     if (input.transportZone !== 'urban' && input.transportZone !== 'outside') errors.push({ field: 'transportZone', code: 'INVALID_ZONE' });
     if (!Number.isInteger(input.dependants) || input.dependants < 0 || input.dependants > 20) errors.push({ field: 'dependants', code: 'INVALID_DEPENDANTS' });
+    if (!isNum(input.seniorityYears) || input.seniorityYears < 0 || input.seniorityYears > 60) errors.push({ field: 'seniorityYears', code: 'INVALID_SENIORITY' });
     if (!errors.some(e => e.field === 'grossMonthly' || e.field === 'taxableAllowancesMonthly' || e.field === 'retirementMonthly') &&
         input.retirementMonthly > input.grossMonthly + input.taxableAllowancesMonthly)
       errors.push({ field: 'retirementMonthly', code: 'EXCEEDS_GROSS' });
@@ -115,8 +117,13 @@
     if (allowances.length) warnings.push('ALLOWANCE_CONDITIONS_APPLY');
     if (allowExcess > 0) warnings.push('ALLOWANCE_EXCESS_TAXED');
 
+    // seniority bonus: legal minimum rate by years with the employer, applied to the base salary (Labour Code art. 350-353)
+    const senSteps = (R.SENIORITY && R.SENIORITY.steps) || [];
+    const senRate = senSteps.reduce((r, s) => (input.seniorityYears >= s.fromYears ? s.rate : r), 0);
+    const seniority = round2(step('seniorityBonus', input.grossMonthly * senRate));
+
     // gross remuneration (taxable and contributory)
-    const gross = step('grossTaxableMonthly', input.grossMonthly + input.taxableAllowancesMonthly + allowExcess);
+    const gross = step('grossTaxableMonthly', input.grossMonthly + seniority + input.taxableAllowancesMonthly + allowExcess);
 
     // 3–4. contribution bases and social contributions (monthly)
     const cnssBase = step('cnssBase', social.cnss.monthlyCeiling == null ? gross : Math.min(gross, social.cnss.monthlyCeiling));
@@ -176,7 +183,7 @@
       ],
       allowances: { items: allowances, exemptMonthly: allowExempt, excessMonthly: allowExcess, workedDays: days,
                     sources: A.sources.map(k => Object.assign({ key: k }, SOURCES[k])) },
-      components: { baseMonthly: round2(input.grossMonthly), taxableBonusesMonthly: round2(input.taxableAllowancesMonthly), allowanceExcessMonthly: allowExcess },
+      components: { baseMonthly: round2(input.grossMonthly), seniorityMonthly: seniority, seniorityRate: senRate, taxableBonusesMonthly: round2(input.taxableAllowancesMonthly), allowanceExcessMonthly: allowExcess },
       tax: {
         professionalExpensesAnnual: round2(fp.amount), professionalExpensesRate: fp.rate, professionalExpensesCapped: fp.capped,
         netTaxableIncomeAnnual: round2(taxableA), netTaxableIncomeMonthly: round2(taxableA / 12),

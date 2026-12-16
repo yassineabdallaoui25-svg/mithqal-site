@@ -33,5 +33,6 @@ end of contract, direct social aid), then the "keep reading" guide cards on ever
     node _tools/lot7_numbers.js > /tmp/mq_lot7.json && python3 _tools/lot7.py /tmp/mq_numbers.json /tmp/mq_lot7.json   # property sale tax + VAT
     python3 _tools/app_pages.py      # /salary/ and /budget/ sales pages (then grow.py re-inserts the install box)
     python3 _tools/blog_guides.py
+    python3 _tools/seniority_ui.py   # ALWAYS after grow.py: seniority-bonus selector on the salary calculator
     python3 _tools/fake_door.py      # ALWAYS after grow.py (grow.py rebuilds the salary calculator and drops it); « PDF bientôt » demand-test button (salary calculator + home loan); --remove to take it off   # « Guides pratiques » list on the blog index
     python3 _tools/og.py --missing && python3 _tools/build_search.py

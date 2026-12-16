@@ -18,6 +18,7 @@
   if (q.get('m') === 'net') $('input[name=mode][value=net]').checked = true;
   if (+q.get('b') > 0) $('#amount').value = +q.get('b');
   if (q.get('d') !== null && +q.get('d') >= 0) $('#dependants').value = Math.min(6, +q.get('d') | 0);
+  if ($('#seniority') && q.get('an') && $('#seniority option[value="' + (+q.get('an')) + '"]')) $('#seniority').value = String(+q.get('an'));
   // from 1 January 2027 (Morocco time) the 2027 Finance Law is the one in force: open on 2027 unless the link asks for 2026
   const y27 = Date.now() >= Date.UTC(2026, 11, 31, 23, 0, 0);
   if (q.get('y') === '2027' || (q.get('y') !== '2026' && y27 && $('#year option[value="2027"]'))) $('#year').value = '2027';
@@ -33,6 +34,7 @@
     const amount = parseFloat(String($('#amount').value).replace(',', '.'));
     const dependants = +$('#dependants').value || 0;
     const year = +$('#year').value;
+    const seniorityYears = $('#seniority') ? +$('#seniority').value || 0 : 0;
     const daysRaw = $('#x-days') ? parseInt($('#x-days').value, 10) : NaN;
     const extras = {
       taxableAllowancesMonthly: num('#x-bonus'),
@@ -42,12 +44,12 @@
       transportZone: $('#x-zone') ? $('#x-zone').value : 'urban',
       representationMonthly: num('#x-repr')
     };
-    const anyExtra = extras.taxableAllowancesMonthly + extras.panierMonthly + extras.transportMonthly + extras.representationMonthly > 0;
-    $('#amount-label').textContent = mode === 'net' ? L.amountNet : L.amountGross;
+    const anyExtra = extras.taxableAllowancesMonthly + extras.panierMonthly + extras.transportMonthly + extras.representationMonthly > 0 || seniorityYears > 0;
+    $('#amount-label').textContent = mode === 'net' ? L.amountNet : (seniorityYears > 0 && L.amountGrossSen ? L.amountGrossSen : L.amountGross);
     const out = $('#result');
     if (!(amount > 0)) { out.innerHTML = ''; return; }
 
-    const common = Object.assign({ dependants, year }, extras);
+    const common = Object.assign({ dependants, year, seniorityYears }, extras);
     let r, note = '';
     if (mode === 'net') {
       const g = S.grossFromNet(amount, common);
@@ -103,6 +105,7 @@
     let top = '';
     if (anyExtra) {
       top += row(L2.base, dh(base));
+      if (r.components.seniorityMonthly) top += row((L2.seniority || '').replace('{p}', pct.format(r.components.seniorityRate)), dh(r.components.seniorityMonthly));
       if (r.components.taxableBonusesMonthly) top += row(L2.bonuses, dh(r.components.taxableBonusesMonthly));
       if (r.components.allowanceExcessMonthly) top += row(L2.excess, dh(r.components.allowanceExcessMonthly));
       top += row(L2.taxableGross, dh(g), 'sub');
@@ -148,6 +151,7 @@
       mode === 'net' ? u.searchParams.set('m', 'net') : u.searchParams.delete('m');
       const xv = { pr: extras.taxableAllowancesMonthly, pa: extras.panierMonthly, tr: extras.transportMonthly, re: extras.representationMonthly };
       Object.entries(xv).forEach(([k, v]) => v > 0 ? u.searchParams.set(k, v) : u.searchParams.delete(k));
+      seniorityYears > 0 ? u.searchParams.set('an', seniorityYears) : u.searchParams.delete('an');
       if (anyExtra) { u.searchParams.set('j', extras.workedDays == null ? 26 : extras.workedDays); extras.transportZone === 'outside' ? u.searchParams.set('tz', 'outside') : u.searchParams.delete('tz'); }
       else { u.searchParams.delete('j'); u.searchParams.delete('tz'); }
       history.replaceState(null, '', u);
