@@ -508,7 +508,7 @@ a.device:focus-visible{outline:3px solid var(--gold-soft);outline-offset:6px}
 }
 @media (max-width:520px){.ap-trust{grid-template-columns:1fr}}
 /* ---- salary calculator: result as an explained payslip ---- */
-@media (min-width:861px){#calc .res{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}}
+
 .ps{margin:18px 0 6px;border:1px solid var(--line-light,#CADCDA);border-radius:14px;overflow:hidden;background:#fff}
 .ps-h{display:grid;gap:2px;padding:12px 14px;background:var(--paper-2,#F3F8F7);border-bottom:1px dashed #CADCDA}
 .ps-h b{font-size:.95rem}.ps-h span{font-size:.8rem;color:var(--text-dark-muted,#475F5F)}
@@ -528,3 +528,23 @@ html[dir=rtl] .ps-row summary .ps-l::after{content:"‹"}html[dir=rtl] .ps-row[o
 html[dir=rtl] .ps-row p{padding:0 32px 12px 14px}
 .ps-sub summary{background:#F6FAF9;font-weight:600}
 .ps-tot{border-bottom:0}.ps-tot summary{background:var(--paper,#E0ECEB);font-weight:700;font-size:1.02rem}
+
+/* salary result: short summary + one detail button */
+.sm{margin:16px 0 4px;border-top:1px solid #CADCDA}
+.sm-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #E3ECEB;font-size:.98rem}
+.sm-r span{display:grid;gap:2px}.sm-r small{font-size:.78rem;color:var(--text-dark-muted,#475F5F);font-weight:400}
+.sm-r b{white-space:nowrap}.sm-ded b{color:#9A3B2A}
+.sm-net{border-bottom:0;font-weight:700;font-size:1.05rem}
+.sm-d{margin-top:14px}
+.sm-d>summary{display:block;text-align:center;padding:11px 14px;border:1.5px solid #0E4B4B;border-radius:10px;font-weight:700;cursor:pointer;list-style:none;color:#0E4B4B;background:#fff}
+.sm-d>summary::-webkit-details-marker{display:none}
+.sm-d[open]>summary{margin-bottom:12px}
+.sm-t{width:100%;border-collapse:collapse;font-size:.86rem}
+.sm-t th{font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dark-muted,#475F5F);font-weight:600;text-align:end;padding:6px 4px;border-bottom:1px solid #CADCDA}
+.sm-t th:first-child,.sm-t td:first-child{text-align:start}
+.sm-t td{padding:6px 4px;border-bottom:1px solid #EEF3F2;text-align:end;white-space:nowrap}
+.sm-t td:first-child{white-space:normal}
+.sm-t tr.sub td{font-weight:600;background:#F3F8F7}.sm-t tr.tot td{font-weight:700;border-bottom:0;background:#E0ECEB}
+.sm-note{font-size:.82rem;line-height:1.5;color:var(--text-dark-muted,#475F5F);margin:10px 0}
+@media (max-width:420px){.sm-hide{display:none}}
+.sm-r small .nw{white-space:nowrap}

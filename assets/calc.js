@@ -82,13 +82,13 @@
     const whole = g + exempt, w = x => (whole > 0 ? Math.max(0, x / whole * 100) : 0).toFixed(2) + '%';
 
     // compare with the other year (2026 ↔ 2027) — the most asked question this season
-    let cmp = '';
+    let cmpYear = '', cmp = '';
     if (year === 2026 && S.SUPPORTED_YEARS.includes(2027)) {
       const o = S.calculate(Object.assign({}, common, { grossMonthly: base, year: 2027 }));
       if (o.ok) {
         const diff = S.round2(o.net.monthly - r.net.monthly);
         const word = diff > 0 ? `+${dh(diff)} ${L.diffMore}` : diff < 0 ? `${dh(diff)} ${L.diffLess}` : L.diffSame;
-        cmp = `<p class="cmp">${esc(L.vs2027)} <b class="num">${dh(o.net.monthly)}</b> (${esc(word)}).</p>`;
+        cmpYear = `<p class="cmp">${esc(L.vs2027)} <b class="num">${dh(o.net.monthly)}</b> (${esc(word)}).</p>`;
       }
     }
 
@@ -102,7 +102,7 @@
         const dm = S.round2(r.net.monthly - o.net.monthly);
         const pTxt = raiseDh ? dh(raiseVal) : pct.format(raisePct / 100);
         cmp = `<p class="cmp">${esc(L2.nextYear).replace('{p}', esc(pTxt)).replace('{n}', `<b class="num">${dh(o.net.monthly)}</b>`)
-          .replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>` + cmp;
+          .replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>`;
       }
     }
     // net mode: the base needed today, then what the raise does to it
@@ -112,7 +112,7 @@
       if (o.ok) {
         const dm = S.round2(o.net.monthly - r.net.monthly);
         cmp = `<p class="cmp">${esc(L2.nRaise).replace('{p}', esc(raiseDh ? dh(raiseVal) : pct.format(raisePct / 100))).replace('{s}', `<b class="num">${dh(b2)}</b>`)
-          .replace('{n}', `<b class="num">${dh(o.net.monthly)}</b>`).replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>` + cmp;
+          .replace('{n}', `<b class="num">${dh(o.net.monthly)}</b>`).replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>`;
       }
     }
     let emp = '';
@@ -132,23 +132,39 @@
     }
 
     const netLabel = anyExtra ? (L2.netPay || L.net) : L.net;
+    const SM = L2.sm || {};
     const headline = mode === 'net'
       ? `<div class="k">${esc(anyExtra ? (L.baseNeeded || L.gross) : L.gross)}</div><div class="big num">${dh(base)}</div><div class="muted num">${esc(netLabel)} : ${dh(r.net.monthly)}</div>`
       : `<div class="k">${esc(netLabel)}</div><div class="big num">${dh(r.net.monthly)}</div><div class="muted num">${dh(r.net.annual)} ${esc(L.perYear)}</div>`;
 
-    // payslip-style lines
-    const row = (label, value, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${esc(label)}</td><td class="num">${value}</td></tr>`;
-    let top = '';
-    if (anyExtra) {
-      top += row(L2.base, dh(base - raiseAmt));
-      if (raiseAmt > 0 && L2.lRaise) top += row(L2.lRaise.replace('{p}', raiseDh ? dh(raiseVal) : pct.format(raisePct / 100)), dh(raiseAmt));
-      if (r.components.seniorityMonthly) top += row((L2.seniority || '').replace('{p}', pct.format(r.components.seniorityRate)), dh(r.components.seniorityMonthly));
-      if (r.components.taxableBonusesMonthly) top += row(L2.bonuses, dh(r.components.taxableBonusesMonthly));
-      if (r.components.allowanceExcessMonthly) top += row(L2.excess, dh(r.components.allowanceExcessMonthly));
-      top += row(L2.taxableGross, dh(g), 'sub');
-    } else top += row(L.gross, dh(g));
-    const bottom = (exempt ? row(L2.exempt, `+ ${dh(exempt)}`) : '') + row(netLabel, dh(r.net.monthly), 'tot');
+    // 1) short summary: gross, total deductions, net
+    const dd = Object.fromEntries(r.deductions.map(x => [x.key, x]));
+    const totalDed = S.round2(r.deductions.reduce((t, x) => t + x.monthly, 0));
+    const short = SM.short || {};
+    const dedParts = [['cnss', short.cnss], ['amo', short.amo], ['insurance', short.ins], ['retirement', short.cimr], ['incomeTax', short.ir]]
+      .filter(([k]) => dd[k] && dd[k].monthly > 0).map(([k, n]) => `<span class="nw">${esc(n || k)} ${dh(dd[k].monthly)}</span>`).join(' · ');
+    const srow = (label, value, cls, sub) => `<div class="sm-r${cls ? ' ' + cls : ''}"><span>${esc(label)}${sub ? `<small>${sub}</small>` : ''}</span><b class="num">${value}</b></div>`;
+    let summary = `<div class="sm">` + srow(short.gross || L.gross, dh(g)) + srow(SM.ded || '', `− ${dh(totalDed)}`, 'sm-ded', dedParts)
+      + (exempt ? srow(short.exempt || L2.exempt, `+ ${dh(exempt)}`) : '') + srow(netLabel, dh(r.net.monthly), 'sm-net') + `</div>`;
 
+    // 2) the detail, behind one button: a compact payslip (item · base · rate · amount)
+    const p2 = new Intl.NumberFormat(L.numLocale, { style: 'percent', maximumFractionDigits: 2 });
+    const c = r.components || {}, cols = SM.cols || ['', '', '', ''];
+    const trow = (label, b, rt, amount, sign, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${esc(label)}</td><td class="num sm-hide">${b == null ? '' : dh(b)}</td><td class="num">${rt == null ? '' : p2.format(rt)}</td><td class="num">${sign || ''}${dh(amount)}</td></tr>`;
+    let rows = trow(short.base || L.gross, null, null, base - raiseAmt);
+    if (raiseAmt > 0) rows += trow(short.raise || 'Augmentation', raiseDh ? null : amount, raiseDh ? null : raisePct / 100, raiseAmt, '+ ');
+    if (c.seniorityMonthly) rows += trow(short.sen || '', base, c.seniorityRate, c.seniorityMonthly, '+ ');
+    if (c.taxableBonusesMonthly) rows += trow(short.bonus || L2.bonuses, null, null, c.taxableBonusesMonthly, '+ ');
+    if (c.allowanceExcessMonthly) rows += trow(short.excess || L2.excess, null, null, c.allowanceExcessMonthly, '+ ');
+    rows += trow(short.gross || L.gross, null, null, g, '', 'sub');
+    rows += trow(short.cnss, dd.cnss.base, dd.cnss.rate, dd.cnss.monthly, '− ');
+    rows += trow(short.amo, dd.amo.base, dd.amo.rate, dd.amo.monthly, '− ');
+    if (dd.insurance) rows += trow(short.ins, dd.insurance.base, dd.insurance.rate, dd.insurance.monthly, '− ');
+    if (dd.retirement) rows += trow(short.cimr, null, null, dd.retirement.monthly, '− ');
+    const T = r.tax;
+    rows += trow(short.ir, T.netTaxableIncomeMonthly, T.marginalRate, dd.incomeTax.monthly, '− ');
+    if (exempt) rows += trow(short.exempt || L2.exempt, null, null, exempt, '+ ');
+    rows += trow(netLabel, null, null, r.net.monthly, '', 'tot');
     let allow = '';
     if (r.allowances && r.allowances.items.length) {
       const capText = it => it.key === 'panier' ? `${LA.cap} ${dh(it.cap)}, ${r.allowances.workedDays} ${LA.days}`
@@ -156,55 +172,21 @@
       allow = `<h3 class="rh">${esc(L.allowTitle)}</h3><ul class="checks">` + r.allowances.items.map(it =>
         `<li class="${it.excess > 0 ? 'no' : 'ok'}">${esc(LA[it.key] || it.key)} : <span class="num">${dh(it.amount)}</span>, ${esc(LA.of)} <span class="num">${dh(it.exempt)}</span> ${esc(LA.exempt)} <small>(${esc(capText(it))})</small></li>`).join('') + '</ul>';
     }
+    const F = L2.fiche || {}, fill = (t, o) => esc(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+    const irNote = F.ir ? `<p class="sm-note">${fill(F.ir, { g: dh(g), fp: dh(S.round2(T.professionalExpensesAnnual / 12)), fr: pct.format(T.professionalExpensesRate), ni: dh(T.netTaxableIncomeMonthly),
+      y: year, m: pct.format(T.marginalRate), fam: dh(T.familyReductionAnnual) }).replace(' − AMO =', ' − AMO' + ((dd.insurance || dd.retirement) && (L2.ins || {}).comp ? esc(L2.ins.comp) : '') + ' =')}</p>` : '';
+    const detail = `<details class="sm-d"><summary>${esc(SM.show || L.breakdown)}</summary>
+      <table class="sm-t"><thead><tr><th>${esc(cols[0])}</th><th class="sm-hide">${esc(cols[1])}</th><th>${esc(cols[2])}</th><th>${esc(cols[3])}</th></tr></thead><tbody>${rows}</tbody></table>
+      ${irNote}${where}${allow}${cmpYear}${emp}
+      <p class="src">${esc(L.verified)} ${esc(day(r.rules.verifiedOn))}.</p></details>`;
 
-    // the result as a payslip: one line per item, tap a line to read how it is computed
-    const F = L2.fiche;
-    let fiche = '';
-    if (F) {
-      const p2 = new Intl.NumberFormat(L.numLocale, { style: 'percent', maximumFractionDigits: 2 });
-      const fill = (t, o) => esc(t).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
-      const dd = Object.fromEntries(r.deductions.map(x => [x.key, x]));
-      const line = (label, amount, sign, expl, sub, cls) => `<details class="ps-row${cls ? ' ' + cls : ''}"><summary><span class="ps-l">${esc(label)}${sub ? `<small>${sub}</small>` : ''}</span>`
-        + `<span class="num ps-a">${sign}${dh(amount)}</span></summary><p>${expl}</p></details>`;
-      const c = r.components, rows = [];
-      const raiseTxt = raiseDh ? dh(raiseVal) : pct.format(raisePct / 100);
-      rows.push(line(L2.base || L.gross, base - raiseAmt, '', fill(F.base, {})));
-      if (raiseAmt > 0 && L2.lRaise) rows.push(line(L2.lRaise.replace('{p}', raiseTxt), raiseAmt, '+ ', fill(L2.eRaise, { b: dh(amount), r: dh(raiseAmt), s: dh(base) })));
-      if (c.seniorityMonthly) rows.push(line((L2.seniority || '').replace('{p}', pct.format(c.seniorityRate)), c.seniorityMonthly, '+ ', fill(F.sen, { p: pct.format(c.seniorityRate), b: dh(base) }), fill(F.baseL, { b: dh(base), r: pct.format(c.seniorityRate) })));
-      if (c.taxableBonusesMonthly) rows.push(line(L2.bonuses, c.taxableBonusesMonthly, '+ ', fill(F.bonus, {})));
-      if (c.allowanceExcessMonthly) rows.push(line(L2.excess, c.allowanceExcessMonthly, '+ ', fill(F.excess, {})));
-      rows.push(line(L2.taxableGross || L.gross, g, '', fill(F.gross, {}), '', 'ps-sub'));
-      rows.push(line(L.lines.cnss, d.cnss, '− ', fill(F.cnss, { r: p2.format(dd.cnss.rate), b: dh(dd.cnss.base) }), fill(F.baseL, { b: dh(dd.cnss.base), r: p2.format(dd.cnss.rate) })));
-      rows.push(line(L.lines.amo, d.amo, '− ', fill(F.amo, { r: p2.format(dd.amo.rate), b: dh(dd.amo.base) }), fill(F.baseL, { b: dh(dd.amo.base), r: p2.format(dd.amo.rate) })));
-      const I = L2.ins || {};
-      if (dd.insurance) rows.push(line(I.lIns, dd.insurance.monthly, '− ', fill(I.eIns, {}), fill(F.baseL, { b: dh(dd.insurance.base), r: p2.format(dd.insurance.rate) })));
-      if (dd.retirement) rows.push(line(I.lCimr, dd.retirement.monthly, '− ', fill(I.eCimr, {})));
-      const T = r.tax;
-      rows.push(line(L.lines.incomeTax, d.incomeTax, '− ', fill(F.ir, { g: dh(g), fp: dh(S.round2(T.professionalExpensesAnnual / 12)), fr: pct.format(T.professionalExpensesRate), ni: dh(T.netTaxableIncomeMonthly),
-        y: year, m: pct.format(T.marginalRate), fam: dh(T.familyReductionAnnual) }).replace(' − AMO =', ' − AMO' + ((dd.insurance || dd.retirement) && (L2.ins || {}).comp ? esc(L2.ins.comp) : '') + ' ='), esc(L.lines.marginal) + ' ' + pct.format(T.marginalRate)));
-      if (exempt) rows.push(line(L2.exempt, exempt, '+ ', fill(F.exempt, {})));
-      const compTxt = (dd.insurance || dd.retirement) && I.comp ? esc(I.comp) : '';
-      rows.push(line(netLabel, r.net.monthly, '', fill(F.net, { x: compTxt + (exempt ? esc(F.netx) : '') }), '', 'ps-tot'));
-      fiche = `<div class="ps"><div class="ps-h"><b>${fill(F.title, { y: year })}</b><span>${esc(F.hint)}</span></div>`
-        + `<div class="ps-cols"><span>${esc(F.cols[0])}</span><span>${esc(F.cols[1])}</span></div>${rows.join('')}</div>`;
-    }
     out.innerHTML = `
       ${r.isEstimate ? `<p class="warn">${esc(L.draftBanner)}</p>` : ''}
       ${headline}
       ${note}
-      ${where}
-      ${fiche}
-      ${allow}
+      ${summary}
       ${cmp}
-      ${emp}
-      <details><summary>${esc(L.breakdown)}</summary><table><tbody>
-        <tr><td>${esc(L.lines.fp)}</td><td class="num">${dh(r.tax.professionalExpensesAnnual)} (${pct.format(r.tax.professionalExpensesRate)})</td></tr>
-        <tr><td>${esc(L.lines.taxable)}</td><td class="num">${dh(r.tax.netTaxableIncomeAnnual)}</td></tr>
-        <tr><td>${esc(L.lines.family)}</td><td class="num">${dh(r.tax.familyReductionAnnual)}</td></tr>
-        <tr><td>${esc(L.lines.marginal)}</td><td class="num">${pct.format(r.tax.marginalRate)}</td></tr>
-        <tr><td>${esc(L.lines.effective)}</td><td class="num">${pct.format(r.totals.effectiveMandatoryRate)}</td></tr>
-      </tbody></table>
-      <p class="src">${esc(L.verified)} ${esc(day(r.rules.verifiedOn))}.</p></details>`;
+      ${detail}`;
 
     if (!tracked) { tracked = true; window.mqTrack && window.mqTrack('calc_used', { tool: 'salary', mode, year }); }
     try { // shareable URL; some embedded viewers forbid history changes
