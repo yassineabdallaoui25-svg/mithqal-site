@@ -8,6 +8,7 @@ After changing any page, rebuild the search indexes:
 
 Pages built by script (run in this order after editing texts in `_tools/grow_text.py`):
 
+    python3 _tools/asset_version.py --strip   # FIRST: remove ?v= from asset URLs (generators match plain tags)
     node _tools/grow_numbers.js > /tmp/mq_numbers.json
     python3 _tools/grow.py /tmp/mq_numbers.json
     python3 -m http.server 8811 &   # needed by og.py for fonts and images
@@ -36,3 +37,6 @@ end of contract, direct social aid), then the "keep reading" guide cards on ever
     python3 _tools/seniority_ui.py   # ALWAYS after grow.py: seniority-bonus selector on the salary calculator
     python3 _tools/fake_door.py      # ALWAYS after grow.py (grow.py rebuilds the salary calculator and drops it); « PDF bientôt » demand-test button (salary calculator + home loan); --remove to take it off   # « Guides pratiques » list on the blog index
     python3 _tools/og.py --missing && python3 _tools/build_search.py
+
+Cache busting: ALWAYS finish with `python3 _tools/asset_version.py` (adds ?v=<hash> to every .js/.css URL),
+otherwise visitors keep an old calc.js from the service worker / browser cache and new form fields are ignored.
