@@ -19,6 +19,7 @@
   if (+q.get('b') > 0) $('#amount').value = +q.get('b');
   if (q.get('d') !== null && +q.get('d') >= 0) $('#dependants').value = Math.min(6, +q.get('d') | 0);
   if ($('#x-raise') && +q.get('au') > 0) $('#x-raise').value = +q.get('au');
+  if ($('#x-raise-u') && q.get('auu') === 'dh') $('#x-raise-u').value = 'dh';
   if ($('#seniority') && q.get('an') && $('#seniority option[value="' + (+q.get('an')) + '"]')) $('#seniority').value = String(+q.get('an'));
   // from 1 January 2027 (Morocco time) the 2027 Finance Law is the one in force: open on 2027 unless the link asks for 2026
   const y27 = Date.now() >= Date.UTC(2026, 11, 31, 23, 0, 0);
@@ -80,15 +81,20 @@
     // what the employer pays in total (2026 employer rates: 8.98 % capped at 6 000 DH, 6.40 % + 4.11 % + 1.60 % uncapped)
     const capB = Math.min(g, 6000), charges = S.round2(S.round2(capB * 0.0898) + S.round2(g * 0.064) + S.round2(g * 0.0411) + S.round2(g * 0.016));
     const cost = S.round2(g + exempt + charges);
-    // projection: the same job in a year, with the expected raise and next year's rules
-    const raisePct = $('#x-raise') ? Math.min(100, num('#x-raise')) : 0;
-    if (raisePct > 0 && L2.nextYear) {
+    // projection: the same job in a year, with the expected raise added to the gross pay, and next year's rules
+    const raiseVal = num('#x-raise'), raiseDh = $('#x-raise-u') && $('#x-raise-u').value === 'dh';
+    const raisePct = raiseDh ? 0 : Math.min(100, raiseVal);
+    if (raiseVal > 0 && L2.nextYear) {
       const ny = S.SUPPORTED_YEARS.includes(year + 1) ? year + 1 : year;
-      const o = S.calculate(Object.assign({}, common, { grossMonthly: S.round2(base * (1 + raisePct / 100)), year: ny }));
+      // a raise in DH is added to the gross as is; a raise in % applies to the whole gross (base and seniority bonus alike)
+      const nx = raiseDh ? { taxableAllowancesMonthly: S.round2(common.taxableAllowancesMonthly + raiseVal) } : { grossMonthly: S.round2(base * (1 + raisePct / 100)),
+        taxableAllowancesMonthly: S.round2(common.taxableAllowancesMonthly * (1 + raisePct / 100)) };
+      const o = S.calculate(Object.assign({}, common, { grossMonthly: base, year: ny }, nx));
       if (o.ok) {
         const dm = S.round2(o.net.monthly - r.net.monthly);
-        cmp += `<p class="cmp">${esc(L2.nextYear).replace('{p}', esc(pct.format(raisePct / 100))).replace('{y}', ny).replace('{n}', `<b class="num">${dh(o.net.monthly)}</b>`)
-          .replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>`;
+        const pTxt = raiseDh ? dh(raiseVal) : pct.format(raisePct / 100);
+        cmp += `<p class="cmp">${esc(L2.nextYear).replace('{p}', esc(pTxt)).replace('{y}', ny).replace('{g}', `<b class="num">${dh(o.gross.monthly)}</b>`)
+          .replace('{n}', `<b class="num">${dh(o.net.monthly)}</b>`).replace('{d}', `<b class="num">${dh(dm)}</b>`).replace('{a}', dh(S.round2(dm * 12)))}</p>`;
       }
     }
     let emp = '';
@@ -164,7 +170,8 @@
       const xv = { pr: extras.taxableAllowancesMonthly, pa: extras.panierMonthly, tr: extras.transportMonthly, re: extras.representationMonthly };
       Object.entries(xv).forEach(([k, v]) => v > 0 ? u.searchParams.set(k, v) : u.searchParams.delete(k));
       seniorityYears > 0 ? u.searchParams.set('an', seniorityYears) : u.searchParams.delete('an');
-      raisePct > 0 ? u.searchParams.set('au', raisePct) : u.searchParams.delete('au');
+      raiseVal > 0 ? u.searchParams.set('au', raiseVal) : u.searchParams.delete('au');
+      raiseVal > 0 && raiseDh ? u.searchParams.set('auu', 'dh') : u.searchParams.delete('auu');
       if (anyExtra) { u.searchParams.set('j', extras.workedDays == null ? 26 : extras.workedDays); extras.transportZone === 'outside' ? u.searchParams.set('tz', 'outside') : u.searchParams.delete('tz'); }
       else { u.searchParams.delete('j'); u.searchParams.delete('tz'); }
       history.replaceState(null, '', u);
