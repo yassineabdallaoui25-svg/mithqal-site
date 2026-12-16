@@ -192,6 +192,16 @@ HOOK = {
                'chips': [('قهوة', 12), ('طاكسي', 20), ('سناك', 30)]},
     },
 }
+NUDGE = {
+    'salary': {'fr': ('Dans l’app : ce calcul avec tes enfants, tes primes, ta fiche de paie et ta retraite.', 'Je veux l’app'),
+               'en': ('In the app: this calculation with your children, bonuses, payslip and pension.', 'I want the app'),
+               'ar': ('في التطبيق: هذا الحساب مع أطفالك ومنحك وورقة أجرك وتقاعدك.', 'أريد التطبيق')},
+    'budget': {'fr': ('Dans l’app : toutes tes dépenses, triées par catégorie, avec une alerte avant de dépasser ton budget.', 'Je veux l’app'),
+               'en': ('In the app: all your spending, sorted by category, with an alert before you go over budget.', 'I want the app'),
+               'ar': ('في التطبيق: كل مصاريفك مرتبة حسب الفئة، مع تنبيه قبل تجاوز ميزانيتك.', 'أريد التطبيق')},
+}
+STICKY = {'fr': ('Gratuit · Android', 'Rejoindre la bêta'), 'en': ('Free · Android', 'Join the beta'), 'ar': ('مجاني · أندرويد', 'انضم إلى النسخة التجريبية')}
+CYCLE = {'salary': [2, 3, 4, 5, 6, 7], 'budget': [1, 3, 4, 5, 6]}  # screens the front phone of the hero plays through
 OTHER = {  # cross-sell card at the end of each page: key = the page's app, value = the other app
     'salary': {'fr': ('MITHQAL Budget', 'Tu sais ce que tu gagnes. Sache maintenant où ça part.', 'Découvrir Budget'),
                'en': ('MITHQAL Budget', 'You know what you earn. Now see where it goes.', 'Discover Budget'),
@@ -216,7 +226,7 @@ def fmt(l, x, dec=2):
     return s.replace(' ', ' ') if l == 'fr' else s.replace(' ', '.')
 
 
-def hook(app, l):
+def hook(app, l, mail=''):
     h = HOOK[app][l]
     cfg = {'num': X[l]['num'], 'sub': h['sub'], 'same': h.get('same', '')}
     if app == 'salary':
@@ -230,7 +240,8 @@ def hook(app, l):
     return (f'<div class="ap-hook" data-hook="{app}" data-cfg="{E(json.dumps(cfg, ensure_ascii=False))}"><p class="ap-hook-t"><span class="ap-live" aria-hidden="true"></span>{E(h["t"])}</p>'
             f'{chips}<div class="ap-hook-row"><label class="ap-hook-l"><span>{E(h["label"])}</span><span class="ap-hook-in"><input type="text" inputmode="decimal" value="{start}" aria-label="{E(h["label"])}"><i>{E(h["unit"])}</i></span></label>'
             f'<div class="ap-hook-res"><span>{E(h["res"])}</span><b class="ap-big"><output class="num" aria-live="polite" data-v="{raw}">{big}</output> <i>{CUR[l]}</i></b></div></div>'
-            f'<p class="ap-hook-sub num">{E(sub)}</p><p class="ap-hook-note">{E(h["note"])}</p></div>')
+            f'<p class="ap-hook-sub num">{E(sub)}</p><p class="ap-hook-note">{E(h["note"])}</p>'
+            f'<div class="ap-nudge" hidden><span>{E(NUDGE[app][l][0])}</span><a class="btn" href="{E(mail)}" data-track="beta_mail" data-app="{app}" data-where="{app}_nudge">{E(NUDGE[app][l][1])}</a></div></div>')
 
 
 
@@ -242,8 +253,9 @@ def salary_img(l, n, sizes, lazy=True, alt=''):
 
 
 def budget_img(n, lazy=True, alt='', sizes='(max-width:820px) 64vw, 260px'):
-    b = f'/assets/screens/budget/dev/{n:02d}'
-    return (f'<span class="device dv-bd"><span class="dv-screen"><img src="{b}-540.webp" srcset="{b}-360.webp 360w, {b}-540.webp 540w" sizes="{sizes}" alt="{E(alt)}" width="540" height="936"'
+    # real Budget screens re-framed to the same full phone (540x1200) as Salary: _tools/budget_screens.py
+    b = f'/assets/screens/budget/full/{n:02d}'
+    return (f'<span class="device"><span class="dv-screen"><img src="{b}-540.webp" srcset="{b}-270.webp 270w, {b}-405.webp 405w, {b}-540.webp 540w" sizes="{sizes}" alt="{E(alt)}" width="540" height="1200"'
             f'{" loading=\"lazy\"" if lazy else " fetchpriority=\"high\""} decoding="async"></span></span>')
 
 
@@ -270,9 +282,10 @@ def main(app, l, faq):
 
     back, front = (1, 2) if app == 'salary' else (2, 1)
     visual = (f'<div class="ap-phones"><div class="ap-back">{img(app, l, back, "(max-width:820px) 46vw, 220px", True, alt)}</div>'
-              f'<div class="ap-front">{img(app, l, front, "(max-width:820px) 52vw, 260px", False, alt)}</div></div>')
+              f'<div class="ap-front" data-cycle="{",".join(f"{n:02d}" for n in CYCLE[app])}" data-base="{"/assets/screens/salary/" + l if app == "salary" else "/assets/screens/budget/full"}">'
+              f'{img(app, l, front, "(max-width:820px) 52vw, 260px", False, alt)}</div></div>')
     hero = (f'<section class="sec hero ap-hero"><div class="wrap"><div class="ap-copy"><p class="ap-eyebrow">{E(t["eyebrow"])}</p>'
-            f'<h1>{E(t["h1"])}</h1><p class="lede">{E(t["lede"])}</p>{hook(app, l)}{ctas("hero")}<p class="ap-under">{E(t["under"])}</p></div>{visual}</div></section>\n')
+            f'<h1>{E(t["h1"])}</h1><p class="lede">{E(t["lede"])}</p>{hook(app, l, mail)}{ctas("hero")}<p class="ap-under">{E(t["under"])}</p></div>{visual}</div></section>\n')
     rows = ''
     for i, (n, h, p, pts) in enumerate(t['ben']):
         li = ''.join(f'<li>{E(x)}</li>' for x in pts)
@@ -297,6 +310,7 @@ def main(app, l, faq):
             f'<p class="fine"><a href="{PRIV[app][l]}">{E(t["priv"])}</a></p></div></section>\n'
             f'<section class="sec paper"><div class="wrap prose"><h2>{E(t["faq_h"])}</h2>{faqh}</div></section>\n'
             f'<section class="sec ap-final"><div class="wrap"><h2>{E(t["final_h"])}</h2><p class="lede">{E(t["final_p"])}</p>{ctas("final")}{other_card}</div></section>\n'
+            f'<div class="ap-sticky" hidden><span>{E(STICKY[l][0])}</span><a class="btn" href="{E(mail)}" data-track="beta_mail" data-app="{app}" data-where="{app}_sticky">{E(STICKY[l][1])}</a></div>\n'
             f'{SCRIPTS[app]}')
     return '<main id="main">\n' + hero + bens + gallery + tail + '</main>'
 
