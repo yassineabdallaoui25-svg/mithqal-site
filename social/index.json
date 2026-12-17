@@ -491,6 +491,40 @@
    "voice": "siwis",
    "voice_done": true,
    "script_done": true
+  },
+  {
+   "n": 32,
+   "date": "2026-12-19",
+   "time": "14:00",
+   "title": "Salaire 2027 : combien tu gagnes en plus (darija)",
+   "caption": "يناير 2027: الخلصة ديالك غادي تزيد… ولا لا؟ 🤔\n6.000 درهم بروت: +16 درهم فالشهر (جوج كيسان د أتاي ☕). 8.000 درهم: +277 درهم فالشهر، يعني 3.321 درهم فالعام. 15.000 درهم: +500 درهم.\nالسبب: الجزء المعفي من الضريبة على الدخل طلع من 40.000 لـ 60.000 درهم فالعام.\nاحسب الخلصة ديالك ف mithqal.ma 👆 وقول لينا فالتعليقات: شنو غادي دير بالزيادة؟\nSalaire net 2027 : ce que la loi de finances change sur ta paie (salarié du privé, sans personne à charge).\nSource : loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11/12/2026.\nVoix : ElevenLabs (IA)\n\n#الضريبة_على_الدخل #المغرب #salairemaroc #loidefinances2027 #maroc #salaire2027",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-19-14h/01.jpg",
+    "https://mithqal.ma/social/2026-12-19-14h/02.jpg",
+    "https://mithqal.ma/social/2026-12-19-14h/03.jpg",
+    "https://mithqal.ma/social/2026-12-19-14h/04.jpg",
+    "https://mithqal.ma/social/2026-12-19-14h/05.jpg",
+    "https://mithqal.ma/social/2026-12-19-14h/06.jpg"
+   ],
+   "video": "https://assets.vidiq.com/compositions/971e72de-1ae9-4c35-8cbb-f13663374f19/wxo43g8ottfle9pqzcdhelfo.mp4",
+   "lang": "darija",
+   "voice": "elevenlabs",
+   "voice_done": true,
+   "script_done": true
+  },
+  {
+   "n": 33,
+   "date": "2026-12-19",
+   "time": "20:00",
+   "title": "Quiz TVA : le vendeur a-t-il raison ?",
+   "caption": "Le vendeur : « 1 200 MAD TTC, TVA 20 %, donc 960 HT. » Il a raison ?\n👇 Réponds en commentaire AVANT de lire la suite.\n.\n.\n.\n✅ Réponse : B, 1 000 MAD HT. On divise par 1,20 : 1 200 ÷ 1,2 = 1 000. La TVA vaut 200 MAD, soit 20 % du HT.\nLe piège : enlever 20 % du TTC (A). Ça fait 240 MAD de TVA, soit 25 % du HT.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-19-20h/01.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-19-20h/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
   }
  ]
 }

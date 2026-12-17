@@ -17,5 +17,9 @@
   "views_28d": 25000,
   "google_clicks_28d": 100
  },
- "_slots_note": "Heures de Casablanca (UTC+1 en décembre). Buffer : dueAt = <date>T<time>:00+01:00 (ne pas reprendre le +00:00 de currentTime). 14:00 = le créneau qui gagnait (publié à 13:00 UTC). 20:00 = test d'un vrai 20 h (avant : 21 h réel)."
+ "_slots_note": "Heures de Casablanca (UTC+1 en décembre). Buffer : dueAt = <date>T<time>:00+01:00 (ne pas reprendre le +00:00 de currentTime). 14:00 = le créneau qui gagnait (publié à 13:00 UTC). 20:00 = test d'un vrai 20 h (avant : 21 h réel).",
+ "voice_darija": "elevenlabs",
+ "elevenlabs_voice_id_darija": "u0TsaWvt0v8migutHM3M",
+ "elevenlabs_voice_name_darija": "Ghizlane (vidIQ / ElevenLabs, arabe)",
+ "_voice_darija_note": "Décision de Yassine (17/12) : voix ElevenLabs pour la darija. Le cloud ne peut pas télécharger assets.vidiq.com : vidiq_voiceover_generate (scriptLines) puis vidiq_compose (scènes = slides mithqal.ma, layout fit, voiceover = mcpJobId, format vertical) ; le videoUrl de vidIQ sert de 'video' dans index.json. Environ 25 crédits vidIQ par post (14 voix + 11 montage pour ~40 s)."
 }
