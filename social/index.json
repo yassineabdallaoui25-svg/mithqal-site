@@ -442,6 +442,54 @@
    "voice": "siwis",
    "voice_done": true,
    "script_done": true
+  },
+  {
+   "n": 29,
+   "date": "2026-12-17",
+   "time": "20:00",
+   "title": "Quiz amortissement au prorata",
+   "caption": "Machine de 120 000 MAD HT mise en service le 1er avril 2026, amortie sur 5 ans en linéaire. Dotation 2026 ?\n👇 Réponds en commentaire AVANT de lire la suite.\n.\n.\n.\n✅ Réponse : B, 18 000 MAD. 120 000 ÷ 5 = 24 000 par an, au prorata de 9 mois (avril à décembre) : 24 000 × 9/12 = 18 000.\nLe piège : prendre l'annuité entière (A). L'amortissement court à partir de la mise en service.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-17/01.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-17/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
+  },
+  {
+   "n": 30,
+   "date": "2026-12-18",
+   "time": "14:00",
+   "title": "Le fisc ne reconnaît pas les cadeaux à 300 MAD",
+   "caption": "200 coffrets cadeaux à 300 MAD : le fisc n'en reconnaît aucun.\nUn cadeau publicitaire n'est déductible que jusqu'à 100 MAD par unité, avec le nom ou le logo de l'entreprise. Au-delà, c'est tout le coût qui est réintégré : 60 000 MAD, soit 12 000 MAD d'IS en plus. Et la TVA sur les cadeaux n'est pas récupérable.\nTague un entrepreneur qui prépare ses cadeaux de fin d'année.\nSource : CGI 2026, art. 10-I-B-1°, 11-IV et 106. Entreprise fictive, IS à 20 %.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-18-14h/01.jpg",
+    "https://mithqal.ma/social/2026-12-18-14h/02.jpg",
+    "https://mithqal.ma/social/2026-12-18-14h/03.jpg",
+    "https://mithqal.ma/social/2026-12-18-14h/04.jpg",
+    "https://mithqal.ma/social/2026-12-18-14h/05.jpg",
+    "https://mithqal.ma/social/2026-12-18-14h/06.jpg",
+    "https://mithqal.ma/social/2026-12-18-14h/07.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-18-14h/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
+  },
+  {
+   "n": 31,
+   "date": "2026-12-18",
+   "time": "20:00",
+   "title": "Quiz intérêts courus",
+   "caption": "Emprunt de 200 000 MAD à 6 % reçu le 1er octobre 2026, intérêts payés chaque 1er octobre. Charge d'intérêts 2026 ?\n👇 Réponds en commentaire AVANT de lire la suite.\n.\n.\n.\n✅ Réponse : B, 3 000 MAD. 200 000 × 6 % × 3/12 = 3 000 d'intérêts courus non échus, à enregistrer au 31/12 même si rien n'est payé.\nLe piège : C. La charge suit la période, pas le paiement.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-18/01.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-18/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
   }
  ]
 }
