@@ -2,6 +2,13 @@
 
 **Date :** lundi 14 décembre 2026 · **Semaine :** 15/12 → 21/12/2026 · Base : rapport de l'Analyste du 12/12, Buffer (14/12, 08:40 heure de Casablanca), tâches planifiées (14/12).
 
+## ⚠️ Décision de Yassine (17/12/2026) : PRIORITAIRE et PERMANENTE (à recopier dans chaque nouvelle stratégie)
+
+1. **Ne jamais arrêter de poster** (reels et posts) : si le Rédacteur ne produit pas, la Publication écrit elle-même les posts de demain.
+2. **Plus de contenu en darija** : notre public est maintenant large, la plupart ne sont pas du métier. À partir du 19/12, au moins **1 post sur 2 en darija** (texte des slides en darija en lettres arabes, légende darija + une ligne en français), sujets du quotidien : salaire net, CNSS/AMO, prime, crédit, budget du mois, impôt sur le revenu, droits du salarié. Le français reste pour les cas chiffrés « pro » (série « Le fisc ne reconnaît pas… »).
+3. **Toujours une touche amusante**, en carrousel comme en reel : une situation que tout le monde vit (« POV : la paie tombe le 28 et le 5 c'est fini »), un « Vrai ou faux ? », un personnage fictif récurrent, une chute drôle sur la dernière slide. Humour sur des situations, jamais sur une région, une origine ou un groupe de personnes ; jamais de moquerie sur le salaire de quelqu'un ; les chiffres restent exacts et sourcés.
+4. Langage simple : zéro jargon sans explication, un seul chiffre clé par slide.
+
 **Phrase-clé : on n'a plus rien à publier depuis le 11/12. Tant que le stock est vide, aucune autre priorité ne compte. Ensuite, on refait « la voiture » en série.**
 
 ## Où on en est (objectifs au 31/12/2026)
