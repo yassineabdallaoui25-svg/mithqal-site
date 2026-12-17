@@ -1,0 +1,7 @@
+QUIZ · TVA
+Le vendeur : « 1 200 MAD TTC, TVA 20 %, donc 960 HT. » Il a raison ?
+A	Oui, 960 MAD HT
+B	Non, 1 000 MAD HT
+C	Non, 1 080 MAD HT
+
+A, B ou C ? Réponds en commentaire avant de lire la légende.
