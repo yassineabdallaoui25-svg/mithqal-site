@@ -9,7 +9,7 @@ import re
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 T = {'fr': ('Voir l’app en 20 secondes', 'avec le son', 'Fermer'), 'en': ('See the app in 20 seconds', 'sound on', 'Close'),
-     'ar': ('شوف التطبيق ف 20 ثانية', 'بالصوت', 'سد')}
+     'ar': ('شوف التطبيق ف 25 ثانية', 'بالصوت', 'سد')}
 E = lambda s: html.escape(s, quote=True)
 for app in ('salary', 'budget'):
     for l in T:
