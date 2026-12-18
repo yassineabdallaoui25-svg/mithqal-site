@@ -621,3 +621,22 @@ html[dir=rtl] .ps-row p{padding:0 32px 12px 14px}
 .sm-r small .nw{white-space:nowrap}
 /* salary calculator: the result card is as tall as the form next to it */
 @media (min-width:861px){#calc{align-items:stretch}}
+/* short app video (_tools/app_video.py) */
+.av-chip{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 18px 8px 8px;border:1px solid var(--gold);border-radius:999px;background:rgba(212,170,85,.12);color:var(--ink);font:600 1rem var(--f);cursor:pointer}
+[dir=rtl] .av-chip{padding:8px 8px 8px 18px}
+.av-chip small{font-weight:400;color:var(--ink-muted)}
+.av-chip i,.av-play i{display:grid;place-items:center;border-radius:50%;background:var(--gold);flex:none}
+.av-chip i{width:34px;height:34px}.av-play i{width:100%;height:100%}
+.av-chip i::after,.av-play i::after{content:"";border-style:solid;border-color:transparent transparent transparent var(--on-gold);border-width:7px 0 7px 11px;margin-left:3px}
+.av-play i::after{border-width:14px 0 14px 23px;margin-left:6px}
+.av-play{position:absolute;z-index:5;top:38%;inset-inline-end:32%;width:76px;height:76px;margin-inline-end:-38px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;animation:avPulse 2.4s ease-out infinite}
+.av-chip:hover,.av-chip:focus-visible{background:rgba(212,170,85,.24)}
+.av-chip:focus-visible,.av-play:focus-visible,.av-x:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+@keyframes avPulse{0%{box-shadow:0 0 0 0 rgba(212,170,85,.6)}70%,100%{box-shadow:0 0 0 24px rgba(212,170,85,0)}}
+.av-dlg{margin:auto;padding:0;border:0;background:none;width:min(92vw,400px,calc((100dvh - 120px)*.5625));max-height:none;overflow:visible;text-align:center}
+.av-dlg::backdrop{background:rgba(2,12,13,.86)}
+.av-dlg video{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;background:#04191B}
+.av-dlg .btn{display:flex;justify-content:center;margin-top:12px}
+.av-x{position:absolute;z-index:2;top:10px;inset-inline-end:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(4,25,27,.75);color:#fff;font:400 28px/1 var(--f);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.av-play{animation:none}}
+@media (max-width:480px){.av-chip small{display:none}}
