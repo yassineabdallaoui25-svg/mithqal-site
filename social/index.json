@@ -525,6 +525,40 @@
    "voice": "siwis",
    "voice_done": true,
    "script_done": true
+  },
+  {
+   "n": 34,
+   "date": "2026-12-20",
+   "time": "14:00",
+   "title": "Crédit de 608 000 MAD : combien tu rembourses vraiment (darija)",
+   "caption": "608.000 درهم من البنك على 25 عام: شحال غادي ترجّع بصح؟ 🏠\nالقسط: 3.734 درهم فالشهر. فالمجموع: تقريبا 1.120.000 درهم، منها 512.000 ديال الفوائد والضريبة عليها. شريتي دار وحدة… وخلصتي تقريبا جوج 😅\nعلى 15 عام: 4.968 درهم فالشهر، ولكن كتوفّر 226.000 درهم.\nاحسب الحالة ديالك فابور ف mithqal.ma 👆 وقول لينا فالتعليقات: 15 ولا 25 عام؟\nCoût total d'un crédit immobilier de 608 000 MAD : environ 512 000 MAD d'intérêts et de TVA sur 25 ans, 286 000 MAD sur 15 ans.\nEstimation : taux fixe 5 % hors TVA, TVA 10 % sur les intérêts, hors assurance et frais de dossier. Seule l'offre de ta banque compte.\nVoix : ElevenLabs (IA)\n\n#كريدي #قرض_السكن #المغرب #creditimmobilier #maroc #immobiliermaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-20-14h/01.jpg",
+    "https://mithqal.ma/social/2026-12-20-14h/02.jpg",
+    "https://mithqal.ma/social/2026-12-20-14h/03.jpg",
+    "https://mithqal.ma/social/2026-12-20-14h/04.jpg",
+    "https://mithqal.ma/social/2026-12-20-14h/05.jpg",
+    "https://mithqal.ma/social/2026-12-20-14h/06.jpg"
+   ],
+   "video": "https://assets.vidiq.com/compositions/971e72de-1ae9-4c35-8cbb-f13663374f19/prhsp8xccz3abi6sfn5h8nyw.mp4",
+   "lang": "darija",
+   "voice": "elevenlabs",
+   "voice_done": true,
+   "script_done": true
+  },
+  {
+   "n": 35,
+   "date": "2026-12-20",
+   "time": "20:00",
+   "title": "Quiz prime de fin d'année : combien reste en net ?",
+   "caption": "Salaire 8 000 MAD brut, prime de fin d'année 8 000 MAD brut. Combien de plus sur ton compte ?\n👇 Réponds en commentaire AVANT de lire la suite.\n.\n.\n.\n✅ Réponse : C, 5 695 MAD. Sur la prime, on retire 181 MAD d'AMO et 2 124 MAD d'IR. Pas de CNSS en plus : le plafond de 6 000 MAD est déjà atteint.\nLe piège : croire que la prime est taxée comme ton salaire (B). Ce mois-là, ton brut double, donc l'IR grimpe.\nExemple : privé, décembre 2026, sans personne à charge, IR calculé au mois. Calcul gratuit : lien en bio.\nSource : CGI 2026, art. 56, 59 et 73.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-20/01.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-20/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
   }
  ]
 }
