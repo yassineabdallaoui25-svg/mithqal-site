@@ -15,8 +15,9 @@ out.af = { rules: R.FAMILY_ALLOWANCES, byChildren: [1, 2, 3, 4, 5, 6].map(n => (
 // ---------------------------------------------------------------- paid leave
 out.leave = {
   bySeniority: [0, 5, 10, 15, 20, 25, 30].map(y => ({ years: y, days: W.leaveAccrued({ months: 12, seniorityYears: y }).yearly })),
-  // value of untaken days, 8,000 gross: daily = gross / 26
-  value8000: [5, 10, 18].map(d => ({ days: d, amount: r2(8000 / R.WORK.workDaysPerMonth * d) })),
+  // value of untaken days, 8,000 gross: daily = gross / 26, rounded to the centime first, like the engine
+  // (work.js settlement) and the paid-leave calculator (lot3.js), so the table and the calculator agree
+  value8000: [5, 10, 18].map(d => ({ days: d, amount: r2(r2(8000 / R.WORK.workDaysPerMonth) * d) })),
   daily8000: r2(8000 / R.WORK.workDaysPerMonth),
   partYear: W.leaveAccrued({ months: 7, seniorityYears: 0 })
 };

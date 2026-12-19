@@ -151,10 +151,15 @@ def related(l, exclude):
             f'<div class="slip-grid">{slip_rows(l, exclude)}<div class="slip-side">{side}</div></div></div></section><!--/mq-related-->')
 
 
+# Share boxes on net-salary pages invite to "work out your net salary"; every other page shares its own h1 (see grow.js).
+SHARE_SALARY = ('calc', 'netsalary', 'netsalary_hub')
+
+
 def share_box(l, where, url=None):
     u = UI[l]
     attrs = f' data-url="{E(url)}"' if url else ''
-    return (f'<div class="share" data-share data-where="{where}" data-text="{E(u["shareText"])}"{attrs}><span>{E(u["share"])}</span>'
+    text = f' data-text="{E(u["shareText"])}"' if where in SHARE_SALARY else ''
+    return (f'<div class="share" data-share data-where="{where}"{text}{attrs}><span>{E(u["share"])}</span>'
             f'<a class="btn wa" data-wa href="https://wa.me/" target="_blank" rel="noopener" data-track="share_whatsapp" data-where="{where}">WhatsApp</a>'
             f'<button type="button" class="btn ghost" data-native hidden>{E(u["more"])}</button>'
             f'<button type="button" class="btn ghost" data-copy data-done="{E(u["copied"])}">{E(u["copy"])}</button></div>')

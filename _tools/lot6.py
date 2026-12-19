@@ -279,7 +279,7 @@ def page_vehicle(l):
     url = f'https://mithqal.ma/{l}{VPATH}'
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'vtax': t['res']}}
     G.wr(f'{l}{VPATH}index.html', G.build(l, VPATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(t['faq'])],
-                                          ['engine/vehicle.js', 'vignette.js'], i18n))
+                                          ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/vehicle.js', 'vignette.js'], i18n))
 
 
 def page_rent(l):
@@ -309,7 +309,7 @@ def page_rent(l):
     url = f'https://mithqal.ma/{l}{RPATH}'
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'rtax': t['res']}}
     G.wr(f'{l}{RPATH}index.html', G.build(l, RPATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(t['faq'])],
-                                          ['engine/rules.js', 'engine/payroll.js', 'engine/rent.js', 'rent.js'], i18n))
+                                          ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/rent.js', 'rent.js'], i18n))
 
 
 def patch_sitemap():

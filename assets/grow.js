@@ -14,9 +14,12 @@
   const track = (n, p) => { try { window.mqTrack && window.mqTrack(n, p || {}); } catch (e) {} };
 
   // ---- share boxes: WhatsApp, native share, copy (the shared link never carries the visitor's amounts)
+  // text: the box's own data-text (net-salary pages), otherwise the page's h1, so each page is shared as what it is
+  const h1 = document.querySelector('main h1') || document.querySelector('h1');
+  const pageText = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : '';
   document.querySelectorAll('[data-share]').forEach(box => {
     const url = box.dataset.url || (location.origin + location.pathname);
-    const text = box.dataset.text || document.title;
+    const text = box.dataset.text || pageText || document.title;
     const wa = box.querySelector('[data-wa]');
     if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
     const nat = box.querySelector('[data-native]');

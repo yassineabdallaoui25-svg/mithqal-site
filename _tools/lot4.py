@@ -254,7 +254,7 @@ def page(l):
             f'<h2>FAQ</h2>{G.faq_html(faq)}<h2>{E(SRC_H[l])}</h2>{G.src_list(t["src"])}</div></section>\n' + G.related(l, 'loan'))
     url = f'https://mithqal.ma/{l}{PATH}'
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'hloan': t['res']}}
-    G.wr(f'{l}{PATH}index.html', G.build(l, PATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(faq)], ['engine/loan.js', 'loan.js'], i18n))
+    G.wr(f'{l}{PATH}index.html', G.build(l, PATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(faq)], ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/loan.js', 'loan.js'], i18n))
 
 
 # ================================================================== integration

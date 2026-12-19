@@ -269,7 +269,7 @@ def page_property(l):
     url = f'https://mithqal.ma/{l}{PPATH}'
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'ptax': t['res']}}
     G.wr(f'{l}{PPATH}index.html', G.build(l, PPATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(t['faq'])],
-                                          ['engine/property.js', 'property.js'], i18n))
+                                          ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/property.js', 'property.js'], i18n))
 
 
 def page_vat(l):
@@ -289,7 +289,7 @@ def page_vat(l):
     url = f'https://mithqal.ma/{l}{TPATH}'
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'vatc': t['res']}}
     G.wr(f'{l}{TPATH}index.html', G.build(l, TPATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(t['faq'])],
-                                          ['engine/property.js', 'property.js'], i18n))
+                                          ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/property.js', 'property.js'], i18n))
 
 
 def patch_sitemap():
