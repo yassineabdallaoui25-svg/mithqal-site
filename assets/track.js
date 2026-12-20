@@ -9,6 +9,16 @@
   d.head.appendChild(s);
 })(window, document, 'GTM-M8V8CDPJ');
 
+/* Google Ads tag (AW-987140871), added 20/12/2026 for the Google Ads account. */
+(function (w, d, id) {
+  var s = d.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  d.head.appendChild(s);
+  w.gtag('js', new Date());
+  w.gtag('config', id);
+})(window, document, 'AW-987140871');
+
 /* MITHQAL website — event hook. Cookieless; sends nothing unless an analytics provider is configured.
    Usage: <a data-track="play_click" data-app="salary">… or window.mqTrack('calc_used', {...}).
    Debug: add ?mqdebug=1 to any URL to log events to the console. */
