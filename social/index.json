@@ -559,6 +559,46 @@
    "voice": "siwis",
    "voice_done": true,
    "script_done": true
+  },
+  {
+   "n": 36,
+   "date": "2026-12-21",
+   "time": "14:00",
+   "title": "Le fisc ne reconnaît pas 30 000 MAD payés en espèces",
+   "caption": "30 000 MAD payés en espèces : le fisc n'en reconnaît que 5 000.\nEn cash, une charge est déductible jusqu'à 5 000 MAD par jour et par fournisseur, et 50 000 MAD par mois et par fournisseur. Ce qui dépasse est réintégré : ici 25 000 MAD, soit 5 000 MAD d'IS en plus. Même si la facture est vraie.\nLe bon réflexe : virement ou chèque barré non endossable. La liasse de billets impressionne ton cousin, pas le fisc 😅\nTague un entrepreneur qui paie tout en cash.\nSource : CGI 2026, art. 11-II et 106-II. Entreprise fictive, fournisseur non soumis à la TVA, IS à 20 %.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-21-14h/01.jpg",
+    "https://mithqal.ma/social/2026-12-21-14h/02.jpg",
+    "https://mithqal.ma/social/2026-12-21-14h/03.jpg",
+    "https://mithqal.ma/social/2026-12-21-14h/04.jpg",
+    "https://mithqal.ma/social/2026-12-21-14h/05.jpg",
+    "https://mithqal.ma/social/2026-12-21-14h/06.jpg",
+    "https://mithqal.ma/social/2026-12-21-14h/07.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-21-14h/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
+  },
+  {
+   "n": 37,
+   "date": "2026-12-21",
+   "time": "20:00",
+   "title": "5 000, 7 000 ou 9 000 MAD net : combien la banque te prête (darija)",
+   "caption": "5.000، 7.000 ولا 9.000 درهم صافي: شحال كيسلفك البنك؟ 🏠\nالقاعدة: الأقساط ديالك كاملين ما يفوتوش 40٪ من الخلصة الصافية. على 25 عام: 5.000 ← 325.000 درهم. 7.000 ← 455.000 درهم. 9.000 ← 586.000 درهم.\nورد البال: إلا كان عندك قسط آخر ديال 1.000 درهم فالشهر، كينقصو 162.000 درهم. الطوموبيل كلات الصالون 😅\nاحسب الحالة ديالك فابور ف mithqal.ma 👆 (بلا ما تكتب الخلصة ديالك فالتعليقات). وقول لينا: الكرا ولا الكريدي؟\nCombien la banque peut te prêter avec 5 000, 7 000 ou 9 000 MAD net : environ 325 000, 455 000 ou 586 000 MAD sur 25 ans.\nEstimation : mensualités à 40 % du net, taux fixe 5 % hors TVA, TVA 10 % sur les intérêts, hors assurance et frais. Seule l'offre de ta banque compte.\n\n#كريدي #قرض_السكن #المغرب #creditimmobilier #maroc #immobiliermaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-21/01.jpg",
+    "https://mithqal.ma/social/2026-12-21/02.jpg",
+    "https://mithqal.ma/social/2026-12-21/03.jpg",
+    "https://mithqal.ma/social/2026-12-21/04.jpg",
+    "https://mithqal.ma/social/2026-12-21/05.jpg",
+    "https://mithqal.ma/social/2026-12-21/06.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-21/short.mp4",
+   "lang": "darija",
+   "voice": "none",
+   "voice_done": true,
+   "script_done": true
   }
  ]
 }
