@@ -14,10 +14,12 @@ sys.argv = [_argv[0], _argv[1]]
 import grow as G  # noqa: E402
 sys.argv = _argv
 from grow_text import LANGS, TOOL_TXT  # noqa: E402
+import vat_categories as V  # noqa: E402
 
 D = json.load(open(sys.argv[2]))
 E, money, CUR, LOCALE = G.E, G.money, G.CUR, G.LOCALE
 TODAY = '2026-12-15'
+VAT_DAY = '2026-12-21'  # last change of the VAT page
 PPATH, TPATH = '/property-sale-tax/', '/vat-calculator/'
 
 
@@ -170,72 +172,63 @@ P = {
 T = {
     'fr': {
         'title': 'Calcul TVA Maroc 2026 : HT en TTC et TTC en HT (20 % et 10 %) | MITHQAL',
-        'desc': 'Calculateur de TVA au Maroc : passe d’un prix hors taxe à TTC ou retrouve le HT d’un prix TTC, aux taux de 20 % et 10 % en vigueur depuis la réforme 2024-2026.',
-        'h1': 'Calcul de la TVA au Maroc : HT en TTC et TTC en HT',
-        'lede': 'Entre un montant et choisis s’il est hors taxe (HT) ou toutes taxes comprises (TTC) : tu vois le HT, la TVA et le TTC, au centime.',
+        'desc': 'Calculateur de TVA au Maroc : choisis ton produit ou service, son taux s’applique tout seul (20 %, 10 % ou exonéré). HT en TTC, TTC en HT et liste des taux.',
+        'h1': 'Calcul de la TVA au Maroc : HT en TTC et TTC en HT',
+        'lede': 'Entre un montant, dis s’il est hors taxe (HT) ou toutes taxes comprises (TTC), puis choisis ton produit ou service : le bon taux s’applique tout seul.',
         'f': {'amount': 'Montant (DH)', 'from': 'Ce montant est', 'rate': 'Taux de TVA', 'other': 'Autre taux (%)'},
-        'from': [('ht', 'Hors taxe (HT)'), ('ttc', 'Toutes taxes comprises (TTC)')], 'rates': [('20', '20 % (taux normal)'), ('10', '10 % (taux réduit)'), ('other', 'Autre taux')],
+        'from': [('ht', 'Hors taxe (HT)'), ('ttc', 'Toutes taxes comprises (TTC)')], 'rates': [('20', '20 % (taux normal)'), ('10', '10 % (taux réduit)'), ('0', V.TXT['fr']['zero']), ('other', 'Autre taux')],
         'fine': 'Depuis la fin de la réforme de 2024-2026, la TVA marocaine n’a plus que deux taux : 20 % et 10 %. Les taux de 7 % et 14 % ont disparu.',
         'res': {'none': 'Entre un montant.', 'kTtc': 'Prix TTC', 'kHt': 'Prix hors taxe (HT)', 'ht': 'Hors taxe (HT)', 'vat': 'TVA à {r} %', 'ttc': 'Toutes taxes comprises (TTC)'},
         'f_h': 'Les formules', 'f_l': ['HT → TTC : TTC = HT × 1,20 à 20 % (× 1,10 à 10 %).', 'TTC → HT : HT = TTC ÷ 1,20 à 20 % (÷ 1,10 à 10 %).',
                                        'TVA contenue dans un prix TTC : TTC × 20 ÷ 120 à 20 % (soit 16,67 % du TTC), TTC × 10 ÷ 110 à 10 % (soit 9,09 % du TTC).'],
         'tbl_h': 'Tableau de conversion', 'tbl_head': ['Montant', 'TTC si HT (20 %)', 'HT si TTC (20 %)', 'TTC si HT (10 %)', 'HT si TTC (10 %)'],
-        'rates_h': 'Quel taux appliquer ?', 'rates_l': ['20 % : le taux normal, pour tout ce qui n’a pas de taux réduit (la plupart des biens et services, l’électricité depuis 2026, les services professionnels).',
-                                                        '10 % : notamment l’hôtellerie et la restauration, les opérations de banque et de crédit (dont les intérêts de ton crédit immobilier), le transport urbain et certains produits alimentaires.',
-                                                        'Exonérés : notamment le pain, le lait, les médicaments et les exportations (taux zéro).'],
-        'rates_note': 'Les listes exactes sont dans le Code général des impôts (articles 91, 92 et 99). En cas de doute sur un produit, vérifie auprès de la DGI ou de ton comptable.',
         'faq': [('Comment calculer le prix TTC au Maroc ?', 'Multiplie le prix hors taxe par 1,20 pour une TVA de 20 %, ou par 1,10 pour 10 %. Exemple : 1 000 DH HT donnent 1 200 DH TTC à 20 %.'),
                 ('Comment retrouver le prix HT à partir du TTC ?', 'Divise le prix TTC par 1,20 (TVA de 20 %) ou par 1,10 (TVA de 10 %). Exemple : 1 200 DH TTC correspondent à 1 000 DH HT à 20 %.'),
                 ('Le taux de 7 % existe-t-il encore au Maroc ?', 'Non. La réforme engagée par la loi de finances 2024 a supprimé les taux de 7 % et 14 % en 2026 : les produits concernés sont passés à 10 %, à 20 % ou en exonération.'),
+                ('Les taux de TVA changent-ils en 2027 ?', 'Non. La loi de finances 2027 garde les deux taux de 20 % et 10 %.'),
                 ('Un auto-entrepreneur facture-t-il la TVA ?', 'Non. L’auto-entrepreneur est hors du champ de la TVA : il facture sans TVA.')],
-        'src': ['Code général des impôts, articles 98 et 99 (taux de 20 % et 10 %), 91 et 92 (exonérations).',
-                'Réforme de la TVA engagée par la loi de finances 2024 (loi-cadre n° 69-19), achevée en 2026 : deux taux, 20 % et 10 %.', 'Calculs faits avec le moteur MITHQAL, vérifiés le 15 décembre 2026.'],
+        'src': ['Code général des impôts, édition 2026 (DGI) : articles 89 (opérations imposables), 91 et 92 (exonérations), 99 (taux de 20 % et 10 %).',
+                'Réforme de la TVA engagée par la loi de finances 2024 (loi-cadre n° 69-19), achevée en 2026 : deux taux, 20 % et 10 %.', 'Calculs faits avec le moteur MITHQAL, vérifiés le 21 décembre 2026.'],
     },
     'en': {
         'title': 'Morocco VAT calculator 2026: before tax to tax-inclusive and back (20% and 10%) | MITHQAL',
-        'desc': 'VAT calculator for Morocco: go from a price before tax to tax-inclusive, or find the pre-tax price of a tax-inclusive price, at the 20% and 10% rates in force since the 2024-2026 reform.',
+        'desc': 'VAT calculator for Morocco: pick your product or service and its rate is applied for you (20%, 10% or exempt). Before tax to tax-inclusive and back, with the list of rates.',
         'h1': 'Morocco VAT calculator: before tax and tax-inclusive',
-        'lede': 'Enter an amount and choose whether it is before tax (HT) or tax-inclusive (TTC): you see the pre-tax amount, the VAT and the total, to the centime.',
+        'lede': 'Enter an amount, say whether it is before tax (HT) or tax-inclusive (TTC), then pick your product or service: the right rate is applied for you.',
         'f': {'amount': 'Amount (MAD)', 'from': 'This amount is', 'rate': 'VAT rate', 'other': 'Other rate (%)'},
-        'from': [('ht', 'Before tax (HT)'), ('ttc', 'Tax-inclusive (TTC)')], 'rates': [('20', '20% (standard rate)'), ('10', '10% (reduced rate)'), ('other', 'Other rate')],
+        'from': [('ht', 'Before tax (HT)'), ('ttc', 'Tax-inclusive (TTC)')], 'rates': [('20', '20% (standard rate)'), ('10', '10% (reduced rate)'), ('0', V.TXT['en']['zero']), ('other', 'Other rate')],
         'fine': 'Since the 2024-2026 reform ended, Moroccan VAT has only two rates: 20% and 10%. The 7% and 14% rates are gone.',
         'res': {'none': 'Enter an amount.', 'kTtc': 'Tax-inclusive price', 'kHt': 'Price before tax', 'ht': 'Before tax (HT)', 'vat': 'VAT at {r}%', 'ttc': 'Tax-inclusive (TTC)'},
         'f_h': 'The formulas', 'f_l': ['Before tax → inclusive: TTC = HT × 1.20 at 20% (× 1.10 at 10%).', 'Inclusive → before tax: HT = TTC ÷ 1.20 at 20% (÷ 1.10 at 10%).',
                                        'VAT inside a tax-inclusive price: TTC × 20 ÷ 120 at 20% (16.67% of the total), TTC × 10 ÷ 110 at 10% (9.09% of the total).'],
         'tbl_h': 'Conversion table', 'tbl_head': ['Amount', 'Inclusive if pre-tax (20%)', 'Pre-tax if inclusive (20%)', 'Inclusive if pre-tax (10%)', 'Pre-tax if inclusive (10%)'],
-        'rates_h': 'Which rate applies?', 'rates_l': ['20%: the standard rate, for everything without a reduced rate (most goods and services, electricity since 2026, professional services).',
-                                                    '10%: in particular hotels and restaurants, banking and credit operations (including your mortgage interest), urban transport and some foods.',
-                                                    'Exempt: in particular bread, milk, medicines and exports (zero rate).'],
-        'rates_note': 'The exact lists are in the tax code (articles 91, 92 and 99). If unsure about a product, check with the DGI or your accountant.',
         'faq': [('How do I work out a tax-inclusive price in Morocco?', 'Multiply the pre-tax price by 1.20 for 20% VAT, or by 1.10 for 10%. Example: MAD 1,000 before tax gives MAD 1,200 at 20%.'),
                 ('How do I find the pre-tax price from a tax-inclusive price?', 'Divide the tax-inclusive price by 1.20 (20% VAT) or by 1.10 (10% VAT). Example: MAD 1,200 inclusive is MAD 1,000 before tax at 20%.'),
                 ('Does the 7% rate still exist in Morocco?', 'No. The reform launched by the 2024 Finance Law removed the 7% and 14% rates by 2026: the products concerned moved to 10%, 20% or exemption.'),
+                ('Do VAT rates change in 2027?', 'No. The 2027 Finance Law keeps the two rates of 20% and 10%.'),
                 ('Does a self-employed auto-entrepreneur charge VAT?', 'No. The auto-entrepreneur is outside VAT: they invoice without VAT.')],
-        'src': ['Tax code (CGI), articles 98 and 99 (20% and 10% rates), 91 and 92 (exemptions).',
-                'VAT reform launched by the 2024 Finance Law (framework law no. 69-19), completed in 2026: two rates, 20% and 10%.', 'Computed with the MITHQAL engine, checked on 15 December 2026.'],
+        'src': ['Tax code (CGI), 2026 edition (DGI): articles 89 (taxable operations), 91 and 92 (exemptions), 99 (20% and 10% rates).',
+                'VAT reform launched by the 2024 Finance Law (framework law no. 69-19), completed in 2026: two rates, 20% and 10%.', 'Computed with the MITHQAL engine, checked on 21 December 2026.'],
     },
     'ar': {
         'title': 'حساب الضريبة على القيمة المضافة في المغرب 2026: من دون ضريبة إلى مع الضريبة والعكس (20٪ و10٪) | MITHQAL',
-        'desc': 'حاسبة الضريبة على القيمة المضافة في المغرب: انتقل من ثمن دون ضريبة إلى ثمن مع الضريبة، أو استخرج الثمن دون ضريبة، بسعري 20٪ و10٪ الجاري بهما العمل منذ إصلاح 2024-2026.',
+        'desc': 'حاسبة الضريبة على القيمة المضافة في المغرب: اختر المنتج أو الخدمة فيطبق السعر المناسب تلقائيًا (20٪ أو 10٪ أو معفى)، من دون ضريبة إلى مع الضريبة والعكس، مع لائحة الأسعار.',
         'h1': 'حساب الضريبة على القيمة المضافة في المغرب: دون ضريبة ومع الضريبة',
-        'lede': 'أدخل مبلغًا واختر هل هو دون احتساب الضريبة أو مع احتسابها: ترى المبلغ دون ضريبة، والضريبة، والمجموع، بالسنتيم.',
+        'lede': 'أدخل مبلغًا، وحدد هل هو دون احتساب الضريبة أو مع احتسابها، ثم اختر المنتج أو الخدمة: يطبق السعر المناسب تلقائيًا.',
         'f': {'amount': 'المبلغ (درهم)', 'from': 'هذا المبلغ', 'rate': 'سعر الضريبة', 'other': 'سعر آخر (٪)'},
-        'from': [('ht', 'دون احتساب الضريبة'), ('ttc', 'مع احتساب الضريبة')], 'rates': [('20', '20٪ (السعر العادي)'), ('10', '10٪ (السعر المخفض)'), ('other', 'سعر آخر')],
+        'from': [('ht', 'دون احتساب الضريبة'), ('ttc', 'مع احتساب الضريبة')], 'rates': [('20', '20٪ (السعر العادي)'), ('10', '10٪ (السعر المخفض)'), ('0', V.TXT['ar']['zero']), ('other', 'سعر آخر')],
         'fine': 'منذ نهاية إصلاح 2024-2026، لم يعد للضريبة على القيمة المضافة في المغرب سوى سعرين: 20٪ و10٪. واختفى سعرا 7٪ و14٪.',
         'res': {'none': 'أدخل مبلغًا.', 'kTtc': 'الثمن مع الضريبة', 'kHt': 'الثمن دون ضريبة', 'ht': 'دون احتساب الضريبة', 'vat': 'الضريبة بنسبة {r}٪', 'ttc': 'مع احتساب الضريبة'},
         'f_h': 'المعادلات', 'f_l': ['من دون ضريبة إلى مع الضريبة: المبلغ × 1,20 بسعر 20٪ (× 1,10 بسعر 10٪).', 'من مع الضريبة إلى دون ضريبة: المبلغ ÷ 1,20 بسعر 20٪ (÷ 1,10 بسعر 10٪).',
                                     'الضريبة داخل ثمن مع الضريبة: المبلغ × 20 ÷ 120 بسعر 20٪ (أي 16,67٪ من المجموع)، والمبلغ × 10 ÷ 110 بسعر 10٪ (أي 9,09٪).'],
         'tbl_h': 'جدول التحويل', 'tbl_head': ['المبلغ', 'مع الضريبة إذا كان دونها (20٪)', 'دون ضريبة إذا كان معها (20٪)', 'مع الضريبة إذا كان دونها (10٪)', 'دون ضريبة إذا كان معها (10٪)'],
-        'rates_h': 'أي سعر يطبق؟', 'rates_l': ['20٪: السعر العادي، لكل ما ليس له سعر مخفض (أغلب السلع والخدمات، والكهرباء منذ 2026، والخدمات المهنية).',
-                                              '10٪: خاصة الفنادق والمطاعم، والعمليات البنكية والقروض (ومنها فوائد قرضك العقاري)، والنقل الحضري وبعض المواد الغذائية.',
-                                              'معفاة: خاصة الخبز والحليب والأدوية والصادرات (سعر صفر).'],
-        'rates_note': 'اللوائح الدقيقة في المدونة العامة للضرائب (المواد 91 و92 و99). عند الشك في منتج، تحقق لدى المديرية العامة للضرائب أو محاسبك.',
         'faq': [('كيف أحسب الثمن مع الضريبة في المغرب؟', 'اضرب الثمن دون ضريبة في 1,20 لضريبة 20٪، أو في 1,10 لـ10٪. مثال: 1.000 درهم دون ضريبة تعطي 1.200 درهم بسعر 20٪.'),
                 ('كيف أستخرج الثمن دون ضريبة من الثمن مع الضريبة؟', 'اقسم الثمن مع الضريبة على 1,20 (ضريبة 20٪) أو على 1,10 (ضريبة 10٪). مثال: 1.200 درهم مع الضريبة تقابل 1.000 درهم دون ضريبة بسعر 20٪.'),
                 ('هل ما زال سعر 7٪ موجودًا في المغرب؟', 'لا. ألغى الإصلاح الذي أطلقه قانون المالية 2024 سعري 7٪ و14٪ في 2026: انتقلت المنتجات المعنية إلى 10٪ أو 20٪ أو الإعفاء.'),
+                ('هل تتغير أسعار الضريبة على القيمة المضافة في 2027؟', 'لا. يحتفظ قانون المالية 2027 بالسعرين 20٪ و10٪.'),
                 ('هل يفوتر المقاول الذاتي الضريبة على القيمة المضافة؟', 'لا. المقاول الذاتي خارج نطاق هذه الضريبة: يفوتر دونها.')],
-        'src': ['المدونة العامة للضرائب، المادتان 98 و99 (سعرا 20٪ و10٪)، والمادتان 91 و92 (الإعفاءات).',
-                'إصلاح الضريبة على القيمة المضافة الذي أطلقه قانون المالية 2024 (القانون الإطار رقم 69.19)، واكتمل في 2026: سعران، 20٪ و10٪.', 'حسابات بمحرك MITHQAL، تم التحقق منها في 15 دجنبر 2026.'],
+        'src': ['المدونة العامة للضرائب، نسخة 2026 (المديرية العامة للضرائب): المواد 89 (العمليات الخاضعة) و91 و92 (الإعفاءات) و99 (سعرا 20٪ و10٪).',
+                'إصلاح الضريبة على القيمة المضافة الذي أطلقه قانون المالية 2024 (القانون الإطار رقم 69.19)، واكتمل في 2026: سعران، 20٪ و10٪.', 'حسابات بمحرك MITHQAL، تم التحقق منها في 21 دجنبر 2026.'],
     },
 }
 SRC_H = {'fr': 'Sources', 'en': 'Sources', 'ar': 'المصادر'}
@@ -268,14 +261,56 @@ def page_property(l):
             f'<h2>FAQ</h2>{G.faq_html(t["faq"])}<h2>{E(SRC_H[l])}</h2>{G.src_list(t["src"])}</div></section>\n' + G.related(l, 'ptax'))
     url = f'https://mithqal.ma/{l}{PPATH}'
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'ptax': t['res']}}
-    G.wr(f'{l}{PPATH}index.html', G.build(l, PPATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(t['faq'])],
-                                          ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/property.js', 'property.js'], i18n))
+    G.wr(f'{l}{PPATH}index.html', finish(G.build(l, PPATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(t['faq'])],
+                                          ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/property.js', 'property.js'], i18n), l, PPATH))
+
+
+def rate_txt(code, l):
+    v = V.TXT[l]
+    return v['out'] if code == 'h' else v['exo'] if code in 'dx' else v['pct'].format(r=V.RATE[code])
+
+
+def cat_select(l):
+    v, k = V.TXT[l], V.IDX[l]
+    o = f'<option value="" selected>{E(v["manual"])}</option>'
+    for theme, items in V.CATS:
+        o += f'<optgroup label="{E(theme[k])}">' + ''.join(
+            f'<option value="{c[0]}" data-r="{V.RATE[c[0]]}" data-a="{E(c[1])}">{E(c[2 + k])} · {E(rate_txt(c[0], l))}</option>' for c in items) + '</optgroup>'
+    return f'<label class="fld"><span>{E(v["cat"])}</span><select id="t-c">{o}</select></label>'
+
+
+CAT_CSS = ('<style>.vat-find{display:block;width:100%;min-height:52px;padding:0 16px;margin:0 0 14px;border-radius:14px;border:1.5px solid var(--text-dark-muted);background:#fff;color:var(--text-dark);font:500 1rem var(--f)}'
+           '.vat-find:focus{outline:3px solid var(--gold);outline-offset:1px}.vat-tbl th[colspan]{padding-top:22px;font-size:1rem;font-weight:700;color:var(--petrol)}'
+           '.vat-tbl td:nth-child(2){font-weight:700;white-space:nowrap}.vat-tbl td:nth-child(3){white-space:nowrap;color:var(--text-dark-muted);font-size:.88rem}'
+           '@media (max-width:560px){.vat-tbl th,.vat-tbl td{padding:10px 6px}.vat-tbl td:nth-child(3){white-space:normal}}</style>')
+
+
+def cat_table(l):
+    v, k = V.TXT[l], V.IDX[l]
+    body = ''
+    for theme, items in V.CATS:
+        body += f'<tbody><tr><th colspan="3" scope="rowgroup">{E(theme[k])}</th></tr>' + ''.join(
+            f'<tr data-c><td>{E(c[2 + k])}</td><td>{E(rate_txt(c[0], l))}</td><td>{"<bdi dir=ltr>" + E(c[1]) + "</bdi>" if c[1] else ""}</td></tr>' for c in items) + '</tbody>'
+    return (f'{CAT_CSS}<h2 id="categories">{E(v["h"])}</h2><p>{fix(v["p"], l)}</p>'
+            f'<input class="vat-find" id="t-q" type="search" autocomplete="off" placeholder="{E(v["find"])}" aria-label="{E(v["find"])}">'
+            f'<div class="scroll-x"><table class="tbl vat-tbl"><thead><tr>{"".join("<th>" + E(h) + "</th>" for h in v["head"])}</tr></thead>{body}</table></div>'
+            f'<p id="t-q0" role="status" hidden>{fix(v["none"], l)}</p><p class="fine">{fix(v["note"], l)}</p>')
+
+
+def finish(html, l, path):
+    """What later scripts add to every page: its own share image and the app script."""
+    img = f'assets/og/{l}-{path.strip("/")}.jpg'
+    if os.path.exists(os.path.join(os.path.dirname(__file__), '..', img)):
+        html = re.sub(r'(<meta property="og:image" content=")[^"]*', rf'\g<1>https://mithqal.ma/{img}', html, count=1)
+    if '/assets/pwa.js' not in html:
+        html = html.replace('</body>', '<script src="/assets/pwa.js" defer></script>\n</body>', 1)
+    return html
 
 
 def page_vat(l):
     t = T[l]
     f = t['f']
-    fields = (num_field('t-a', f['amount'], 1000, 1) + select('t-f', f['from'], t['from'], 'ht') + select('t-r', f['rate'], t['rates'], '20') + num_field('t-o', f['other'], 20, 0.1))
+    fields = (num_field('t-a', f['amount'], 1000, 1) + select('t-f', f['from'], t['from'], 'ht') + cat_select(l) + select('t-r', f['rate'], t['rates'], '20') + num_field('t-o', f['other'], 20, 0.1))
     calc = (f'<section class="sec tight" style="padding-top:0"><div class="wrap"><div class="calc" id="vatc">'
             f'<form class="form card" onsubmit="return false">{fields}<p class="fine" style="margin:0">{E(t["fine"])}</p></form>'
             f'<div class="res" id="result" aria-live="polite"></div></div>{G.share_box(l, "vat")}</div></section>\n')
@@ -283,13 +318,13 @@ def page_vat(l):
     cur = f' ({CUR[l]})'
     main = (f'<section class="sec hero tight"><div class="wrap" style="display:block"><h1>{fix(t["h1"], l)}</h1><p class="lede">{fix(t["lede"], l)}</p></div></section>\n' + calc +
             f'<section class="sec paper"><div class="wrap prose">'
+            f'{cat_table(l)}'
             f'<h2>{E(t["f_h"])}</h2>{lst(t["f_l"], l)}<h2>{E(t["tbl_h"])}</h2>{G.table([h + cur for h in t["tbl_head"]], rows)}'
-            f'<h2>{E(t["rates_h"])}</h2>{lst(t["rates_l"], l)}<p class="fine">{fix(t["rates_note"], l)}</p>'
             f'<h2>FAQ</h2>{G.faq_html(t["faq"])}<h2>{E(SRC_H[l])}</h2>{G.src_list(t["src"])}</div></section>\n' + G.related(l, 'vatc'))
     url = f'https://mithqal.ma/{l}{TPATH}'
-    i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'vatc': t['res']}}
-    G.wr(f'{l}{TPATH}index.html', G.build(l, TPATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(t['faq'])],
-                                          ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/property.js', 'property.js'], i18n))
+    i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'vatc': dict(t['res'], price=V.TXT[l]['price'], vat0=V.TXT[l]['vat0'], reg=V.TXT[l]['reg'], art=V.TXT[l]['art'])}}
+    G.wr(f'{l}{TPATH}index.html', finish(G.build(l, TPATH, t['title'], t['desc'], main, [G.app_ld(t['h1'], url, l), G.faq_ld(t['faq'])],
+                                          ['engine/rules.js', 'engine/payroll.js', 'grow.js', 'engine/property.js', 'property.js'], i18n), l, TPATH))
 
 
 def patch_sitemap():
@@ -299,6 +334,8 @@ def patch_sitemap():
             u = f'https://mithqal.ma/{l}{path}'
             if f'<loc>{u}</loc>' not in s:
                 s = s.replace('</urlset>', f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>')
+            if path == TPATH:
+                s = re.sub(rf'(<loc>{re.escape(u)}</loc>(?:(?!</url>).)*?<lastmod>)[^<]*', rf'\g<1>{VAT_DAY}', s, flags=re.S)
     G.wr('sitemap.xml', s)
 
 

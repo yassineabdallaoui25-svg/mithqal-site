@@ -39,13 +39,34 @@
       const a = num($('t-a'));
       if (!a) { out.innerHTML = `<p class="muted">${esc(R.none)}</p>`; return false; }
       const from = $('t-f').value, rate = $('t-r').value === 'other' ? num($('t-o')) : +$('t-r').value;
-      const r = P.vat(a, rate, from);
+      const r = P.vat(a, rate, from), o = $('t-c').selectedOptions[0], reg = (R.reg || {})[o.value];
+      const info = reg ? `<p class="cmp"><b>${esc(o.textContent)}</b><br>${esc(reg)}${o.dataset.a ? ' ' + esc(R.art.replace('{a}', '\u2066' + o.dataset.a + '\u2069')) : ''}</p>` : '';
+      if (!rate) {
+        out.innerHTML = `<div class="k">${esc(R.price)}</div><div class="big num">${dh(r.ht)}</div><table><tbody>${row(R.vat0, dh(0))}</tbody></table>${info}`;
+        return true;
+      }
       out.innerHTML = `<div class="k">${esc(from === 'ttc' ? R.kHt : R.kTtc)}</div><div class="big num">${dh(from === 'ttc' ? r.ht : r.ttc)}</div>
-        <table><tbody>${row(R.ht, dh(r.ht))}${row(R.vat.replace('{r}', String(rate).replace('.', en ? '.' : ',')), dh(r.vat))}${row(R.ttc, dh(r.ttc), 'tot')}</tbody></table>`;
+        <table><tbody>${row(R.ht, dh(r.ht))}${row(R.vat.replace('{r}', String(rate).replace('.', en ? '.' : ',')), dh(r.vat))}${row(R.ttc, dh(r.ttc), 'tot')}</tbody></table>${info}`;
       return true;
     };
     const sync = () => { $('t-o').closest('label').hidden = $('t-r').value !== 'other'; };
     const go = () => { sync(); tr(run()); };
+    // The category sets the rate; changing the rate by hand clears the category.
+    $('t-c').addEventListener('input', () => { const o = $('t-c').selectedOptions[0]; if (o.value) $('t-r').value = o.dataset.r; });
+    $('t-r').addEventListener('input', () => { $('t-c').value = ''; });
     vb.addEventListener('input', go); vb.addEventListener('change', go); sync(); run();
+
+    // Search in the table of categories (accents and capitals ignored)
+    const q = document.getElementById('t-q'), none = document.getElementById('t-q0');
+    const plain = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا');
+    if (q) q.addEventListener('input', () => {
+      const w = plain(q.value).split(/\s+/).filter(Boolean); let any = false;
+      document.querySelectorAll('.vat-tbl tbody').forEach(b => {
+        const head = plain(b.rows[0].textContent); let seen = false;
+        b.querySelectorAll('tr[data-c]').forEach(tr => { const s = head + ' ' + plain(tr.textContent), ok = w.every(x => s.includes(x)); tr.hidden = !ok; seen = seen || ok; });
+        b.hidden = !seen; any = any || seen;
+      });
+      none.hidden = any;
+    });
   }
 })();

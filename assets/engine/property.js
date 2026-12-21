@@ -9,7 +9,7 @@
    - Main residence occupied for at least 5 years (art. 63-II-B): exempt up to a 4,000,000 MAD sale price;
      above, the 3% minimum applies to the part of the price over 4,000,000 MAD.
    - Total property sales of the year up to 140,000 MAD (2026) / 200,000 MAD (2027 Finance Law): exempt.
-   - VAT: two rates since the 2024-2026 reform, 20% (standard) and 10% (reduced). */
+   - VAT: two rates since the 2024-2026 reform, 20% (standard) and 10% (reduced); rate of each category: _tools/vat_categories.py. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.MQProperty = factory();
