@@ -1,3 +1,20 @@
+/* Calculators keep their inputs in the address (?b=8000&...). Google tags must never see those amounts:
+   give them the address with campaign parameters only. */
+window.mqCleanUrl = function (href) {
+  try {
+    const u = new URL(href);
+    if (u.origin !== location.origin) return href;
+    Array.from(u.searchParams.keys()).forEach(function (k) {
+      if (!/^(utm_\w+|gclid|gbraid|wbraid|dclid|gclsrc|gad_\w+|srsltid|_gl)$/.test(k)) u.searchParams.delete(k);
+    });
+    u.hash = '';
+    return u.toString();
+  } catch (e) { return location.origin + location.pathname; }
+};
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+window.gtag('set', { page_location: window.mqCleanUrl(location.href), page_referrer: document.referrer ? window.mqCleanUrl(document.referrer) : '' });
+
 /* Google tag (GTM-M8V8CDPJ): loaded on every page that includes this file. */
 (function (w, d, id) {
   w.dataLayer = w.dataLayer || [];
@@ -16,7 +33,7 @@
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   d.head.appendChild(s);
   w.gtag('js', new Date());
-  w.gtag('config', id);
+  w.gtag('config', id, { page_location: w.mqCleanUrl(w.location.href) });
 })(window, document, 'AW-987140871');
 
 /* MITHQAL website — event hook. Cookieless; sends nothing unless an analytics provider is configured.
@@ -60,7 +77,7 @@
         if (sessionStorage.getItem('mq-ads-conv')) return;
         sessionStorage.setItem('mq-ads-conv', '1');
       } catch (e) { /* storage blocked: once per page instead */ }
-      window.gtag('event', 'conversion', { send_to: 'AW-987140871/RbFXCMSq-dAdEIem2tYD', value: 1.0, currency: 'MAD' });
+      window.gtag('event', 'conversion', { send_to: 'AW-987140871/RbFXCMSq-dAdEIem2tYD', value: 1.0, currency: 'MAD', page_location: window.mqCleanUrl(location.href) });
     }
   };
 
