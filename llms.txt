@@ -18,6 +18,14 @@
 - [Direct social aid](https://mithqal.ma/fr/direct-social-aid/): amounts per child 2026, MAD 500 household minimum, MAD 600 from January 2027 (draft decree 2.26.838).
 - [Overtime](https://mithqal.ma/fr/tools/overtime/), [Severance and job-loss allowance](https://mithqal.ma/fr/tools/severance-job-loss/), [CNSS pension](https://mithqal.ma/fr/tools/cnss-pension/).
 
+## Accounting firms
+- [Tools for accounting firms](https://mithqal.ma/fr/accounting-firm/): hub.
+- [2027 tax and social calendar per client](https://mithqal.ma/fr/accounting-firm/tax-calendar/): VAT, CNSS, payroll tax, corporate tax instalments, returns; export to .ics and CSV.
+- [Late penalties](https://mithqal.ma/fr/accounting-firm/late-penalties/): tax code articles 184 and 208, CNSS surcharges since April 2025.
+- [Withholding taxes](https://mithqal.ma/fr/accounting-firm/withholding-tax/): VAT 75% or 100%, fees 5% or 10%, rents, auto-entrepreneurs, 2026 and 2027 rules.
+- [Corporate tax, minimum tax and instalments](https://mithqal.ma/fr/accounting-firm/corporate-tax/): 20%, 35%, 40%, minimum tax 0.25%.
+- [VAT calculator with 75 categories](https://mithqal.ma/fr/vat-calculator/)
+
 ## Guides
 - [CNSS retirement](https://mithqal.ma/fr/cnss-retirement/): age 60, pension from 1,320 days, 50% at 3,240 days up to 70%, MAD 6,000 cap (max MAD 4,200 a month).
 - [Income tax scale 2026 and 2027 bill](https://mithqal.ma/fr/income-tax-scale/): monthly and annual brackets with the amount to deduct, professional expenses, family reduction and a worked example.

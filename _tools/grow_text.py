@@ -492,3 +492,9 @@ SLIP = {
            'featBtn': 'تحقق من ورقة أجري', 'prev': [['الضمان', '268,80', 'ok', 'صحيح'], ['التأمين', '180,80', 'ok', 'صحيح'], ['الضريبة', '‎+50,00', 'off', 'يجب التحقق']],
            'other': 'حالات أخرى'},
 }
+
+# lot 8 (21/12/2026): tools for accounting firms (hub page)
+TOOLS.append(('firm', '/accounting-firm/', '▤'))
+TOOL_TXT['fr']['firm'] = ('Espace cabinet comptable', 'Échéancier 2027, pénalités, retenues à la source, IS et acomptes.')
+TOOL_TXT['en']['firm'] = ('Accounting firm tools', '2027 tax calendar, penalties, withholding taxes, corporate tax.')
+TOOL_TXT['ar']['firm'] = ('فضاء مكاتب المحاسبة', 'آجال 2027 والغرامات والحجز في المنبع والضريبة على الشركات.')
