@@ -34,7 +34,7 @@
   // ---- beta page: put the chosen app in the email
   const mail = document.querySelector('[data-beta-mail]');
   if (mail) {
-    const names = { salary: 'MITHQAL Salary', budget: 'MITHQAL Budget', qnach: 'MITHQAL QNACH' };
+    const names = { salary: 'MITHQAL Salary', budget: 'MITHQAL Budget' };
     const a = new URLSearchParams(location.search).get('app');
     const list = names[a] ? names[a] + (G.andOthers || '') : Object.values(names).join(', ');
     const body = (mail.dataset.body || '').replace('{apps}', list);
