@@ -106,7 +106,7 @@ CATS = [
 ]
 
 TXT = {
-    'fr': {'cat': 'Produit ou service', 'manual': 'Choisis une catégorie (ou un taux plus bas)', 'zero': 'Exonéré ou hors TVA (0 %)', 'exo': 'Exonéré', 'out': 'Hors TVA', 'pct': '{r} %',
+    'fr': {'cat': 'Produit ou service', 'manual': 'Choisis une catégorie', 'zero': 'Exonéré ou hors TVA (0 %)', 'exo': 'Exonéré', 'out': 'Hors TVA', 'pct': '{r} %',
            'h': 'Toutes les catégories et leur taux de TVA', 'p': 'Tape un mot pour trouver ton produit. Tout ce qui n’est ni exonéré ni au taux réduit est à 20 %.', 'find': 'Chercher (riz, hôtel, médicament…)',
            'none': 'Aucune catégorie trouvée. Un produit absent des listes du Code des impôts est au taux normal de 20 %.', 'head': ['Produit ou service', 'TVA', 'Article du CGI'],
            'note': 'Liste établie à partir du Code général des impôts 2026. Les exonérations réservées à une fondation, une agence ou un projet précis n’y sont pas. Certains avantages demandent des conditions ou une formalité : en cas de doute, vérifie auprès de la DGI ou de ton comptable.',
@@ -114,7 +114,7 @@ TXT = {
            'reg': {'n': 'Taux normal de 20 %.', 'r': 'Taux réduit de 10 %, avec droit à déduction.', 's': 'Taux réduit de 10 %, sans droit à déduction : le vendeur ne récupère pas la TVA de ses achats.',
                    'd': 'Exonéré avec droit à déduction : pas de TVA sur la facture, et le vendeur peut récupérer la TVA de ses achats.', 'x': 'Exonéré sans droit à déduction : pas de TVA sur la facture, et le vendeur ne récupère pas la TVA de ses achats.',
                    'h': 'Hors du champ de la TVA : pas de TVA à facturer.'}, 'art': 'CGI, article {a}.'},
-    'en': {'cat': 'Product or service', 'manual': 'Pick a category (or a rate below)', 'zero': 'Exempt or outside VAT (0%)', 'exo': 'Exempt', 'out': 'No VAT', 'pct': '{r}%',
+    'en': {'cat': 'Product or service', 'manual': 'Pick a category', 'zero': 'Exempt or outside VAT (0%)', 'exo': 'Exempt', 'out': 'No VAT', 'pct': '{r}%',
            'h': 'Every category and its VAT rate', 'p': 'Type a word to find your product. Anything that is neither exempt nor at the reduced rate is at 20%.', 'find': 'Search (rice, hotel, medicine…)',
            'none': 'No category found. A product missing from the tax code lists is at the 20% standard rate.', 'head': ['Product or service', 'VAT', 'Tax code article'],
            'note': 'List drawn from the 2026 tax code (CGI). Exemptions reserved for one named foundation, agency or project are left out. Some benefits need conditions or paperwork: if unsure, check with the DGI or your accountant.',
@@ -122,7 +122,7 @@ TXT = {
            'reg': {'n': '20% standard rate.', 'r': '10% reduced rate, with the right to deduct.', 's': '10% reduced rate, without the right to deduct: the seller cannot recover VAT on purchases.',
                    'd': 'Exempt with the right to deduct: no VAT on the invoice, and the seller can recover VAT on purchases.', 'x': 'Exempt without the right to deduct: no VAT on the invoice, and the seller cannot recover VAT on purchases.',
                    'h': 'Outside the scope of VAT: no VAT to charge.'}, 'art': 'Tax code (CGI), article {a}.'},
-    'ar': {'cat': 'المنتج أو الخدمة', 'manual': 'اختر فئة (أو سعرًا أسفله)', 'zero': 'معفى أو خارج الضريبة (0٪)', 'exo': 'معفى', 'out': 'خارج الضريبة', 'pct': '{r}٪',
+    'ar': {'cat': 'المنتج أو الخدمة', 'manual': 'اختر فئة', 'zero': 'معفى أو خارج الضريبة (0٪)', 'exo': 'معفى', 'out': 'خارج الضريبة', 'pct': '{r}٪',
            'h': 'كل الفئات وسعر الضريبة المطبق عليها', 'p': 'اكتب كلمة لتجد منتجك. كل ما ليس معفى ولا خاضعًا للسعر المخفض يخضع لسعر 20٪.', 'find': 'ابحث (الأرز، فندق، دواء…)',
            'none': 'لم نجد أي فئة. المنتج غير الوارد في لوائح المدونة العامة للضرائب يخضع للسعر العادي 20٪.', 'head': ['المنتج أو الخدمة', 'الضريبة', 'مادة المدونة'],
            'note': 'لائحة مستخرجة من المدونة العامة للضرائب 2026. لا تشمل الإعفاءات المخصصة لمؤسسة أو وكالة أو مشروع بعينه. بعض الامتيازات تتطلب شروطًا أو إجراءات: عند الشك، تحقق لدى المديرية العامة للضرائب أو محاسبك.',
