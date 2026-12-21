@@ -35,7 +35,7 @@
 
   // Calculators run once on load with their default amount, which used to send 'calc_used' on every page view.
   // Hold that event until the visitor actually changes a value or presses a button in the page content.
-  let interacted = false, pending = null;
+  let interacted = false, pending = null, adsSent = false;
   const onUse = function (e) {
     if (interacted || !e.isTrusted) return;
     const t = e.target;
@@ -53,6 +53,15 @@
     if (debug) console.log('[mqTrack]', name, props);
     if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, props);
     if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, props));
+    // Google Ads conversion: a visitor really used a calculator. At most once per tab session; no amounts are sent.
+    if (name === 'calc_used' && typeof window.gtag === 'function' && !adsSent) {
+      adsSent = true;
+      try {
+        if (sessionStorage.getItem('mq-ads-conv')) return;
+        sessionStorage.setItem('mq-ads-conv', '1');
+      } catch (e) { /* storage blocked: once per page instead */ }
+      window.gtag('event', 'conversion', { send_to: 'AW-987140871/RbFXCMSq-dAdEIem2tYD', value: 1.0, currency: 'MAD' });
+    }
   };
 
   document.addEventListener('click', function (e) {
