@@ -1,6 +1,6 @@
 # MITHQAL — Stratégie de la semaine (Directeur général)
 
-**Date :** lundi 14 décembre 2026 · **Semaine :** 15/12 → 21/12/2026 · Base : rapport de l'Analyste du 12/12, Buffer (14/12, 08:40 heure de Casablanca), tâches planifiées (14/12).
+**Date :** lundi 21 décembre 2026 · **Semaine :** 22/12 → 28/12/2026 · Base : rapport de l'Analyste du 19/12, Buffer (métriques du 20/12 au soir), tâches planifiées et dépôt (21/12, 08:40 UTC), solde vidIQ (21/12).
 
 ## ⚠️ Décision de Yassine (17/12/2026) : PRIORITAIRE et PERMANENTE (à recopier dans chaque nouvelle stratégie)
 
@@ -8,56 +8,65 @@
 2. **Plus de contenu en darija** : notre public est maintenant large, la plupart ne sont pas du métier. À partir du 19/12, au moins **1 post sur 2 en darija** (texte des slides en darija en lettres arabes, légende darija + une ligne en français), sujets du quotidien : salaire net, CNSS/AMO, prime, crédit, budget du mois, impôt sur le revenu, droits du salarié. Le français reste pour les cas chiffrés « pro » (série « Le fisc ne reconnaît pas… »).
 3. **Toujours une touche amusante**, en carrousel comme en reel : une situation que tout le monde vit (« POV : la paie tombe le 28 et le 5 c'est fini »), un « Vrai ou faux ? », un personnage fictif récurrent, une chute drôle sur la dernière slide. Humour sur des situations, jamais sur une région, une origine ou un groupe de personnes ; jamais de moquerie sur le salaire de quelqu'un ; les chiffres restent exacts et sourcés.
 4. Langage simple : zéro jargon sans explication, un seul chiffre clé par slide.
-5. **Voix darija = ElevenLabs** (voix Ghizlane, réglages dans studio.json « voice_darija »). Le cloud ne peut pas télécharger l'audio vidIQ : génère la voix avec vidiq_voiceover_generate puis monte la vidéo avec vidiq_compose (slides de mithqal.ma). Environ 25 crédits vidIQ par post : il en reste 61 jusqu'au 27/12, soit 2 posts en darija d'ici là ; au-delà, les posts darija sortent sans voix (slides + musique) et le français garde la voix SIWIS gratuite. Gabarit darija : _tools/social/posts6.js (police arabe, sens de lecture de droite à gauche).
+5. **Voix darija = ElevenLabs** (voix Ghizlane, réglages dans studio.json « voice_darija ») via vidiq_voiceover_generate + vidiq_compose. **Solde vidIQ au 21/12 : 9 crédits jusqu'au 27/12** (≈ 25 par post) : **aucune voix ElevenLabs cette semaine**. Les posts darija sortent **sans voix** (`_tools/social/reel_silent.py`, texte à l'écran, `"voice": "none"`), le français garde la voix SIWIS. Recharge de 150 crédits le 27/12 au soir : ElevenLabs reprend à partir des posts du 28/12. Gabarit darija : _tools/social/posts6.js (police arabe, sens de lecture de droite à gauche).
 
-**Phrase-clé : on n'a plus rien à publier depuis le 11/12. Tant que le stock est vide, aucune autre priorité ne compte. Ensuite, on refait « la voiture » en série.**
+**Phrase-clé : la darija du quotidien fait 7 fois plus de vues que nos posts en français ; on passe à 10 posts darija sur 14, et on reconstruit 4 jours d'avance pour que la publication ne tienne plus à un fil.**
 
-## Où on en est (objectifs au 31/12/2026)
+## Où on en est (objectifs au 31/12/2026, chiffres de l'Analyste du 19/12)
 
-- Abonnés cumulés : **45 / 500** (TikTok 30, IG 13, YouTube 2). +17 en 7 jours, il en faudrait 24 par jour : **l'objectif ne sera pas atteint**, on vise la meilleure pente possible.
-- Vues sur 28 jours : **10 449 / 25 000**. 911 vues/jour la semaine dernière (532 sans le post viral), il en faut ≈ 933 : c'est atteignable **seulement si on publie**.
-- Clics Google sur 28 jours : **20 / 100**. 1,7 clic/jour, il en faut 4,2. Tous les clics viennent de requêtes en arabe (SMIG, salaires 2027).
+- Abonnés cumulés : **131 / 500** (TikTok 114, IG 15, YouTube 2) ; +86 en 7 jours (12,3/jour), il en faut 31/jour : objectif **hors d'atteinte**, on maximise la pente.
+- Vues sur 28 jours : **83 206 / 25 000 : atteint** (≈ 25 600 sans la vague TikTok inexpliquée du 14/12) ; il suffit de ≈ 215 vues/jour pour le tenir au 31/12.
+- Clics Google sur 28 jours : **69 / 100** ; 7 clics/jour la semaine dernière, il en faut 2,8 : **en bonne voie**.
 
-## État de l'équipe (14/12)
+## État de l'équipe et du stock (21/12)
 
-- ✍️ Rédacteur en chef : **en panne 2 dimanches de suite** (06/12 et 13/12 : la tâche se déclenche mais aucune exécution n'est enregistrée, aucun commit). Résultat : 0 post dans social/index.json après le 10/12.
-- 📣 Publication : tourne (13/12 OK), mais n'a rien à programmer. **Buffer : 0 post programmé sur les 7 prochains jours (0 créneau sur 14).**
-- 🎬 Monteur (13/12), 💬 Community manager (13/12 21:41), 📊 Analyste (12/12) : OK.
-- Buffer, erreurs : 4 Reels Instagram en erreur « média » (07/12 → 10/12 ; déjà comptés par l'Analyste). Les fichiers refusés ont exactement les mêmes réglages que ceux qui passent (H.264 High, 1080×1920, 30 i/s, AAC 44,1 kHz, ~0,9 Mb/s) : ce n'est pas l'export, c'est Buffer/Instagram. Règle : une seule relance à +20 min, puis on laisse.
+- ✍️ **Rédacteur en chef : en panne, 3 passages de suite sans aucun commit « Rédaction: »** (15, 17 et 20/12 ; la tâche se déclenche mais aucune exécution n'est enregistrée). **Relancé ce matin à 08:38 UTC** ; vérification programmée 30 min plus tard (si rien n'arrive et que le 22/12 est vide, la Direction écrit elle-même les 2 posts du 22/12).
+- 📣 Publication : OK (20/12). C'est elle qui a écrit tous les posts du 17 au 21/12 (commits « Rédaction (Publication) ») : la continuité a tenu, mais **au jour le jour**.
+- 🎬 Monteur (20/12), 💬 Community manager (20/12 21:41), 📊 Analyste (19/12) : OK.
+- **Stock : calendrier rempli jusqu'au 21/12 inclus. 0 créneau sur 14 rempli du 22 au 28/12.** Buffer, 7 prochains jours : seulement les 2 posts du 21/12 (IG + TikTok) et 3 Shorts YouTube de promo des applis (21, 22, 23/12).
+- **Buffer, erreurs sur 7 jours : 3.** YouTube « limite quotidienne atteinte » ×2 (quiz intérêts courus 18/12, promo Salary 20/12) ; Instagram « bloqué en traitement » ×1 (darija salaire 2027 du 19/12 14:00, republié à 19:45 : 166 vues).
+
+## Les chiffres qui décident (TikTok, posts publiés du 18 au 20/12, métriques du 20/12 au soir)
+
+| Post | Langue | Vues | Temps moyen |
+|---|---|---|---|
+| Salaire 2027 : combien tu gagnes en plus | darija (voix) | **565** | **11,2 s** |
+| Crédit 608 000 MAD : combien tu rembourses (moins de 24 h) | darija (voix) | **371** | 8,1 s |
+| Quiz TVA | français | 114 | 5,2 s |
+| Le fisc ne reconnaît pas les cadeaux à 300 MAD | français | 112 | 2,9 s |
+| Quiz prime de fin d'année (moins de 24 h) | français | 32 | 4,1 s |
+| Quiz intérêts courus | français | 16 | 5,3 s |
+| 4 promos des applis Salary / Budget | FR + darija | 110 à 148 | 3,3 à 16,4 s |
+
+Darija : **468 vues en moyenne**, français : **69** (≈ 7×). La semaine d'avant, la darija crédit avait fait 8 750 vues et 70 abonnés contre 1 121 et 1 pour la même vidéo en français. Instagram suit désormais aussi la darija (206 et 166 vues contre 137, 42, 28 et 8 pour le français).
 
 ## Les 3 priorités
 
-1. **Rétablir le stock : 14 créneaux sur 14 du 15/12 au 21/12.** Chaque jour sans post coûte ~530 vues de rythme. Le Responsable publication sait monter lui-même la vidéo parlée si le Monteur n'est pas passé : il suffit que le Rédacteur écrive.
-2. **Série « Le fisc ne reconnaît pas… » à 14:00, et fin des listes « 5 … ».** Vues TikTok moyennes : cas chiffrés 1 103 (350 sans la voiture), quiz 298, listes « 5 … » 247, mémos 238. « La voiture de tourisme » : 2 610 vues TikTok, 16 partages sur 17, 10,7 s regardées (2,5× la moyenne), +8 abonnés TikTok le lendemain.
-3. **Arabe/darija pour Google : SMIG et salaire net 2027.** Requête « السميك في المغرب 2027 القطاع الخاص » : 82 impressions, position 6,8, 0 clic. Outil du site à pousser : **salaire net 2027** (/ar/blog/loi-de-finances-2027-salaire-net/), en vérifiant d'abord le statut de la loi de finances 2027 (votée ? publiée au BO ?) ; tant qu'elle n'est pas publiée : « projet, sous réserve du vote ».
+1. **Reconstruire 4 jours d'avance d'ici le jeudi 24/12** (8 créneaux sur 8 remplis de J+1 à J+4), puis ne plus jamais redescendre sous 2 jours. Rédacteur en passages de 2 posts avec push immédiat ; la Publication continue d'écrire demain si demain est vide.
+2. **10 posts darija sur 14, autour de l'argent du salarié en janvier 2027** : première paie avec le barème 2027, crédit (épisode 3 : « بغيتي دار بلا كريدي؟ شحال خاصك توفّر فالشهر؟ »), CNSS/AMO, budget de janvier après les fêtes, loyer ou crédit, « صحيح ولا غلط ؟ » en darija. Outils du site à pousser : **calculateur de salaire net 2027** (« vérifie ta paie de janvier », /ar/ pour la darija) et **simulateur de crédit immobilier** (/ar/home-loan/) pour la série crédit.
+3. **Plus de quiz d'écriture comptable ni de promo d'applis** : 16 à 114 vues pour les quiz, 110 à 148 pour les promos, et les Shorts promo saturent la limite quotidienne YouTube (2 erreurs). Le français garde 2 cas « Le fisc ne reconnaît pas… » à 14:00 et 2 posts « fiche de paie » de salarié. Bêta-testeurs : lien en bio seulement, pas de nouveau post promo.
 
-Horaires : **inchangés** (14:00 et 20:00, studio.json non modifié). Hors post viral, 14:00 fait 267 vues TikTok et 20:00 en fait 266 : aucune raison chiffrée de bouger. Voix : siwis (elevenlabs jamais testé, pas cette semaine : le stock passe avant).
+Horaires : studio.json **inchangé** (14:00 et 20:00) ; le test de 22:00 se fait post par post (champ `time`), voir plus bas. Voix : siwis (français) ; darija sans voix cette semaine (solde vidIQ).
 
 ## Consignes par agent
 
-- ✍️ **Rédacteur en chef** : dès ta prochaine exécution, remplis les créneaux à partir de demain avec ce mix de 10 : 4 cas chiffrés « Le fisc ne reconnaît pas… » à 14:00 (n°1 : voiture en leasing/LLD, puis d'autres charges plafonnées ou réintégrées vérifiées dans le CGI 2026, ex. paiements en espèces, cadeaux publicitaires ; couverture = prix d'achat → montant reconnu → coût annuel en MAD ; légende « Tague un entrepreneur qui… »), 3 quiz d'une slide à 20:00, 1 Short en darija sur le SMIG / salaire net 2027 (statut de la loi vérifié), 1 « 1 chiffre, 1 piège », 1 outil (salaire net 2027 ou vérification de fiche de paie) ; **plus aucune liste « 5 … »**.
-- 🎬 **Monteur vidéo** : cas chiffrés de 30 à 40 s, quiz de 20 s maximum ; la 1re phrase dit le montant (« Quatre cent mille dirhams de voiture… »), jamais de titre lu.
-- 📣 **Responsable publication** : programme aussi les posts d'aujourd'hui encore à venir dès qu'ils apparaissent ; si le Monteur n'est pas passé, monte la vidéo toi-même (siwis) ; Instagram « média » : une relance à +20 min, pas plus ; « STOCK VIDE » en première ligne de ton rapport tant qu'il l'est.
-- 💬 **Community manager** : priorité aux commentaires sous les cas chiffrés ; termine par une question ouverte sur le sujet (jamais sur la personne, son salaire ou ses chiffres).
-- 📊 **Analyste** : compte les créneaux publiés (/14) et les jours sans post ; mesure les 3 tests ci-dessous à 48 h ; pour chaque post, partages et temps moyen regardé TikTok.
+- ✍️ **Rédacteur en chef** : remplis 22 → 28/12 dans l'ordre : 10 darija + 2 « Le fisc ne reconnaît pas… » (FR, 14:00, ex. 24/12 et 27/12, sujets non encore traités, vérifiés dans le CGI 2026) + 2 FR « ta fiche de paie de janvier 2027 » ; mets `"time": "22:00"` (dossier social/<date>-22h) aux posts darija du soir du **23/12 et du 26/12** ; aucun quiz d'écriture comptable, aucune liste « 5… », aucune promo d'appli ; 2 posts → commit + push tout de suite.
+- 🎬 **Monteur vidéo** : darija = `reel_silent.py` (pas de crédit vidIQ cette semaine, 20 à 30 s, montant en MAD lisible dès la 1re seconde) ; français = siwis ; à partir des posts du 28/12, ElevenLabs sur la darija tant que le solde le permet.
+- 📣 **Responsable publication** : continue d'écrire toi-même les 2 posts de demain si demain est vide (méthode du Rédacteur) ; respecte le champ `time` (22:00 = `T22:00:00+01:00`) ; **YouTube : 1 Short par jour au maximum**, le post darija du jour avant les promos d'applis déjà programmées ; Instagram « bloqué en traitement » : une seule relance à +20 min.
+- 💬 **Community manager** : réponds en darija aux commentaires en darija ; sous la série crédit, ni débat religieux ni conseil d'emprunter : renvoie vers le simulateur (« احسب الحالة ديالك ف mithqal.ma ») ; ne reprends jamais un salaire donné en commentaire.
+- 📊 **Analyste** : mesure à 48 h les 3 tests ci-dessous ; compte les créneaux publiés (/14), les jours d'avance du stock chaque jour et les erreurs Buffer ; darija contre français par réseau ; continue d'isoler la vague du 14/12.
 
 ## Ce qu'on teste cette semaine (et comment on saura)
 
 | Test | Mesure à 48 h | Ça marche si |
 |---|---|---|
-| Série « Le fisc ne reconnaît pas… » (14:00) | Vues et partages TikTok par post | ≥ 600 vues et ≥ 3 partages (référence cas chiffrés hors viral : 350 vues, 0 partage) |
-| Quiz courts (≤ 20 s) à 20:00 | Vues TikTok + vues YouTube | Moyenne ≥ 300 sur TikTok (référence 266) et ≥ 50 vues YouTube sur au moins 2 Shorts |
-| Short en darija SMIG / salaire 2027 | Vues TikTok à 48 h + clics Google de la page arabe sur 7 jours | ≥ 267 vues et ≥ 3 clics, CTR > 0 sur « السميك في المغرب 2027 القطاع الخاص » |
+| 22:00 contre 20:00 (darija du soir : 23/12 et 26/12 à 22:00 ; 22, 24, 25/12 à 20:00) | Vues TikTok et temps moyen | Moyenne 22:00 ≥ 1,5 × moyenne 20:00 → on refait le test la semaine suivante, puis on change studio.json |
+| Darija **sans voix** (reel_silent) | Vues TikTok par post | ≥ 300 vues en moyenne (référence darija avec voix : 468) → on garde le format sans voix quand les crédits manquent ; sinon on priorise les crédits ElevenLabs sur 2 posts/semaine |
+| « Le fisc ne reconnaît pas… » (espèces 21/12, puis 2 nouveaux) | Vues et partages TikTok | ≥ 600 vues et ≥ 3 partages (leasing 1 715 / 6 ; cadeaux 112 / 1) → sinon la série passe à 1 post toutes les 2 semaines |
 
-Si le stock n'est pas rétabli, aucun de ces tests n'est mesurable : le seul indicateur de la semaine devient « créneaux publiés / 14 ».
-
-## Rattrapage et discipline (décidé le 14/12 avec Yassine)
-
-- Cause des pannes du Rédacteur : **limite d'utilisation du compte atteinte** (USAGE_LIMIT_REACHED à la relance du 14/12 ; mêmes symptômes les 06/12 et 13/12). Les passages de 10 posts sont trop lourds.
-- Nouveau rythme : **4 posts par passage, dimanche, mardi et jeudi à 9 h 57**, envoi sur le dépôt dès 2 posts prêts.
-- Garde-fou : chaque jour à 10 h 13, la Publication compte les créneaux des 4 prochains jours ; s'il y en a moins de 6 sur 8, elle relance le Rédacteur et prévient Yassine.
-- Rattrapage : les jours du 11 au 14/12 ne peuvent pas être publiés après coup. On compense en remettant nos formats les plus forts en tête : 15/12 « Voiture, partie 2 : leasing / LLD » (14:00) + quiz (20:00) ; 16/12 Short en darija SMIG / salaire 2027 (14:00) + quiz (20:00). Ensuite, plus aucun jour vide.
+Indicateur de discipline : **jours d'avance du stock chaque matin** (0 aujourd'hui ; cible ≥ 4 le 24/12, jamais < 2 ensuite).
 
 ## Hors équipe (en attente)
 
-- Site : mettre « السميك في المغرب 2027 القطاع الخاص » en tête du `<title>` et de la meta description de /ar/blog/loi-de-finances-2027-salaire-net/ (82 impressions, 0 clic). Aucun agent n'édite le site : à faire lors d'une prochaine session site.
+- Site : mettre « السميك في المغرب 2027 القطاع الخاص » en tête du `<title>` de /ar/blog/loi-de-finances-2027-salaire-net/ (54 impressions, position 7,7, 0 clic au 17/12). Aucun agent n'édite le site.
+- Rédacteur : s'il ne produit toujours rien après la relance de ce matin, sa tâche planifiée est à examiner par Yassine (historique des exécutions vide depuis le 15/12).
