@@ -279,7 +279,7 @@ def cat_select(l):
     return f'<label class="fld"><span>{E(v["cat"])}</span><select id="t-c">{o}</select></label>'
 
 
-CAT_CSS = ('<style>.vat-find{display:block;width:100%;min-height:52px;padding:0 16px;margin:0 0 14px;border-radius:14px;border:1.5px solid var(--text-dark-muted);background:#fff;color:var(--text-dark);font:500 1rem var(--f)}'
+CAT_CSS = ('<style>#vatc .fld[hidden]{display:none}.vat-find{display:block;width:100%;min-height:52px;padding:0 16px;margin:0 0 14px;border-radius:14px;border:1.5px solid var(--text-dark-muted);background:#fff;color:var(--text-dark);font:500 1rem var(--f)}'
            '.vat-find:focus{outline:3px solid var(--gold);outline-offset:1px}.vat-tbl th[colspan]{padding-top:22px;font-size:1rem;font-weight:700;color:var(--petrol)}'
            '.vat-tbl td:nth-child(2){font-weight:700;white-space:nowrap}.vat-tbl td:nth-child(3){white-space:nowrap;color:var(--text-dark-muted);font-size:.88rem}'
            '@media (max-width:560px){.vat-tbl th,.vat-tbl td{padding:10px 6px}.vat-tbl td:nth-child(3){white-space:normal}}</style>')
