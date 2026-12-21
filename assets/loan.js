@@ -16,7 +16,7 @@
   const num = el => { const v = parseFloat(String(el.value).replace(',', '.')); return v > 0 ? v : 0; };
   const row = (l, v, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${esc(l)}</td><td class="num">${v}</td></tr>`;
   const $ = id => box.querySelector('#' + id), out = box.querySelector('#result');
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.mqQuery || location.search);
   [['p', 'h-p'], ['a', 'h-a'], ['n', 'h-n']].forEach(([k, id]) => { if (+q.get(k) > 0) $(id).value = +q.get(k); });
   if (+q.get('y') > 0 && [...$('h-y').options].some(o => +o.value === +q.get('y'))) $('h-y').value = q.get('y');
 

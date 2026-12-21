@@ -19,7 +19,7 @@
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
   const set = (sel, txt) => { const e = $(sel); if (e) e.textContent = txt; };
 
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.mqQuery || location.search);
   if (+q.get('b') > 0) $('#y-amount').value = +q.get('b');
   if (q.get('d') !== null && +q.get('d') >= 0) $('#y-dep').value = Math.min(6, +q.get('d') | 0);
 

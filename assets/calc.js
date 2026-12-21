@@ -14,7 +14,7 @@
   const L2 = L.lines2 || {}, LA = L.allow || {};
 
   // restore from URL (?b=8000&d=2&y=2027&m=net&pr=500&pa=900&j=26&tr=500&tz=outside&re=0) so results are shareable
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.mqQuery || location.search);
   if (q.get('m') === 'net') $('input[name=mode][value=net]').checked = true;
   if (+q.get('b') > 0) $('#amount').value = +q.get('b');
   if (q.get('d') !== null && +q.get('d') >= 0) $('#dependants').value = Math.min(6, +q.get('d') | 0);

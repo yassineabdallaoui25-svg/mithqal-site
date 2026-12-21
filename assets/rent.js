@@ -14,7 +14,7 @@
   const num = el => { const v = parseFloat(String(el.value).replace(',', '.')); return v > 0 ? v : 0; };
   const row = (l, v, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${esc(l)}</td><td class="num">${v}</td></tr>`;
   const $ = id => box.querySelector('#' + id), out = box.querySelector('#result');
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.mqQuery || location.search);
   if (+q.get('r') > 0) $('r-r').value = +q.get('r');
   if (+q.get('b') > 0) $('r-b').value = +q.get('b');
   // from 1 January 2027 (Morocco time) the 2027 rules are the ones in force

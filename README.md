@@ -38,5 +38,7 @@ end of contract, direct social aid), then the "keep reading" guide cards on ever
     python3 _tools/fake_door.py      # ALWAYS after grow.py (grow.py rebuilds the salary calculator and drops it); « PDF bientôt » demand-test button (salary calculator + home loan); --remove to take it off   # « Guides pratiques » list on the blog index
     python3 _tools/og.py --missing && python3 _tools/build_search.py
 
+Privacy: after any generator, run `python3 _tools/clean_url.py` (keeps calculator amounts out of the address before Google tags load).
+
 Cache busting: ALWAYS finish with `python3 _tools/asset_version.py` (adds ?v=<hash> to every .js/.css URL),
 otherwise visitors keep an old calc.js from the service worker / browser cache and new form fields are ignored.

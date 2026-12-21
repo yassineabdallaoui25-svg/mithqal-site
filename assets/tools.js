@@ -18,7 +18,7 @@
   const track = () => { if (!tracked) { tracked = true; window.mqTrack && window.mqTrack('calc_used', { tool: kind }); } };
 
   // pre-fill from the URL, so campaign links can open a worked example
-  try { new URLSearchParams(location.search).forEach((v, k) => { const el = $('#' + k); if (el && v !== '') el.value = v; }); } catch (e) {}
+  try { new URLSearchParams(window.mqQuery || location.search).forEach((v, k) => { const el = $('#' + k); if (el && v !== '') el.value = v; }); } catch (e) {}
 
   function pension() {
     const R = window.MQRetire, t = L.t;

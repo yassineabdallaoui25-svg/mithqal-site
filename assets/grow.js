@@ -75,7 +75,7 @@
   const er = document.getElementById('emp');
   if (er) {
     const g = er.querySelector('#e-g'), d = er.querySelector('#e-d'), out = er.querySelector('#result'), R = T.res || {};
-    const q = new URLSearchParams(location.search);
+    const q = new URLSearchParams(window.mqQuery || location.search);
     if (+q.get('b') > 0) g.value = +q.get('b');
     if (q.get('d') !== null) d.value = Math.min(6, Math.max(0, +q.get('d') | 0));
     let used = false;
@@ -97,7 +97,7 @@
   const rr = document.getElementById('raise');
   if (rr) {
     const g = rr.querySelector('#r-g'), v = rr.querySelector('#r-v'), d = rr.querySelector('#r-d'), out = rr.querySelector('#result'), R = T.res || {};
-    const q = new URLSearchParams(location.search);
+    const q = new URLSearchParams(window.mqQuery || location.search);
     if (+q.get('b') > 0) g.value = +q.get('b');
     if (q.get('m') === 'dh') rr.querySelector('input[name=rmode][value=dh]').checked = true;
     if (+q.get('v') > 0) v.value = +q.get('v');
@@ -191,7 +191,7 @@
       const take = () => { const m = document.querySelector('input[name=mode]:checked'); if (m && m.value === 'net') return; const v = num(el); if (v > 0 && String(v) !== gIn.value) { gIn.value = v; run(); } };
       el.addEventListener('input', take); document.addEventListener('change', take); setTimeout(take, 0); };
     ['amount', 'e-g', 'r-g', 'gross', 'p-g', 'y-amount', 'salary'].forEach(follow);
-    const qb = +new URLSearchParams(location.search).get('b');
+    const qb = +new URLSearchParams(window.mqQuery || location.search).get('b');
     if (qb > 0 && !q) { gIn.value = qb; run(); }
   }
 })();

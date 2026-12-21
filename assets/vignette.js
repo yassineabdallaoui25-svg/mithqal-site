@@ -11,7 +11,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const row = (l, v, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${esc(l)}</td><td class="num">${v}</td></tr>`;
   const $ = id => box.querySelector('#' + id), out = box.querySelector('#result');
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.mqQuery || location.search);
   if (+q.get('cv') > 0) $('v-cv').value = +q.get('cv');
   if (['petrol', 'diesel', 'hybrid', 'electric'].includes(q.get('f'))) $('v-f').value = q.get('f');
 
