@@ -12,7 +12,7 @@ from grow_text import LANGS, TOOLS, TOOL_TXT, UI, PAGES, WHERE, PWA, SLIP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 N = json.load(open(sys.argv[1]))
-CONTACT = 'yassine.abdallaoui25@gmail.com'
+CONTACT = 'contact@mithqal.ma'
 LOCALE = {'fr': 'fr-MA', 'en': 'en-US', 'ar': 'ar-MA'}
 CUR = {'fr': 'DH', 'en': 'MAD', 'ar': 'درهم'}
 E = html.escape

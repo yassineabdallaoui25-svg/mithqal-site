@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 E = lambda s: html.escape(s, quote=True)
-CONTACT = 'yassine.abdallaoui25@gmail.com'
+CONTACT = 'contact@mithqal.ma'
 LANGS = ('fr', 'en', 'ar')
 MAIL = {
     'fr': ('Bêta MITHQAL', 'Salam,\n\nJe veux tester {app}.\nMon adresse Gmail (compte Google Play) : \n\nMerci !'),
