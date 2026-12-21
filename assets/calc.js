@@ -189,21 +189,7 @@
       ${detail}`;
 
     if (!tracked) { tracked = true; window.mqTrack && window.mqTrack('calc_used', { tool: 'salary', mode, year }); }
-    try { // shareable URL; some embedded viewers forbid history changes
-      const u = new URL(location.href);
-      u.searchParams.set('b', amount); u.searchParams.set('d', dependants); u.searchParams.set('y', year);
-      mode === 'net' ? u.searchParams.set('m', 'net') : u.searchParams.delete('m');
-      const xv = { pr: extras.taxableAllowancesMonthly, pa: extras.panierMonthly, tr: extras.transportMonthly, re: extras.representationMonthly };
-      Object.entries(xv).forEach(([k, v]) => v > 0 ? u.searchParams.set(k, v) : u.searchParams.delete(k));
-      seniorityYears > 0 ? u.searchParams.set('an', seniorityYears) : u.searchParams.delete('an');
-      insVal > 0 ? u.searchParams.set('mu', insVal) : u.searchParams.delete('mu'); insVal > 0 && insDh ? u.searchParams.set('muu', 'dh') : u.searchParams.delete('muu');
-      cimr > 0 ? u.searchParams.set('ci', cimr) : u.searchParams.delete('ci');
-      raiseVal > 0 ? u.searchParams.set('au', raiseVal) : u.searchParams.delete('au');
-      raiseVal > 0 && raiseDh ? u.searchParams.set('auu', 'dh') : u.searchParams.delete('auu');
-      if (anyExtra) { u.searchParams.set('j', extras.workedDays == null ? 26 : extras.workedDays); extras.transportZone === 'outside' ? u.searchParams.set('tz', 'outside') : u.searchParams.delete('tz'); }
-      else { u.searchParams.delete('j'); u.searchParams.delete('tz'); }
-      history.replaceState(null, '', u);
-    } catch (e) { /* keep calculating */ }
+    // The visitor's amounts are never written into the address: Google tags read it. Links with ?b=... still work.
   }
   root.addEventListener('input', run);
   root.addEventListener('change', run);

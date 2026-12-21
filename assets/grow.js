@@ -88,7 +88,6 @@
         <table><tbody>${row(R.gross, dh(gross))}${row(R.social, PLUS + ' ' + dh(e.social))}${row(R.family, PLUS + ' ' + dh(e.family))}${row(R.amo, PLUS + ' ' + dh(e.amo))}${row(R.tfp, PLUS + ' ' + dh(e.tfp))}${row(R.charges, dh(e.total), 'sub')}${row(R.cost, dh(e.cost), 'tot')}</tbody></table>
         <p class="cmp">${esc(R.per100a)} <b class="num">${f2.format(per100)}</b> ${esc(R.per100b)}</p>
         <p class="cmp">${esc(R.net)} : <b class="num">${dh(r.net.monthly)}</b>. <a href="${esc(T.calcBase)}?b=${gross}&d=${dep}">${esc(R.calc)}</a></p>`;
-      try { const u = new URL(location.href); u.searchParams.set('b', gross); u.searchParams.set('d', dep); history.replaceState(null, '', u); } catch (x) {}
       if (!used) { used = true; track('calc_used', { tool: 'employer' }); }
     };
     er.addEventListener('input', run); er.addEventListener('change', run); run();
@@ -118,7 +117,6 @@
         <table><thead><tr><th></th><th class="num">${esc(R.before)}</th><th class="num">${esc(R.after)}</th></tr></thead><tbody>
         ${row(R.gross, dh(gross), dh(to))}${row(R.net, dh(a.net.monthly), dh(b.net.monthly))}</tbody></table>
         <table><tbody><tr><td>${esc(R.gGain)}</td><td class="num">${PLUS} ${dh(gg)}</td></tr><tr><td>${esc(R.nGain)}</td><td class="num">${ng >= 0 ? PLUS : MINUS} ${dh(Math.abs(ng))}</td></tr><tr class="tot"><td>${esc(R.kept)}</td><td class="num">${pc(Math.max(0, kept))}</td></tr></tbody></table>${ask}`;
-      try { const u = new URL(location.href); u.searchParams.set('b', gross); u.searchParams.set('v', val); u.searchParams.set('m', mode); history.replaceState(null, '', u); } catch (x) {}
       if (!used) { used = true; track('calc_used', { tool: 'raise' }); }
     };
     rr.addEventListener('input', run); rr.addEventListener('change', run); run();
