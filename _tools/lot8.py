@@ -267,7 +267,7 @@ def service(l):
            '@media (max-width:760px){.svc{grid-template-columns:1fr;padding:22px}}</style>')
     return (f'{css}<section class="sec tight" id="service" style="padding-top:0"><div class="wrap"><div class="svc"><div><span class="eyebrow">{E(t["eyebrow"])}</span><h2>{fix(t["h"], l)}</h2><p>{fix(t["p"], l)}</p><ul>{"".join("<li><span>" + fix(x, l) + "</span></li>" for x in t["li"])}</ul></div>'
             f'<div class="svc-p"><b class="num">{E(t["price"])}</b><span>{E(t["per"])}</span><em>{E(t["first"])}</em><a class="btn" href="{href}" data-track="service_interest" data-where="payment_terms">{E(t["btn"])}</a>'
-            f'<span>{E(t["or"])} <a href="mailto:{m}" data-track="service_interest" data-where="payment_terms_address"><bdi>{m}</bdi></a></span></div><p class="fine">{fix(t["fine"], l)}</p></div></div></section>\n')
+            f'<span>{E(t["or"])} <a href="mailto:{m}" data-track="service_interest" data-where="payment_terms_address"><bdi>{m}</bdi></a></span><a href="/assets/files/exemple-etat-delais-paiement.xlsx" download data-track="service_sample" data-where="payment_terms">{E(t["sample"])}</a></div><p class="fine">{fix(t["fine"], l)}</p></div></div></section>\n')
 
 
 def page_tool(key, l):

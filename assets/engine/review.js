@@ -2,7 +2,7 @@
    Used by the pages (assets/firm-review.js) and by _tools/lot8_numbers.js. No UI here. Dates are 'YYYY-MM-DD' strings.
 
    Rules checked on 22/12/2026:
-   - Payment terms: commercial code art. 78-1 to 78-10 (law 69-21) and DGI circular no. 734 of 18/10/2023, read through summaries.
+   - Payment terms: commercial code art. 78-1 to 78-10 (law 69-21) and DGI circular no. 734 of 18/10/2023, read in full in its original text.
      60 days without agreement, 120 at most with one, from the invoice date; if the invoice is issued after the month of delivery, from the end of
      that month. The first day counts: 17/07/2023 + 60 days = 14/09/2023 (example of the circular). A due date on a day off moves to the next working day.
    - Fine on the amount incl. VAT: central bank policy rate of the end of the first late month, then 0.85% for each further month. Every calendar month
@@ -35,7 +35,9 @@
     small: 10000, smallFrom: '2025-01-01', perInvoice: 5000
   });
   const HOLIDAYS = ['01-01', '01-11', '01-14', '05-01', '07-30', '08-14', '08-20', '08-21', '10-31', '11-06', '11-18'];
-  const off = s => { const d = new Date(utc(s)).getUTCDay(), k = s.slice(5); return d === 0 || d === 6 || HOLIDAYS.includes(k) && !(k === '10-31' && s < '2026') && !(k === '01-14' && s < '2024'); };
+  /* religious holidays at the dates announced in Morocco; later years are not known in advance */
+  const RELIGIOUS = ['2025-03-31', '2025-04-01', '2025-06-07', '2025-06-08', '2025-06-27', '2025-09-05', '2025-09-06', '2026-03-20', '2026-03-21', '2026-05-27', '2026-05-28', '2026-06-17', '2026-08-25', '2026-08-26'];
+  const off = s => { const d = new Date(utc(s)).getUTCDay(), k = s.slice(5); return d === 0 || d === 6 || RELIGIOUS.includes(s) || HOLIDAYS.includes(k) && !(k === '10-31' && s < '2026') && !(k === '01-14' && s < '2024'); };
   const rate = ym => RULES.rates.find(r => ym >= r[0])[1];
 
   /* inv: { issued, delivered ('' = same month), amount (incl. VAT), days (agreed, 0 = none), paid ('' = unpaid) } ; until: count an unpaid invoice up to this date */
