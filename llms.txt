@@ -28,6 +28,9 @@
 - [Depreciation schedule](https://mithqal.ma/fr/accounting-firm/depreciation/): straight-line and declining balance (coefficients 1.5, 2, 3), asset register, CSV export.
 - [Moroccan chart of accounts (CGNC)](https://mithqal.ma/fr/accounting-firm/chart-of-accounts/): 724 accounts searchable by number or word, 32 typical journal entries.
 - [VAT pro rata](https://mithqal.ma/fr/accounting-firm/vat-pro-rata/): tax code article 104, 5-year adjustment of capital goods.
+- [Payment terms and fines (law 69-21)](https://mithqal.ma/fr/accounting-firm/payment-terms/): 60 or 120 days, 2.25% then 0.85% a month, fine per invoice and per quarter, import from Excel.
+- [Audit materiality and sample](https://mithqal.ma/fr/accounting-firm/audit-materiality/): ISA 320 thresholds, monetary unit sample size and selection.
+- [Closing checklist](https://mithqal.ma/fr/accounting-firm/closing-checklist/): 43 points per client with CGNC accounts, notes and export.
 - [VAT calculator with 75 categories](https://mithqal.ma/fr/vat-calculator/)
 
 ## Guides

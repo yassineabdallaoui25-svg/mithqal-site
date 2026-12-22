@@ -2,7 +2,8 @@
 """Texts of the accounting-firm tools (content lot 8, 21/12/2026), fr/en/ar. Read by lot8.py. Rules: assets/engine/firm.js."""
 BASE = '/accounting-firm/'
 PATHS = {'hub': BASE, 'fcal': BASE + 'tax-calendar/', 'fpen': BASE + 'late-penalties/', 'fwht': BASE + 'withholding-tax/', 'fcit': BASE + 'corporate-tax/',
-         'fres': BASE + 'taxable-result/', 'fdep': BASE + 'depreciation/', 'fpcm': BASE + 'chart-of-accounts/', 'fpro': BASE + 'vat-pro-rata/'}
+         'fres': BASE + 'taxable-result/', 'fdep': BASE + 'depreciation/', 'fpcm': BASE + 'chart-of-accounts/', 'fpro': BASE + 'vat-pro-rata/',
+         'fdel': BASE + 'payment-terms/', 'fmat': BASE + 'audit-materiality/', 'fchk': BASE + 'closing-checklist/'}
 CHECKED = {'fr': 'Règles vérifiées le 21 décembre 2026.', 'en': 'Rules checked on 21 December 2026.', 'ar': 'تم التحقق من القواعد في 21 دجنبر 2026.'}
 CGI = {'fr': 'Code général des impôts, édition 2026 (DGI)', 'en': 'Tax code (CGI), 2026 edition (DGI)', 'ar': 'المدونة العامة للضرائب، نسخة 2026 (المديرية العامة للضرائب)'}
 LF = {'fr': 'Loi de finances 2027 n° 60-26, Bulletin officiel n° 7568 bis du 11 décembre 2026', 'en': '2027 Finance Law no. 60-26, Official Gazette no. 7568 bis of 11 December 2026',
@@ -12,21 +13,21 @@ HUB = {
     'fr': {'title': 'Outils pour cabinets comptables au Maroc 2027 : échéancier, IS, amortissements, plan comptable | MITHQAL',
            'desc': 'Outils gratuits pour cabinets comptables et d’expertise au Maroc : échéancier 2027 par client, pénalités, retenues, IS, résultat fiscal, amortissements, plan comptable.',
            'h1': 'Espace cabinet comptable', 'nav': 'Espace cabinet', 'bar': ('Tu es comptable ?', 'Échéancier 2027, résultat fiscal, plan comptable'), 'eyebrow': 'Nouveau : pour les comptables', 'all': 'Voir tous les outils du cabinet', 'lede': 'Les calculs que tu refais chaque mois et à chaque clôture pour tes clients, avec les règles 2026 et 2027 et l’article du Code des impôts.',
-           'tools_h': 'Les outils du mois', 'close_h': 'Les outils de clôture', 'go': 'Ouvrir l’outil', 'also_h': 'Aussi utiles sur un dossier',
+           'tools_h': 'Les outils du mois', 'close_h': 'Les outils de clôture', 'review_h': 'Contrôle et audit', 'go': 'Ouvrir l’outil', 'also_h': 'Aussi utiles sur un dossier',
            'priv_h': 'Tes données restent chez toi', 'priv': 'Les calculs se font dans ton navigateur. Aucun montant ni nom de client n’est envoyé à MITHQAL.',
-           'ask_h': 'Il te manque un outil ?', 'ask': 'Seuil de signification, délais de paiement et amendes, listes de contrôle de clôture : dis-nous ce que tu refais le plus souvent, on commencera par là.', 'askBtn': 'Proposer un outil', 'back': 'Espace cabinet', 'others': 'Les autres outils du cabinet'},
+           'ask_h': 'Il te manque un outil ?', 'ask': 'Dis-nous le calcul que tu refais le plus souvent à la main : on commencera par là.', 'askBtn': 'Proposer un outil', 'back': 'Espace cabinet', 'others': 'Les autres outils du cabinet'},
     'en': {'title': 'Tools for accounting firms in Morocco 2027: tax calendar, corporate tax, depreciation, accounts | MITHQAL',
            'desc': 'Free tools for accounting and audit firms in Morocco: 2027 tax calendar per client, penalties, withholding, taxable result, depreciation, chart of accounts.',
            'h1': 'Accounting firm tools', 'nav': 'Accounting firms', 'bar': ('Accountant?', '2027 calendar, taxable result, accounts'), 'eyebrow': 'New: for accountants', 'all': 'See all the firm tools', 'lede': 'The calculations you redo every month and at every year end for your clients, with the 2026 and 2027 rules and the tax code article.',
-           'tools_h': 'Monthly tools', 'close_h': 'Year-end tools', 'go': 'Open the tool', 'also_h': 'Also useful on a client file',
+           'tools_h': 'Monthly tools', 'close_h': 'Year-end tools', 'review_h': 'Review and audit', 'go': 'Open the tool', 'also_h': 'Also useful on a client file',
            'priv_h': 'Your data stays with you', 'priv': 'Everything is calculated in your browser. No amount and no client name is sent to MITHQAL.',
-           'ask_h': 'Missing a tool?', 'ask': 'Audit materiality, payment terms and fines, closing checklists: tell us what you redo most often and we will start there.', 'askBtn': 'Suggest a tool', 'back': 'Accounting firm tools', 'others': 'Other tools for firms'},
+           'ask_h': 'Missing a tool?', 'ask': 'Tell us which calculation you still redo by hand most often: we will start there.', 'askBtn': 'Suggest a tool', 'back': 'Accounting firm tools', 'others': 'Other tools for firms'},
     'ar': {'title': 'أدوات لمكاتب المحاسبة في المغرب 2027: الآجال والضريبة على الشركات والاهتلاكات والمخطط المحاسبي | MITHQAL',
            'desc': 'أدوات مجانية لمكاتب المحاسبة والخبرة في المغرب: آجال 2027 لكل زبون، الغرامات، الحجز في المنبع، النتيجة الجبائية، الاهتلاكات، المخطط المحاسبي.',
            'h1': 'فضاء مكاتب المحاسبة', 'nav': 'مكاتب المحاسبة', 'bar': ('هل أنت محاسب؟', 'آجال 2027، النتيجة الجبائية، المخطط المحاسبي'), 'eyebrow': 'جديد: للمحاسبين', 'all': 'كل أدوات المكتب', 'lede': 'الحسابات التي تعيدها كل شهر وعند كل اختتام لزبنائك، بقواعد 2026 و2027 ومع مادة المدونة العامة للضرائب.',
-           'tools_h': 'أدوات الشهر', 'close_h': 'أدوات الاختتام', 'go': 'افتح الأداة', 'also_h': 'مفيدة أيضًا في ملف الزبون',
+           'tools_h': 'أدوات الشهر', 'close_h': 'أدوات الاختتام', 'review_h': 'المراقبة والتدقيق', 'go': 'افتح الأداة', 'also_h': 'مفيدة أيضًا في ملف الزبون',
            'priv_h': 'بياناتك تبقى عندك', 'priv': 'تتم الحسابات في متصفحك. لا يُرسل أي مبلغ ولا أي اسم زبون إلى MITHQAL.',
-           'ask_h': 'تنقصك أداة؟', 'ask': 'عتبة الأهمية في التدقيق، آجال الأداء والغرامات، لوائح مراقبة الاختتام: قل لنا ما تعيده أكثر وسنبدأ به.', 'askBtn': 'اقترح أداة', 'back': 'فضاء مكاتب المحاسبة', 'others': 'أدوات المكتب الأخرى'},
+           'ask_h': 'تنقصك أداة؟', 'ask': 'قل لنا أي حساب تعيده يدويًا أكثر من غيره وسنبدأ به.', 'askBtn': 'اقترح أداة', 'back': 'فضاء مكاتب المحاسبة', 'others': 'أدوات المكتب الأخرى'},
 }
 # hub cards: (figure, caption, title)
 CARD = {

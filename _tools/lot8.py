@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Content lots 8 (21/12/2026) and 9 (22/12/2026): « Espace cabinet comptable », 8 tools for accounting firms + a hub, in fr/en/ar.
-Idempotent. Texts: firm_text.py, firm_closing_text.py (year-end tools), pcm_text.py + pcm_accounts.txt (chart of accounts).
-Rules: assets/engine/firm.js and closing.js. Run after any change to them:
+"""Content lots 8 to 10 (21-22/12/2026): « Espace cabinet comptable », 11 tools for accounting firms + a hub, in fr/en/ar.
+Idempotent. Texts: firm_text.py, firm_closing_text.py (year-end tools), firm_review_text.py (payment terms, audit, checklist), pcm_text.py + pcm_accounts.txt (chart of accounts).
+Rules: assets/engine/firm.js, closing.js and review.js. Run after any change to them:
 
     node _tools/grow_numbers.js > /tmp/mq_numbers.json && node _tools/lot7_numbers.js > /tmp/mq_lot7.json && node _tools/lot8_numbers.js > /tmp/mq_lot8.json
     python3 _tools/lot8.py /tmp/mq_numbers.json /tmp/mq_lot7.json /tmp/mq_lot8.json
@@ -15,14 +15,16 @@ import grow as G  # noqa: E402
 import firm_text as X  # noqa: E402
 import firm_closing_text as Y  # noqa: E402
 import pcm_text as P  # noqa: E402
+import firm_review_text as Z  # noqa: E402
 from grow_text import LANGS, TOOL_TXT  # noqa: E402
 
 E, CUR, LOCALE = G.E, G.CUR, G.LOCALE
 DAY, YEAR = '2026-12-22', 2027
-TOOLS = {'fcal': X.CAL, 'fpen': X.PEN, 'fwht': X.WHT, 'fcit': X.CIT, 'fres': Y.RES, 'fdep': Y.DEP, 'fpcm': P.PCM, 'fpro': Y.PRO}
-MONTHLY, CLOSING = ('fcal', 'fpen', 'fwht', 'fcit'), ('fres', 'fdep', 'fpcm', 'fpro')
+TOOLS = {'fcal': X.CAL, 'fpen': X.PEN, 'fwht': X.WHT, 'fcit': X.CIT, 'fres': Y.RES, 'fdep': Y.DEP, 'fpcm': P.PCM, 'fpro': Y.PRO, 'fdel': Z.DEL, 'fmat': Z.MAT, 'fchk': Z.CHK}
+MONTHLY, CLOSING, REVIEW = ('fcal', 'fpen', 'fwht', 'fcit'), ('fres', 'fdep', 'fpcm', 'fpro'), ('fdel', 'fmat', 'fchk')
 for _l in LANGS:
     X.CARD[_l].update({k: tuple(v.replace('{n}', str(len(P.ACC))) for v in c) for k, c in Y.CARD[_l].items()})
+    X.CARD[_l].update(Z.CARD[_l])
 MONTHS = {'fr': 'Janvier Février Mars Avril Mai Juin Juillet Août Septembre Octobre Novembre Décembre'.split(),
           'en': 'January February March April May June July August September October November December'.split(),
           'ar': 'يناير فبراير مارس أبريل ماي يونيو يوليوز غشت شتنبر أكتوبر نونبر دجنبر'.split()}
@@ -32,6 +34,8 @@ CSS = ('<style>.calc .fld[hidden],.firm-list[hidden]{display:none!important}.fir
        '.firm-list button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font:600 1.3rem var(--f);cursor:pointer}'
        '.firm-acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;align-items:end}.firm-acts label{display:grid;gap:4px;font-size:.9rem}.firm-acts select{min-height:48px;padding:0 12px;border-radius:12px;border:1.5px solid var(--text-dark-muted);background:#fff;color:var(--text-dark);font:500 1rem var(--f)}'
        '.paper .firm-acts .btn.ghost,.paper .firm-acts .btn.ghost:hover{color:var(--text-dark);border-color:var(--text-dark-muted);background:transparent}.paper .firm-acts .btn.ghost:hover{border-color:var(--text-dark);text-decoration:underline}'
+       '.calc .chk{align-items:center!important;min-height:44px}.calc .chk input{width:20px!important;height:20px;min-height:0;flex:none;margin:0!important;padding:0}.firm-grp .chk+.chk{margin-top:-14px}@media (max-width:560px){#y-table th:nth-child(3),#y-table td:nth-child(3),#y-table th:nth-child(5),#y-table td:nth-child(5),#y-table th:nth-child(6),#y-table td:nth-child(6),#y-table th:nth-child(7),#y-table td:nth-child(7),#y-table th:nth-child(8),#y-table td:nth-child(8){display:none}}'
+       '.firm-ta{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--deep);color:var(--ink);font:500 1rem/1.5 var(--f);resize:vertical}.paper .firm-ta{background:#fff;color:var(--text-dark);border-color:var(--text-dark-muted)}.firm-lb{display:grid;gap:6px}.firm-acts input{min-height:48px;padding:0 12px;border-radius:12px;border:1.5px solid var(--text-dark-muted);background:#fff;color:var(--text-dark);font:600 1rem var(--f);width:170px}'
        '.firm-cal th[colspan]{padding-top:22px;font-size:1rem;font-weight:700;color:var(--petrol)}.firm-cal td:first-child{white-space:nowrap;font-weight:600}.firm-cal .past{opacity:.55}.firm-cal .we{display:block;font-weight:500;color:var(--text-dark-muted)}'
        '.firm-cal td:nth-child(3){overflow-wrap:anywhere}.firm-cal.solo th:nth-child(3),.firm-cal.solo td:nth-child(3){display:none}.firm-cal.solo th[colspan]{display:table-cell}.firm-back{display:inline-block;margin:0 0 10px;color:var(--gold-soft)}'
        '@media (max-width:560px){.firm-cal th,.firm-cal td{padding:10px 6px}}'
@@ -120,6 +124,20 @@ def form(key, l):
         return (text_field('d-n', f['n'], t['ph']) + S('d-k', f['k'], list(t['kinds'].items()), 'equip') + N('d-c', f['c'], 100000, 1) + date_field('d-d', f['d'], '2026-01-01').replace('min="2020', 'min="1990') +
                 S('d-m', f['m'], t['methods'], 'declining') + N('d-y', f['y'], 5, 1).replace(' min="0"', ' min="1" max="50"') + month_select('d-e', f['e'], l) +
                 f'<button type="button" class="btn" id="d-add">{E(f["add"])}</button><p class="fine" id="d-msg" role="alert" style="margin:0" hidden></p>')
+    if key == 'fdel':
+        dates = lambda k: date_field('y-' + k, f[k])
+        return (S('y-b', f['b'], t['bands'], 's') + text_field('y-s', f['s'], t['phs']) + text_field('y-n', f['n'], t['phn']) + date_field('y-i', f['i'], '2026-06-15') + N('y-a', f['a'], 60000, 1) + N('y-d', f['d'], '', 1) + date_field('y-p', f['p'], '2026-09-10') + dates('l') +
+                f'<button type="button" class="btn" id="y-add">{E(f["add"])}</button><p class="fine" id="y-msg" role="alert" style="margin:0" hidden></p>' +
+                grp(t['paste_h'], f'<label class="fld"><span>{fix(t["paste_l"], l)}</span><textarea id="y-paste" class="firm-ta" rows="6" spellcheck="false"></textarea></label><button type="button" class="btn ghost" id="y-import">{E(t["paste_b"])}</button><p class="fine" id="y-pmsg" role="status" style="margin:0" hidden></p>'))
+    if key == 'fmat':
+        n = lambda k, v: N('m-' + k, f[k], v, 1)
+        m = lambda k, v: n(k, v).replace(' min="0"', '')   # a loss or negative equity is allowed
+        return (m('profit', 1200000) + n('revenue', 18000000) + n('assets', 9500000) + m('equity', 3200000) + n('expenses', 16800000) + S('m-base', f['base'], t['bases'], 'profit') + N('m-pct', f['pct'], 5, '0.1') + n('work', 75) + n('trivial', 5) +
+                grp(t['g']['s'], n('book', 2400000) + S('m-conf', f['conf'], t['confs'], '95') + n('exp', 0), '', True))
+    if key == 'fchk':
+        years = [(str(y), str(y)) for y in range(YEAR, YEAR - 4, -1)]
+        return (text_field('c-n', f['n'], t['ph']) + S('c-y', f['y'], years, str(YEAR - 1)) + f'<button type="button" class="btn" id="c-open">{E(f["open"])}</button><p class="fine" id="c-msg" role="alert" style="margin:0" hidden></p><ul class="firm-list" id="c-files" hidden></ul>' +
+                grp(t['opts_h'], ''.join(C('c-o-' + k, v) for k, v in t['opts'].items()), '', True))
     if key == 'fpcm':
         cl = [('', t['all'])] + [(k, f'{k} · {v[LANGS.index(l)]}') for k, v in P.CLASSES.items()]
         return f'<label class="fld"><span>{E(f["q"])}</span><input id="p-q" type="text" inputmode="search" enterkeyhint="search" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{E(t["ph"])}"></label>' + S('p-c', f['c'], cl, '')
@@ -164,9 +182,35 @@ def body(key, l):
         pct = {'fr': '\u00a0%', 'en': '%', 'ar': '٪'}[l]
         ex = [[money(x[k], l) for k in ('taxable', 'credit', 'exempt')] + [f'{x["pc"]:g}'.replace('.', '.' if l == 'en' else ',') + pct] for x in D['pro']]
         h += f'<h2>{fix(t["when_h"], l)}</h2>{ul(t["when"], l)}<h2>{fix(t["ex_h"], l)}</h2>{tbl([x + cur for x in t["ex_head"][:3]] + [t["ex_head"][3]], ex, l, True)}'
-    src = t['src'] + [Y.CHECKED[l]] if key == 'fpcm' else [X.CGI[l] + (' : ' if l == 'fr' else ': ') + t['src'][0]] + t['src'][1:] + [Y.CHECKED[l]] if key in CLOSING else [X.CGI[l] + (' : ' if l == 'fr' else ': ') + t['src'][0]] + ([X.LF[l] + '.'] if key != 'fpen' else []) + t['src'][1:] + [X.CHECKED[l]]
+    if key == 'fdel':
+        sanc = [[n, money(v, l)] for (_, n), v in zip(t['bands'], D['bands'])]
+        h += f'<h2>{fix(t["sanc_h"], l)}</h2>{tbl(t["sanc_head"], sanc, l, True)}<h2>{fix(t["ex_h"], l)}</h2><p>{fix(t["ex_p"], l)}</p>'
+    if key == 'fmat':
+        pct = {'fr': '\u00a0%', 'en': '%', 'ar': '٪'}[l]
+        h += (f'<h2>{fix(t["ex_h"], l)}</h2>{tbl(t["ex_head"], [[f"{p}{pct}"] + [money(x, l) for x in v] for p, v in D["mus"]], l, True)}<p class="fine">{fix(t["ex_note"], l)}</p><h2>{fix(t["lim_h"], l)}</h2>{ul(t["lim"], l)}')
+    src = t['src'] + [Z.CHECKED[l] if key in REVIEW else Y.CHECKED[l]] if key == 'fpcm' or key in REVIEW else [X.CGI[l] + (' : ' if l == 'fr' else ': ') + t['src'][0]] + t['src'][1:] + [Y.CHECKED[l]] if key in CLOSING else [X.CGI[l] + (' : ' if l == 'fr' else ': ') + t['src'][0]] + ([X.LF[l] + '.'] if key != 'fpen' else []) + t['src'][1:] + [X.CHECKED[l]]
     faq = ''.join(f'<details><summary>{fix(q, l)}</summary><p>{fix(a, l)}</p></details>' for q, a in t['faq'])
     return h + f'<h2>FAQ</h2>{faq}<h2>{E(B.SRC_H[l])}</h2><ul class="src">{"".join("<li>" + fix(x, l) + "</li>" for x in src)}</ul>'
+
+
+def checks(l):
+    """The closing checklist: one line per point with its state, a note, the accounts and the tool that does the calculation."""
+    t, i, out, n = Z.CHK[l], LANGS.index(l), '', 0
+    st = ''.join(f'<option value="{v}">{E(x)}</option>' for v, x in t['states'])
+    for title, items in Z.CHECKS:
+        li = ''
+        for acc, cond, tool, *names in items:
+            n += 1
+            name = names[i]
+            li += (f'<li data-c="{Z.CHECKS.index((title, items))}.{items.index((acc, cond, tool, *names))}" data-a="{acc}"{f" data-if={chr(34)}{cond}{chr(34)}" if cond else ""}><div><span class="chk-t">{fix(name, l)}</span>'
+                   f'{f"<small class=num>{acc}</small>" if acc else ""}{f"<a href={chr(34)}/{l}{X.PATHS[tool]}{chr(34)} data-track={chr(34)}related{chr(34)} data-where={chr(34)}chk_{tool}{chr(34)}>{E(X.CARD[l][tool][2])}</a>" if tool else ""}</div>'
+                   f'<select aria-label="{E(name)}">{st}</select><input type="text" maxlength="300" placeholder="{E(t["noteL"])}" aria-label="{E(t["noteL"])}: {E(name)}"></li>')
+        out += f'<section><h3><span>{E(title[i])}</span> <small class="chk-n num"></small></h3><ul class="chk">{li}</ul></section>'
+    css = ('<style>#c-list section{padding:0}#c-list h3{margin:28px 0 4px;color:var(--petrol)}#c-list h3 small{font-weight:500;color:var(--text-dark-muted)}.chk{list-style:none;margin:0;padding:0}.chk li{display:grid;grid-template-columns:minmax(0,1fr) 150px 220px;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-light)}.chk li[hidden]{display:none}'
+           '.chk small{display:block;color:var(--text-dark-muted)}.chk a{display:inline-flex;align-items:center;min-height:32px;font-size:.9rem}.chk select,.chk input{min-height:44px;width:100%;padding:0 10px;border-radius:10px;border:1.5px solid var(--text-dark-muted);background:#fff;color:var(--text-dark);font:500 .95rem var(--f)}'
+           '.chk li[data-s=ok] .chk-t,.chk li[data-s=na] .chk-t{color:var(--text-dark-muted)}.chk li[data-s=ok] select{background:#DDF3E4;border-color:#1F7A45}.chk li[data-s=ko] select{background:#FBE3DF;border-color:#A8321F}.chk li[data-s=na] select{background:var(--paper-2)}'
+           '.firm-list .chk-open{min-width:0;padding:0;font:600 .95rem var(--f)}.firm-list li.on{border-color:var(--gold-soft)}@media (max-width:760px){.chk li{grid-template-columns:130px minmax(0,1fr)}.chk li>div{grid-column:1/-1}}@media print{.chk li{break-inside:avoid}}</style>')
+    return css + paper(f'<h2>{E(t["list_h"])}</h2>{acts("c-csv", "c-print", t)}<div id="c-list">{out}</div><p class="fine">{fix(t["note"], l)}</p>')
 
 
 def chart(l):
@@ -216,7 +260,7 @@ def chart(l):
 def page_tool(key, l):
     t, path, hub = TOOLS[key][l], X.PATHS[key], X.HUB[l]
     cal, desc = '', t['desc'].replace('{n}', str(len(P.ACC)))
-    group = CLOSING if key in CLOSING else MONTHLY
+    group = CLOSING if key in CLOSING else REVIEW if key in REVIEW else MONTHLY
     if key == 'fcal':
         cal = (f'<section class="sec paper firm-print"><div class="wrap"><h2>{E(t["list_h"])}</h2><div class="firm-acts"><button type="button" class="btn" id="k-ics">{E(t["ics"])}</button>'
                f'<label><span>{E(t["f"]["r"])}</span><select id="k-r">{"".join(f"<option value={chr(34)}{v}{chr(34)}{" selected" if v == "5" else ""}>{E(x)}</option>" for v, x in t["rem"])}</select></label>'
@@ -228,6 +272,15 @@ def page_tool(key, l):
         cal = paper(f'<h2>{E(t["list_h"])}</h2>{acts("d-csv", "d-print", t)}<div class="scroll-x"><table class="tbl firm-t" id="d-table"></table></div><p class="fine">{fix(t["note"], l)}</p>'
                     f'<h2 style="margin-top:36px">{E(t["reg_h"])}</h2><p class="fine" id="d-empty">{fix(t["regEmpty"], l)}</p><div id="d-reg" hidden><div class="firm-acts"><button type="button" class="btn" id="d-regcsv">{E(t["regCsv"])}</button>'
                     f'<label><span>{E(t["regYear"])}</span><select id="d-year"></select></label></div><div class="scroll-x"><table class="tbl firm-t" id="d-regt"></table></div></div>')
+    if key == 'fdel':
+        cal = paper(f'<h2>{E(t["list_h"])}</h2><p class="fine" id="y-empty">{fix(t["empty"], l)}</p><div id="y-box" hidden><div class="firm-acts"><label><span>{E(t["quarter"])}</span><select id="y-q"></select></label><button type="button" class="btn" id="y-csv">{E(t["csv"])}</button>'
+                    f'<button type="button" class="btn ghost" id="y-print">{E(t["print"])}</button><button type="button" class="btn ghost" id="y-clear">{E(t["clear"])}</button></div><p class="fine" id="y-count"></p><div class="scroll-x"><table class="tbl firm-t" id="y-table"></table></div></div><p class="fine">{fix(t["note"], l)}</p>')
+    if key == 'fmat':
+        cal = paper(f'<h2>{E(t["list_h"])}</h2><p>{fix(t["list_p"], l)}</p><label class="firm-lb firm-noprint"><span>{E(t["items"])}</span><textarea id="m-items" class="firm-ta" rows="8" spellcheck="false"></textarea></label><p class="fine" id="m-read" role="status"></p><p class="fine" id="m-wait">{fix(t["js"]["wait"], l)}</p>'
+                    f'<div id="m-tools" hidden><div class="firm-acts"><label><span>{E(t["start"])}</span><input id="m-start" type="number" inputmode="decimal" min="0.01" step="0.01"></label><button type="button" class="btn ghost" id="m-random">{E(t["random"])}</button>'
+                    f'<button type="button" class="btn" id="m-csv">{E(t["csv"])}</button><button type="button" class="btn ghost" id="m-print">{E(t["print"])}</button></div><p id="m-sel"></p><div class="scroll-x"><table class="tbl firm-t" id="m-table"></table></div></div><p class="fine">{fix(t["note"], l)}</p>')
+    if key == 'fchk':
+        cal = checks(l)
     if key == 'fpcm':
         cal = chart(l)
     main = (f'<section class="sec hero tight"><div class="wrap" style="display:block"><a class="firm-back" href="/{l}{X.BASE}">{"→" if l == "ar" else "←"} {E(hub["back"])}</a><h1>{fix(t["h1"], l)}</h1><p class="lede">{fix(t["lede"], l)}</p></div></section>\n{CSS}'
@@ -239,7 +292,7 @@ def page_tool(key, l):
         main = main.replace('<section class="sec"><div class="wrap prose">', '<section class="sec paper" style="padding-top:1px"><div class="wrap prose">')
     js = dict(t['js'], kinds=Y.KINDS) if key == 'fdep' else dict(t['js'], copied=t['copied']) if key == 'fpcm' else t['js']
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {key: js}}
-    write(l, path, t['title'], desc, main, [G.app_ld(t['h1'], f'https://mithqal.ma/{l}{path}', l), G.faq_ld(t['faq'])], ['grow.js'] + (['engine/closing.js', 'firm-closing.js'] if key in CLOSING else ['engine/firm.js', 'firm.js']), i18n)
+    write(l, path, t['title'], desc, main, [G.app_ld(t['h1'], f'https://mithqal.ma/{l}{path}', l), G.faq_ld(t['faq'])], ['grow.js'] + (['engine/closing.js', 'firm-closing.js'] if key in CLOSING else ['engine/review.js', 'firm-review.js'] if key in REVIEW else ['engine/firm.js', 'firm.js']), i18n)
 
 
 def page_hub(l):
@@ -247,6 +300,7 @@ def page_hub(l):
     main = (f'<section class="sec hero tight"><div class="wrap" style="display:block"><h1>{E(t["h1"])}</h1><p class="lede">{fix(t["lede"], l)}</p></div></section>\n'
             f'<section class="sec reads" style="padding-top:0;background:none"><div class="wrap"><div class="reads-head"><h2>{E(t["tools_h"])}</h2></div>{cards(l, only=MONTHLY)}</div></section>\n'
             f'<section class="sec reads" style="padding-top:0;background:none"><div class="wrap"><div class="reads-head"><h2>{E(t["close_h"])}</h2></div>{cards(l, only=CLOSING)}</div></section>\n'
+            f'<section class="sec reads" style="padding-top:0;background:none"><div class="wrap"><div class="reads-head"><h2>{E(t["review_h"])}</h2></div>{cards(l, only=REVIEW)}</div></section>\n'
             f'<section class="sec"><div class="wrap"><h2>{E(t["also_h"])}</h2>{also(l)}</div></section>\n'
             f'<section class="sec paper"><div class="wrap prose"><h2>{E(t["priv_h"])}</h2><p>{fix(t["priv"], l)}</p><h2>{fix(t["ask_h"], l)}</h2><p>{fix(t["ask"], l)}</p>'
             f'<p><a class="btn" href="/{l}/contact/" data-track="firm_suggest" data-where="hub">{E(t["askBtn"])}</a></p></div></section>\n')
