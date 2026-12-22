@@ -68,10 +68,10 @@ def month_select(id_, label, l):
     return B.select(id_, label, [(str(i + 1), m) for i, m in enumerate(MONTHS[l])], '12')
 
 
-def cards(l, skip=None):
+def cards(l, skip=None, only=None):
     out = ''
     for k in TOOLS:
-        if k == skip:
+        if k == skip or only and k not in only:
             continue
         fig, cap, title = X.CARD[l][k]
         out += (f'<li><a class="read" href="/{l}{X.PATHS[k]}" data-track="related" data-where="{k}"><span class="read-top"><span class="read-fig num">{E(fig)}</span></span>'
@@ -149,15 +149,42 @@ def page_hub(l):
 
 
 def write(l, path, title, desc, main, ld, scripts, i18n):
-    html = G.build(l, path, title, desc, main, ld, scripts, i18n)
+    html = nav_link(G.build(l, path, title, desc, main, ld, scripts, i18n), l, f'{l}{path}')
     if '/assets/pwa.js' not in html:
         html = html.replace('</body>', '<script src="/assets/pwa.js" defer></script>\n</body>', 1)
     os.makedirs(f'{l}{path}', exist_ok=True)
     G.wr(f'{l}{path}index.html', html)
 
 
+HOME_TOOLS = ('fcal', 'fpen', 'fwht', 'fcit')
+
+
+def nav_link(s, l, f):
+    """« Espace cabinet » is the second item of the top menu (wide menu and phone menu) on every page."""
+    cur = " aria-current='page'" if f.startswith(f'{l}{X.BASE}') else ''
+    a = f"<a{cur} href='/{l}{X.BASE}'>{E(X.HUB[l]['nav'])}</a>"
+    def one(m):
+        nav = re.sub(rf"<a[^>]* href='/{l}{X.BASE}'>[^<]*</a>", '', m.group(0))
+        return re.sub(rf"(<a[^>]* href='/{l}/'>[^<]*</a>)", lambda h: h.group(1) + a, nav, count=1)
+    return re.sub(r'<nav class="m?nav"[^>]*>.*?</nav>', one, s, flags=re.S)
+
+
+def home_block(l):
+    t = X.HUB[l]
+    return (f'<!--mq-firm--><section class="sec reads" id="cabinet" aria-labelledby="firm-h"><div class="wrap"><div class="reads-head"><span class="eyebrow">{E(t["eyebrow"])}</span><h2 id="firm-h">{E(t["h1"])}</h2></div>'
+            f'<p class="lede" style="margin:0 0 20px">{fix(t["lede"], l)}</p>{cards(l, only=HOME_TOOLS)}'
+            f'<p style="margin:20px 0 0"><a class="btn" href="/{l}{X.BASE}" data-track="related" data-where="home_firm">{E(t["all"])}</a></p></div></section><!--/mq-firm-->\n')
+
+
+def home_strip(l):
+    t = X.HUB[l]
+    return (f'<!--mq-firmbar--><a class="firmbar" href="/{l}{X.BASE}" data-track="related" data-where="home_bar"><b>{fix(t["bar"][0], l)}</b> <span>{fix(t["bar"][1], l)}</span><i aria-hidden="true">{"←" if l == "ar" else "→"}</i></a>'
+            '<style>.firmbar{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;background:var(--gold);color:#04181B;text-decoration:none;font-size:.95rem;line-height:1.35;text-align:center}'
+            '.firmbar i{font-style:normal}.firmbar:hover span{text-decoration:underline;text-underline-offset:3px}</style><!--/mq-firmbar-->\n')
+
+
 def patch_site():
-    """Footer link on every page, block on the tools page, sitemap."""
+    """Top menu and footer link on every page, blocks on the home and tools pages, sitemap."""
     for f in glob.glob('*/**/index.html', recursive=True):
         l = f.split('/')[0]
         s = open(f, encoding='utf-8').read(); o = s
@@ -166,12 +193,19 @@ def patch_site():
         if l not in LANGS:
             continue
         s = re.sub(r'<!--mq-ftools-->.*?<!--/mq-ftools-->', lambda m: G.footer_col(l), s, flags=re.S)
+        s = nav_link(s, l, f)
+        if f == f'{l}/index.html':   # home: right after the first screen
+            s = re.sub(r'<!--mq-firm-->.*?<!--/mq-firm-->\n?', '', s, flags=re.S)
+            s = re.sub(r'<!--mq-firmbar-->.*?<!--/mq-firmbar-->\n?', '', s, flags=re.S)
+            s = re.sub(r'(<main[^>]*>\n?)', lambda m: m.group(1) + home_strip(l), s, count=1)
+            assert s.count('<section class="sec paper" id="apps">') == 1
+            s = s.replace('<section class="sec paper" id="apps">', home_block(l) + '<section class="sec paper" id="apps">', 1)
         if f == f'{l}/tools/index.html':
             t = X.HUB[l]
             s = re.sub(r'<!--mq-firm-->.*?<!--/mq-firm-->\n?', '', s, flags=re.S)
             block = (f'<!--mq-firm--><section class="sec reads" aria-labelledby="firm-h"><div class="wrap"><div class="reads-head"><h2 id="firm-h"><a href="/{l}{X.BASE}" style="color:inherit">{E(t["h1"])}</a></h2></div>{cards(l)}</div></section><!--/mq-firm-->\n')
-            assert s.count('<!--/mq-tools-->\n') == 1
-            s = s.replace('<!--/mq-tools-->\n', '<!--/mq-tools-->\n' + block, 1)
+            assert s.count('<!--mq-tools-->') == 1   # first block of the page, above the payslip
+            s = s.replace('<!--mq-tools-->', block + '<!--mq-tools-->', 1)
         if s != o:
             open(f, 'w', encoding='utf-8').write(s)
     s = G.rd('sitemap.xml')
