@@ -257,6 +257,19 @@ def chart(l):
             f'<section class="sec paper" style="padding-top:1px"><div class="wrap prose"><h2>{E(t["list_h"])}</h2>{f"<p>{fix(t["gloss"], l)}</p>" if t["gloss"] else ""}<div id="p-l">{lst}</div><p class="fine">{fix(t["note"], l)}</p></div></section>\n')
 
 
+def service(l):
+    """Paid preparation service, between the calculator and the quarterly table."""
+    from urllib.parse import quote
+    t, m = Z.SERVICE[l], Z.SERVICE_MAIL
+    href = f'mailto:{m}?subject={quote(t["subject"])}&amp;body={quote(t["body"].replace(chr(10), chr(13) + chr(10)))}'
+    css = ('<style>.svc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:center;padding:28px;border-radius:20px;border:1.5px solid var(--gold);background:var(--petrol)}.svc h2{margin:6px 0 8px}.svc p{margin:0}.svc ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.svc li{display:flex;gap:10px}.svc li::before{content:"✓";color:var(--gold-soft);font-weight:700}'
+           '.svc-p{display:grid;gap:6px;justify-items:start}.svc-p b{font-size:2.4rem;line-height:1.1;color:var(--gold-soft)}.svc-p em{font-style:normal;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--gold-soft);color:var(--gold-soft);margin:4px 0 8px}.svc-p a:not(.btn){color:var(--gold-soft);overflow-wrap:anywhere}.svc .fine{grid-column:1/-1}'
+           '@media (max-width:760px){.svc{grid-template-columns:1fr;padding:22px}}</style>')
+    return (f'{css}<section class="sec tight" id="service" style="padding-top:0"><div class="wrap"><div class="svc"><div><span class="eyebrow">{E(t["eyebrow"])}</span><h2>{fix(t["h"], l)}</h2><p>{fix(t["p"], l)}</p><ul>{"".join("<li><span>" + fix(x, l) + "</span></li>" for x in t["li"])}</ul></div>'
+            f'<div class="svc-p"><b class="num">{E(t["price"])}</b><span>{E(t["per"])}</span><em>{E(t["first"])}</em><a class="btn" href="{href}" data-track="service_interest" data-where="payment_terms">{E(t["btn"])}</a>'
+            f'<span>{E(t["or"])} <a href="mailto:{m}" data-track="service_interest" data-where="payment_terms_address"><bdi>{m}</bdi></a></span></div><p class="fine">{fix(t["fine"], l)}</p></div></div></section>\n')
+
+
 def page_tool(key, l):
     t, path, hub = TOOLS[key][l], X.PATHS[key], X.HUB[l]
     cal, desc = '', t['desc'].replace('{n}', str(len(P.ACC)))
@@ -285,7 +298,7 @@ def page_tool(key, l):
         cal = chart(l)
     main = (f'<section class="sec hero tight"><div class="wrap" style="display:block"><a class="firm-back" href="/{l}{X.BASE}">{"→" if l == "ar" else "←"} {E(hub["back"])}</a><h1>{fix(t["h1"], l)}</h1><p class="lede">{fix(t["lede"], l)}</p></div></section>\n{CSS}'
             f'<section class="sec tight" style="padding-top:0"><div class="wrap"><div class="calc" id="{key}" data-year="{YEAR}"><form class="form card" onsubmit="return false">{form(key, l)}<p class="fine" style="margin:0">{fix(t["fine"], l)}</p></form>'
-            f'<div class="res" id="result" aria-live="polite"></div></div>{G.share_box(l, "firm_" + key)}</div></section>\n{cal}'
+            f'<div class="res" id="result" aria-live="polite"></div></div>{G.share_box(l, "firm_" + key)}</div></section>\n{service(l) if key == "fdel" else ""}{cal}'
             f'<section class="sec{"" if cal else " paper"}"><div class="wrap prose">{body(key, l)}</div></section>\n'
             f'<section class="sec reads"><div class="wrap"><div class="reads-head"><h2>{E(hub["others"])}</h2></div>{cards(l, key, group)}<p style="margin:20px 0 0"><a class="btn" href="/{l}{X.BASE}">{E(hub["all"])}</a></p></div></section>\n')
     if cal:  # keep the dark-on-light text styles for the reference section

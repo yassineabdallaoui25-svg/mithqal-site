@@ -228,3 +228,20 @@ def _n(o):
 for _l in CHK:   # the js texts keep their own {c} (client name)
     CHK[_l] = {k: v if k == 'js' else _n(v) for k, v in CHK[_l].items()}
     CARD[_l] = {k: tuple(_n(x) for x in v) for k, v in CARD[_l].items()}
+
+# paid preparation service shown on the payment terms page (validated by the owner on 22/12/2026: 400 MAD per client and quarter, first file 200 MAD)
+SERVICE_MAIL = 'contact@mithqal.ma'
+SERVICE = {
+    'fr': {'eyebrow': 'Service pour les cabinets', 'h': 'Tu as plusieurs clients ? On prépare l’état pour toi', 'p': 'Tu envoies la liste des factures fournisseurs, tu reçois un état Excel propre, prêt à contrôler et à viser.',
+           'li': ['Échéance, mois de retard et amende calculés pour chaque facture', 'Dates manquantes et montants douteux signalés', 'Total du trimestre, prêt à saisir sur SIMPL'],
+           'price': '400 DH', 'per': 'par client et par trimestre', 'first': 'Premier dossier à 200 DH', 'fine': 'Jusqu’à 200 factures par trimestre ; au-delà, le prix est fixé avec toi avant de commencer. Le visa et le dépôt restent faits par ton cabinet. Tu peux masquer le nom de ton client.',
+           'btn': 'Demander un premier dossier', 'or': 'Ou écris à', 'subject': 'Délais de paiement : premier dossier', 'body': 'Bonjour,\n\nJe voudrais faire préparer un état des délais de paiement.\n\nCabinet :\nNombre de clients :\nTrimestre :\nNombre de factures, environ :\n\nMerci'},
+    'en': {'eyebrow': 'Service for accounting firms', 'h': 'Several clients? We prepare the statement for you', 'p': 'You send the list of supplier invoices, you get a clean Excel statement, ready to review and certify.',
+           'li': ['Due date, months late and fine worked out for each invoice', 'Missing dates and doubtful amounts flagged', 'Quarter total, ready to enter on SIMPL'],
+           'price': 'MAD 400', 'per': 'per client and per quarter', 'first': 'First file at MAD 200', 'fine': 'Up to 200 invoices per quarter; above that, the price is agreed with you before starting. Certification and filing stay with your firm. You can hide your client’s name.',
+           'btn': 'Ask for a first file', 'or': 'Or write to', 'subject': 'Payment terms: first file', 'body': 'Hello,\n\nI would like a payment terms statement prepared.\n\nFirm:\nNumber of clients:\nQuarter:\nApproximate number of invoices:\n\nThank you'},
+    'ar': {'eyebrow': 'خدمة لمكاتب المحاسبة', 'h': 'لديك عدة زبناء؟ نحضّر لك البيان', 'p': 'ترسل لائحة فواتير الموردين، وتتوصل ببيان Excel منظم وجاهز للمراجعة والتأشيرة.',
+           'li': ['حساب أجل الاستحقاق وأشهر التأخير والغرامة لكل فاتورة', 'الإشارة إلى التواريخ الناقصة والمبالغ المشكوك فيها', 'مجموع الفصل جاهز للإدخال في SIMPL'],
+           'price': '400 درهم', 'per': 'لكل زبون ولكل فصل', 'first': 'الملف الأول بـ 200 درهم', 'fine': 'إلى حدود 200 فاتورة في الفصل، وما فوق ذلك يُحدد الثمن معك قبل البدء. تبقى التأشيرة والإيداع من اختصاص مكتبك. يمكنك إخفاء اسم زبونك.',
+           'btn': 'اطلب ملفًا أول', 'or': 'أو راسلنا على', 'subject': 'آجال الأداء: ملف أول', 'body': 'السلام عليكم،\n\nأرغب في تحضير بيان آجال الأداء.\n\nالمكتب:\nعدد الزبناء:\nالفصل:\nعدد الفواتير تقريبًا:\n\nشكرًا'},
+}
