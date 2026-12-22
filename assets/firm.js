@@ -156,6 +156,8 @@
   const ib = document.getElementById('fcit');
   if (ib) {
     const R = T.fcit, $ = id => ib.querySelector('#' + id), out = $('result'), tr = track('firm_corporate_tax');
+    /* result handed over by the taxable result page (firm-closing.js), used once */
+    try { const x = sessionStorage.getItem('mq_firm_result'); if (x && isFinite(+x)) { $('i-r').value = x; sessionStorage.removeItem('mq_firm_result'); } } catch (e) {}
     const run = () => {
       const res = parseFloat(String($('i-r').value).replace(',', '.')) || 0;
       const r = F.corporate({ base: num($('i-b')), result: res, paid: num($('i-p')), sector: $('i-s').value, reduced: $('i-l').checked, exempt: $('i-x').checked, closeYear: +$('i-y').value, closeMonth: +$('i-m').value });

@@ -32,7 +32,7 @@ end of contract, direct social aid), then the "keep reading" guide cards on ever
     python3 _tools/reads.py /tmp/mq_lot1.json /tmp/mq_lot2.json /tmp/mq_lot3.json
     node _tools/lot6_numbers.js > /tmp/mq_lot6.json && python3 _tools/lot6.py /tmp/mq_numbers.json /tmp/mq_lot6.json   # vignette + rental income tax
     node _tools/lot7_numbers.js > /tmp/mq_lot7.json && python3 _tools/lot7.py /tmp/mq_numbers.json /tmp/mq_lot7.json   # property sale tax + VAT
-    node _tools/lot8_numbers.js > /tmp/mq_lot8.json && python3 _tools/lot8.py /tmp/mq_numbers.json /tmp/mq_lot7.json /tmp/mq_lot8.json   # tools for accounting firms (texts: firm_text.py, rules: assets/engine/firm.js); the calendar year is YEAR in lot8.py
+    node _tools/lot8_numbers.js > /tmp/mq_lot8.json && python3 _tools/lot8.py /tmp/mq_numbers.json /tmp/mq_lot7.json /tmp/mq_lot8.json   # tools for accounting firms (texts: firm_text.py, rules: assets/engine/firm.js; year-end tools: firm_closing_text.py, pcm_text.py, pcm_accounts.txt, assets/engine/closing.js); the calendar year is YEAR in lot8.py
     python3 _tools/app_pages.py      # /salary/ and /budget/ sales pages (then grow.py re-inserts the install box)
     python3 _tools/blog_guides.py
     python3 _tools/seniority_ui.py   # ALWAYS after grow.py: seniority-bonus selector on the salary calculator

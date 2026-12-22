@@ -24,6 +24,10 @@
 - [Late penalties](https://mithqal.ma/fr/accounting-firm/late-penalties/): tax code articles 184 and 208, CNSS surcharges since April 2025.
 - [Withholding taxes](https://mithqal.ma/fr/accounting-firm/withholding-tax/): VAT 75% or 100%, fees 5% or 10%, rents, auto-entrepreneurs, 2026 and 2027 rules.
 - [Corporate tax, minimum tax and instalments](https://mithqal.ma/fr/accounting-firm/corporate-tax/): 20%, 35%, 40%, minimum tax 0.25%.
+- [From accounting result to taxable result](https://mithqal.ma/fr/accounting-firm/taxable-result/): add-backs, deductions, car cap of 400,000 MAD, donations 2 per thousand, shareholder accounts 2.15% in 2026, losses carried forward 4 years.
+- [Depreciation schedule](https://mithqal.ma/fr/accounting-firm/depreciation/): straight-line and declining balance (coefficients 1.5, 2, 3), asset register, CSV export.
+- [Moroccan chart of accounts (CGNC)](https://mithqal.ma/fr/accounting-firm/chart-of-accounts/): 724 accounts searchable by number or word, 32 typical journal entries.
+- [VAT pro rata](https://mithqal.ma/fr/accounting-firm/vat-pro-rata/): tax code article 104, 5-year adjustment of capital goods.
 - [VAT calculator with 75 categories](https://mithqal.ma/fr/vat-calculator/)
 
 ## Guides

@@ -495,6 +495,6 @@ SLIP = {
 
 # lot 8 (21/12/2026): tools for accounting firms (hub page)
 TOOLS.append(('firm', '/accounting-firm/', '▤'))
-TOOL_TXT['fr']['firm'] = ('Espace cabinet comptable', 'Échéancier 2027, pénalités, retenues à la source, IS et acomptes.')
-TOOL_TXT['en']['firm'] = ('Accounting firm tools', '2027 tax calendar, penalties, withholding taxes, corporate tax.')
-TOOL_TXT['ar']['firm'] = ('فضاء مكاتب المحاسبة', 'آجال 2027 والغرامات والحجز في المنبع والضريبة على الشركات.')
+TOOL_TXT['fr']['firm'] = ('Espace cabinet comptable', 'Échéancier 2027, pénalités, IS, résultat fiscal, amortissements, plan comptable.')
+TOOL_TXT['en']['firm'] = ('Accounting firm tools', '2027 calendar, penalties, corporate tax, depreciation, chart of accounts.')
+TOOL_TXT['ar']['firm'] = ('فضاء مكاتب المحاسبة', 'آجال 2027 والغرامات والنتيجة الجبائية والاهتلاكات والمخطط المحاسبي.')
