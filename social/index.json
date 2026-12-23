@@ -677,6 +677,46 @@
    "voice": "none",
    "voice_done": true,
    "script_done": true
+  },
+  {
+   "n": 42,
+   "date": "2026-12-24",
+   "time": "14:00",
+   "title": "Le fisc ne reconnaît pas tes amendes : 12 000 MAD payés deux fois",
+   "caption": "12 000 MAD d'amendes : tu les paies deux fois.\nAmendes, pénalités et majorations de toute nature ne sont pas déductibles (CGI, art. 11-I). PV de circulation, majorations de retard, amendes du droit du travail : tout est réintégré, même passé en charges.\nSouss Express (PME fictive) : 7 000 MAD de PV + 5 000 MAD de majorations de TVA = 12 000 MAD réintégrés, soit 2 400 MAD d'IS en plus. Coût réel : 14 400 MAD.\nLe bon réflexe : déclarer avant l'échéance. Et rappeler aux livreurs que le feu rouge coûte 20 % plus cher que prévu 😅\nTague le collègue qui déclare toujours le dernier jour.\nSource : CGI 2026, art. 11-I. Entreprise fictive, IS à 20 %.\n\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-24-14h/01.jpg",
+    "https://mithqal.ma/social/2026-12-24-14h/02.jpg",
+    "https://mithqal.ma/social/2026-12-24-14h/03.jpg",
+    "https://mithqal.ma/social/2026-12-24-14h/04.jpg",
+    "https://mithqal.ma/social/2026-12-24-14h/05.jpg",
+    "https://mithqal.ma/social/2026-12-24-14h/06.jpg",
+    "https://mithqal.ma/social/2026-12-24-14h/07.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-24-14h/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
+  },
+  {
+   "n": 43,
+   "date": "2026-12-24",
+   "time": "20:00",
+   "title": "Heures supplémentaires payées comme les autres ? Vrai ou faux (darija)",
+   "caption": "صحيح ولا غلط؟ الساعة الإضافية كتخلص بحال الساعة العادية 🤔\nغلط ❌ من بعد 44 ساعة فالسيمانة: +25٪ فالنهار (من 6 الصباح ل 9 الليل)، +50٪ فالليل. ونهار الراحة: +50٪ فالنهار و +100٪ فالليل.\nمثال: ساعة عادية ب 40 درهم بروت ← 10 ساعات إضافية فالنهار = 500 درهم، ماشي 400.\n«غير شي ساعة صغيرة»... حتى هي عندها ثمن 😅\nشوف الخلصة ديالك سطر بسطر فابور ف mithqal.ma 👆 (بلا ما تكتب الخلصة ديالك فالتعليقات). وقول لينا: الساعات الإضافية عندكم كتخلص ولا كتمشي «فابور»؟\nVrai ou faux : une heure supplémentaire se paie comme une heure normale ? Faux : +25 % de jour, +50 % de nuit, et +50 % / +100 % le jour du repos hebdomadaire.\nExemple : activité non agricole, heure normale à 40 MAD brut. Source : Code du travail (loi 65-99), heures supplémentaires.\n\n#الخلصة #مدونة_الشغل #المغرب #salaire #maroc #paie",
+   "slides": [
+    "https://mithqal.ma/social/2026-12-24/01.jpg",
+    "https://mithqal.ma/social/2026-12-24/02.jpg",
+    "https://mithqal.ma/social/2026-12-24/03.jpg",
+    "https://mithqal.ma/social/2026-12-24/04.jpg",
+    "https://mithqal.ma/social/2026-12-24/05.jpg",
+    "https://mithqal.ma/social/2026-12-24/06.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2026-12-24/short.mp4",
+   "lang": "darija",
+   "voice": "none",
+   "voice_done": true,
+   "script_done": true
   }
  ]
 }
