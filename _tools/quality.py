@@ -49,7 +49,7 @@ def net_page(l):
         h = G.table(head, rows)
         if ids:
             it = iter(A)
-            h = re.sub(r'(<tbody>)(.*)(</tbody>)', lambda m: m.group(1) + re.sub('<tr>', lambda _: f'<tr id="s-{next(it)["gross"]}">', m.group(2)) + m.group(3), h, flags=re.S)
+            h = re.sub(r'(<tbody>)(.*)(</tbody>)', lambda m: m.group(1) + re.sub('<tr>', lambda _: f'<tr id="s-{next(it)["gross"]}" style="scroll-margin-top:180px">', m.group(2)) + m.group(3), h, flags=re.S)
         return h
     t1 = tbl([t['h1c'][0] + cur, t['h1c'][1] + cur, t['h1c'][2] + cur, t['h1c'][3] + cur],
              [[f'<a href="/{l}/tools/salary-calculator/?b={a["gross"]}">{E(g(a))}</a>', n(a['net']), n(a['net27']), (L1.plus(a['gain27'], l).replace(' ' + CUR[l], '') if a['gain27'] > 0 else n(0))] for a in A], ids=True)
