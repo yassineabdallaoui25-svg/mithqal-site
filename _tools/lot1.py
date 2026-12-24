@@ -347,7 +347,7 @@ def page_bonus(l):
 # ------------------------------------------------------------------ integration
 def patch_sitemap():
     s = G.rd('sitemap.xml')
-    paths = [HUB, BONUS] + [f'{HUB}{a["gross"]}/' for a in D['amounts']]
+    paths = [HUB, BONUS]
     for p in paths:
         for l in LANGS:
             u = f'https://mithqal.ma/{l}{p}'
@@ -391,9 +391,7 @@ def patch_links():
 if __name__ == '__main__':
     amounts = [a['gross'] for a in D['amounts']]
     for l in LANGS:
-        for a in D['amounts']:
-            page_amount(l, a, amounts)
-        page_hub(l)
+        # 24/12/2026: no more one page per amount (thin content for Google). /net-salary/ and the redirects are made by quality.py
         page_bonus(l)
     patch_sitemap()  # the 'read also' cards are added by _tools/reads.py
-    print('ok', len(amounts) * 3 + 6, 'pages')
+    print('ok, now run quality.py')
