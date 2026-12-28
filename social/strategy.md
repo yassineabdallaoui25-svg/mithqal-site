@@ -20,10 +20,10 @@
 
 ## État de l'équipe et du stock (28/12, 08:40 UTC)
 
-- ✍️ **Rédacteur en chef : en panne depuis la mise à jour de sa tâche le 14/12.** Il se déclenche (dernier : 27/12 09:57 UTC) mais **aucune exécution n'est jamais enregistrée et aucun commit « Rédaction: » n'existe** (15, 17, 20, 22, 24, 27/12 + relance du 21/12). **Relancé ce matin à 08:38 UTC** ; vérification à 09:09 UTC : si rien n'arrive, la Direction écrit les 2 posts du 29/12.
+- ✍️ **Rédacteur en chef : en panne depuis la mise à jour de sa tâche le 14/12.** Il se déclenche (dernier : 27/12 09:57 UTC) mais **aucune exécution n'est jamais enregistrée et aucun commit « Rédaction: » n'existe** (15, 17, 20, 22, 24, 27/12 + relance du 21/12). **Relancé ce matin à 08:38 UTC : toujours rien à 09:09 UTC.** La Direction a donc écrit les 2 posts du 29/12 (n52 darija retraite CNSS à 14:00, n53 darija allocations familiales à 20:00 ; commit « Rédaction (Direction) »).
 - 📣 Publication : OK (27/12). C'est elle qui écrit tous les posts depuis le 22/12, **un jour à l'avance seulement**.
 - 🎬 Monteur (27/12, rien à monter), 💬 Community manager (27/12 21:41), 📊 Analyste (26/12) : OK.
-- **Stock : calendrier rempli jusqu'au 28/12 inclus (posts 50 et 51, programmés dans Buffer). 0 créneau sur 14 rempli du 29/12 au 04/01.** Buffer, 7 prochains jours : seulement les 5 envois du 28/12.
+- **Stock : calendrier rempli jusqu'au 29/12 inclus** (posts 50-51 programmés dans Buffer ; 52-53 écrits par la Direction, à programmer par la Publication). **2 créneaux sur 14 remplis du 29/12 au 04/01.** Buffer, 7 prochains jours : seulement les 5 envois du 28/12.
 - **Buffer, erreurs sur 7 jours : 4.** Post 48 (27/12 14:00, vidéo de 57 s) refusé sur **Instagram** (« média hors spécifications ») et **TikTok** (« fichier trop lourd ou délai dépassé ») : il n'est sorti nulle part. YouTube « limite quotidienne » ×2 (24/12 et 27/12). Les vidéos de 48 s sont toutes passées ; celle du 28/12 14:00 fait 61 s (à surveiller).
 
 ## Les chiffres qui décident (TikTok, Buffer au 28/12)
