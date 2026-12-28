@@ -883,7 +883,7 @@
    "date": "2026-12-29",
    "time": "14:00",
    "title": "Retraite CNSS : 4 200 MAD par mois au maximum, même à 20 000 MAD de salaire (darija)",
-   "caption": "خلصتك 20.000 درهم… التقاعد ديال CNSS: 4.200 درهم ماكسيموم 🤔\nعلاش؟ CNSS كتحسب غير حتى 6.000 درهم فالشهر (السقف). التقاعد = النسبة × المعدل ديال آخر 96 شهر، وهاد المعدل ما كيفوتش 6.000.\nالنسبة: 50٪ من بعد 3.240 يوم مصرح بيهم (تقريبا 10 سنين ونص)، +1 نقطة على كل 216 يوم، حتى 70٪. مثال على 6.000: 15 عام = 56٪ = 3.360 درهم ؛ 20 عام = 63٪ = 3.780 درهم ؛ 25 عام ولا كثر = 70٪ = 4.200 درهم.\nPOV: خدام 30 عام وكتسنى تقاعد كبير… CNSS: «4.200، تفضل» 😅 الحل: التوفير ولا التقاعد التكميلي، من دابا.\nاحسب التقاعد ديالك فابور ف mithqal.ma 👆 (بلا ما تكتب الخلصة ديالك فالتعليقات). وقول لينا: كنتي عارف بهاد السقف؟\nRetraite CNSS (régime général, privé) : pension = taux × salaire moyen des 96 derniers mois, plafonné à 6 000 MAD ; 50 % à 3 240 jours, +1 point par 216 jours, 70 % au maximum, soit 4 200 MAD brut par mois. Source : CNSS (pension de vieillesse), décret n° 2.25.265.\n\n#الخلصة #مدونة_الشغل #المغرب #salaire #maroc #paie",
+   "caption": "خلصتك 20.000 درهم… التقاعد ديال CNSS: 4.200 درهم ماكسيموم 🤔\nعلاش؟ CNSS كتحسب غير حتى 6.000 درهم فالشهر (السقف). التقاعد = النسبة × المعدل ديال آخر 96 شهر، وهاد المعدل ما كيفوتش 6.000.\nالنسبة: 50٪ من بعد 3.240 يوم مصرح بيهم (تقريبا 10 سنين ونص)، +1 نقطة على كل 216 يوم، حتى 70٪. مثال على 6.000: 15 عام = 56٪ = 3.360 درهم ؛ 20 عام = 63٪ = 3.780 درهم ؛ 25 عام ولا كثر = 70٪ = 4.200 درهم.\nPOV: خدام 30 عام وكتسنى تقاعد كبير… CNSS: «4.200، تفضل» 😅 الحل: التوفير ولا التقاعد التكميلي، من دابا.\nاحسب التقاعد ديالك فابور ف mithqal.ma 👆 (بلا ما تكتب الخلصة ديالك فالتعليقات). وقول لينا: كنتي عارف بهاد السقف؟\nRetraite CNSS (régime général, privé) : pension = taux × salaire moyen des 96 derniers mois, plafonné à 6 000 MAD ; 50 % à 3 240 jours, +1 point par 216 jours, 70 % au maximum, soit 4 200 MAD brut par mois. Source : CNSS (pension de vieillesse), décret n° 2.25.265.\nVoix : ElevenLabs (IA)\n\n#الخلصة #مدونة_الشغل #المغرب #salaire #maroc #paie",
    "slides": [
     "https://mithqal.ma/social/2026-12-29-14h/01.jpg",
     "https://mithqal.ma/social/2026-12-29-14h/02.jpg",
@@ -892,8 +892,10 @@
     "https://mithqal.ma/social/2026-12-29-14h/05.jpg",
     "https://mithqal.ma/social/2026-12-29-14h/06.jpg"
    ],
-   "video": "https://mithqal.ma/social/2026-12-29-14h/short.mp4",
-   "lang": "darija"
+   "video": "https://assets.vidiq.com/compositions/971e72de-1ae9-4c35-8cbb-f13663374f19/p3a70vkuesgljg3tyqc9w8ob.mp4",
+   "lang": "darija",
+   "voice": "elevenlabs",
+   "voice_done": true
   },
   {
    "n": 53,
@@ -910,7 +912,9 @@
     "https://mithqal.ma/social/2026-12-29/06.jpg"
    ],
    "video": "https://mithqal.ma/social/2026-12-29/short.mp4",
-   "lang": "darija"
+   "lang": "darija",
+   "voice": "none",
+   "voice_done": true
   }
  ]
 }
