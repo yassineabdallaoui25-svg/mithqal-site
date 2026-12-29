@@ -1,0 +1,1 @@
+Le terrain ne perd pas de valeur avec le temps. Donc zéro amortissement.
