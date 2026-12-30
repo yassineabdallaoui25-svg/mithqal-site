@@ -969,9 +969,10 @@
     "https://mithqal.ma/social/2026-12-31-14h/05.jpg",
     "https://mithqal.ma/social/2026-12-31-14h/06.jpg"
    ],
-   "video": "",
+   "video": "https://assets.vidiq.com/compositions/971e72de-1ae9-4c35-8cbb-f13663374f19/exwdt4dt87ustdw87czf1r5r.mp4",
    "lang": "darija",
-   "voice": "elevenlabs"
+   "voice": "elevenlabs",
+   "voice_done": true
   },
   {
    "n": 57,
@@ -989,7 +990,8 @@
    ],
    "video": "https://mithqal.ma/social/2026-12-31/short.mp4",
    "lang": "darija",
-   "voice": "none"
+   "voice": "none",
+   "voice_done": true
   }
  ]
 }
