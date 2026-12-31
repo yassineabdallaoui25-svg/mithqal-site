@@ -992,6 +992,44 @@
    "lang": "darija",
    "voice": "none",
    "voice_done": true
+  },
+  {
+   "n": 58,
+   "date": "2027-01-01",
+   "time": "14:00",
+   "title": "Le fisc ne reconnaît pas tes intérêts de compte courant : 6 450 MAD sur 30 000",
+   "caption": "30 000 MAD d'intérêts versés à toi-même : le fisc n'en accepte que 6 450.\nTu prêtes à ta propre SARL en compte courant d'associé ? Les intérêts ne sont déductibles qu'à un taux maximum fixé chaque année par arrêté : 2,15 % en 2026. Conditions : capital entièrement libéré, et avances retenues jusqu'au montant du capital social (CGI, art. 10-II-A-2°).\nRiad Bois (SARL fictive) : capital 300 000 MAD libéré, avance de l'associé 500 000 MAD à 6 % = 30 000 MAD d'intérêts. Déductibles : 300 000 × 2,15 % = 6 450 MAD. Réintégrés : 23 550 MAD, soit 4 710 MAD d'IS en plus chaque année.\nLe bon réflexe : libérer le capital et caler le taux de la convention de compte courant sur le taux de l'arrêté.\nPOV : tu te prêtes à 6 %, « c'est moi la banque »… le fisc : « d'accord, mais une banque à 2,15 % » 😅\nTague l'associé qui finance sa SARL.\nSource : CGI 2026, art. 10-II-A-2° ; taux 2026 de 2,15 % (arrêté n° 231-26). Entreprise fictive, IS à 20 %.\nVoix de synthèse : SIWIS (CC BY 4.0).\n\n#comptabilitemaroc #fiscalitemaroc #financemaroc #comptablemaroc #analysefinanciere #CGNC #ENCG #emploimaroc",
+   "slides": [
+    "https://mithqal.ma/social/2027-01-01-14h/01.jpg",
+    "https://mithqal.ma/social/2027-01-01-14h/02.jpg",
+    "https://mithqal.ma/social/2027-01-01-14h/03.jpg",
+    "https://mithqal.ma/social/2027-01-01-14h/04.jpg",
+    "https://mithqal.ma/social/2027-01-01-14h/05.jpg",
+    "https://mithqal.ma/social/2027-01-01-14h/06.jpg",
+    "https://mithqal.ma/social/2027-01-01-14h/07.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2027-01-01-14h/short.mp4",
+   "voice": "siwis",
+   "voice_done": true,
+   "script_done": true
+  },
+  {
+   "n": 59,
+   "date": "2027-01-01",
+   "time": "20:00",
+   "title": "Période d'essai : viré sans préavis ? Vrai ou faux (darija)",
+   "caption": "صحيح ولا غلط؟ فترة التجربة: المشغل يقدر يجريك نهار ما بغا، بلا إخطار 🤔\nغلط ❌ (من بعد سيمانة). فالسيمانة الأولى ديال التجربة، يقدر يوقفها بلا إخطار وبلا تعويض. من بعد سيمانة ديال الخدمة، خاصو يعلمك قبل: 8 أيام إلا كنتي كتخلص بالشهر، و 2 أيام إلا كنتي كتخلص بالنهار، بالسيمانة ولا ب 15 يوم. وإلا ما احترمش الإخطار: يخلصك الأيام ديالو.\nشحال كتدوم التجربة فـ CDI؟ الإطار (cadre): 3 شهور، الموظف: شهر ونص، العامل: 15 يوم. وتقدر تتجدد غير مرة وحدة.\nPOV: النهار الثامن فالتجربة… المدير: «غدا ما تجيش» 😅 نتا: «مزيان، ولكن عطيني 8 أيام ديال الإخطار».\nوقول لينا فالتعليقات: شحال دامت التجربة ديالك؟ الحاسبات ديال الخلصة فابور ف mithqal.ma 👆\nPériode d'essai au Maroc (CDI, Code du travail, loi 65-99, art. 13 et 14) : cadres 3 mois, employés 1,5 mois, ouvriers 15 jours, renouvelable une fois. Rupture sans indemnité ; après au moins une semaine de travail, préavis de 2 jours (salariés payés à la journée, à la semaine ou à la quinzaine) ou de 8 jours (payés au mois).\n\n#الخلصة #مدونة_الشغل #المغرب #salaire #maroc #paie",
+   "slides": [
+    "https://mithqal.ma/social/2027-01-01/01.jpg",
+    "https://mithqal.ma/social/2027-01-01/02.jpg",
+    "https://mithqal.ma/social/2027-01-01/03.jpg",
+    "https://mithqal.ma/social/2027-01-01/04.jpg",
+    "https://mithqal.ma/social/2027-01-01/05.jpg"
+   ],
+   "video": "https://mithqal.ma/social/2027-01-01/short.mp4",
+   "lang": "darija",
+   "voice": "none",
+   "voice_done": true
   }
  ]
 }
