@@ -1045,9 +1045,10 @@
     "https://mithqal.ma/social/2027-01-02-14h/05.jpg",
     "https://mithqal.ma/social/2027-01-02-14h/06.jpg"
    ],
-   "video": "",
+   "video": "https://assets.vidiq.com/compositions/971e72de-1ae9-4c35-8cbb-f13663374f19/tuoortzx2fe3syan0d36x1lo.mp4",
    "lang": "darija",
-   "voice": "elevenlabs"
+   "voice": "elevenlabs",
+   "voice_done": true
   },
   {
    "n": 61,
