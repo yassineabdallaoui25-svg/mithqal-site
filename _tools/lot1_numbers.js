@@ -17,6 +17,8 @@ for (const g of AMOUNTS) {
     proRate: r.tax.professionalExpensesRate, proMonthly: r2(r.tax.professionalExpensesAnnual / 12), proCapped: r.tax.professionalExpensesCapped,
     taxable: r.tax.netTaxableIncomeMonthly, marginal: r.tax.marginalRate,
     net: r.net.monthly, net27: r27.net.monthly, ir27: ded(r27, 'incomeTax'),
+    proMonthly27: r2(r27.tax.professionalExpensesAnnual / 12), proCapped27: r27.tax.professionalExpensesCapped, taxable27: r27.tax.netTaxableIncomeMonthly,
+    effRate27: r2(r27.totals.effectiveDeductionRate * 100),
     gain27: r2(r27.net.monthly - r.net.monthly),
     effRate: r2(r.totals.effectiveDeductionRate * 100),
     keepPer100: r2(up.net.monthly - r.net.monthly),

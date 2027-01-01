@@ -15,10 +15,10 @@ out.seniority = {
   grid: [3422.72, 5000, 8000, 10000, 15000].map(base => ({ base, primes: R.SENIORITY.steps.map(s => r2(base * s.rate)) })),
   // what each step leaves net on an 8,000 base
   net8000: R.SENIORITY.steps.map(s => {
-    const prime = r2(8000 * s.rate), a = calc(8000), b = calc(8000 + prime);
+    const prime = r2(8000 * s.rate), a = calc(8000, 0, 2027), b = calc(8000 + prime, 0, 2027);
     return { years: s.fromYears, rate: s.rate, prime, gross: r2(8000 + prime), net: b.net.monthly, netGain: r2(b.net.monthly - a.net.monthly), kept: r2((b.net.monthly - a.net.monthly) / prime * 100) };
   }),
-  example: (() => { const prime = r2(6000 * seniorityRate(7)), a = calc(6000), b = calc(6000 + prime);
+  example: (() => { const prime = r2(6000 * seniorityRate(7)), a = calc(6000, 0, 2027), b = calc(6000 + prime, 0, 2027);
     return { base: 6000, years: 7, rate: seniorityRate(7), prime, netGain: r2(b.net.monthly - a.net.monthly) }; })()
 };
 
@@ -38,8 +38,8 @@ out.ir = {
       eff: r2(ded(a, 'incomeTax') / g * 100), eff27: r2(ded(b, 'incomeTax') / g * 100), marg: a.tax.marginalRate, marg27: b.tax.marginalRate };
   })
 };
-// worked example: 10,000 gross, 2 dependants, 2026, step by step (annual)
-const w = calc(10000, 2);
+// worked example: 10,000 gross, 2 dependants, 2027 (in force since 01/01/2027), step by step (annual)
+const w = calc(10000, 2, 2027);
 out.ir.worked = { gross: 10000, dep: 2, annualGross: w.gross.annual, cnss: ded(w, 'cnss') * 12, amo: ded(w, 'amo') * 12,
   proRate: w.tax.professionalExpensesRate, pro: w.tax.professionalExpensesAnnual, rni: w.tax.netTaxableIncomeAnnual, rniM: w.tax.netTaxableIncomeMonthly,
   before: w.tax.beforeFamilyAnnual, fam: w.tax.familyReductionAnnual, irA: w.tax.incomeTaxAnnual, irM: ded(w, 'incomeTax'),
@@ -54,11 +54,11 @@ const ae = (y, kind, ca, oneClient = 0) => {
 };
 out.ae = {
   rules: R.AUTO_ENTREPRENEUR,
-  services: [60000, 100000, 150000, 200000].map(ca => ae(2026, 'services', ca)),
-  trade: [100000, 250000, 500000].map(ca => ae(2026, 'trade', ca)),
+  services: [60000, 100000, 150000, 200000].map(ca => ae(2027, 'services', ca)),
+  trade: [100000, 250000, 500000].map(ca => ae(2027, 'trade', ca)),
   // one client: all turnover from a single client (typical "disguised employee" case)
   oneClient: [80000, 100000, 120000, 150000, 200000].map(ca => ({ ca, y26: ae(2026, 'services', ca, ca), y27: ae(2027, 'services', ca, ca) })),
   // the same 120,000 compared with salary: net employee with gross 10,000 / month
-  vsSalary: { ae: ae(2026, 'services', 120000, 120000), salaryNet: calc(10000).net.annual }
+  vsSalary: { ae: ae(2027, 'services', 120000, 120000), salaryNet: calc(10000, 0, 2027).net.annual }
 };
 console.log(JSON.stringify(out, null, 1));

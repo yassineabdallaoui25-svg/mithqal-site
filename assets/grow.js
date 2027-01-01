@@ -1,5 +1,5 @@
 /* MITHQAL website — home quick calculator, employer cost, pay rise, share buttons, beta mail link.
-   Maths come from engine/payroll.js (window.MQSalary). Employer rates: CNSS 2026 (see /tools/employer-cost/). */
+   Maths come from engine/payroll.js (window.MQSalary). Employer rates: CNSS 2026, unchanged in 2027 (see /tools/employer-cost/). Net pay: 2027 rules since 01/01/2027, 2026 as the comparison. */
 (function () {
   'use strict';
   const G = window.MQ_GROW || {};
@@ -51,7 +51,8 @@
     const p = { social: r2(c * EMP.social), family: r2(g * EMP.family), amo: r2(g * EMP.amo), tfp: r2(g * EMP.tfp) };
     p.total = r2(p.social + p.family + p.amo + p.tfp); p.cost = r2(g + p.total); return p;
   };
-  const net = (g, d, y) => { const r = S.calculate({ grossMonthly: g, dependants: d || 0, year: y || 2026 }); return r.ok ? r : null; };
+  const Y = 2027;
+  const net = (g, d, y) => { const r = S.calculate({ grossMonthly: g, dependants: d || 0, year: y || Y }); return r.ok ? r : null; };
 
   // ---- home quick calculator
   const qc = document.getElementById('qc');
@@ -61,9 +62,9 @@
     const run = () => {
       const gross = num(g), dep = +d.value || 0, r = gross > 0 ? net(gross, dep) : null;
       if (!r) { out.innerHTML = ''; return; }
-      const r7 = net(gross, dep, 2027), diff = r7 ? r2(r7.net.monthly - r.net.monthly) : 0, e = employer(gross);
+      const r6 = net(gross, dep, 2026), diff = r6 ? r2(r.net.monthly - r6.net.monthly) : 0, e = employer(gross);
       out.innerHTML = `<span class="k">${esc(T.qcNet)}</span><b class="big num">${dh(r.net.monthly)}</b>` +
-        (r7 && diff > 0 ? `<span class="ln">${esc(T.qc27)} <b class="num">${dh(r7.net.monthly)}</b> (${PLUS}${dh(diff)})</span>` : '') +
+        (r6 && diff > 0 ? `<span class="ln">${esc(T.qc27)} <b class="num">${dh(r6.net.monthly)}</b> (${PLUS}${dh(diff)} ${esc(T.qcUp || '')})</span>` : '') +
         `<span class="ln">${esc(T.qcCost)} <b class="num">${dh(e.cost)}</b></span>`;
       go.href = `${go.dataset.base}?b=${gross}&d=${dep}`;
       if (!used) { used = true; track('calc_used', { tool: 'home_quick' }); }
@@ -109,9 +110,10 @@
       if (!a || !b || !(val > 0)) { out.innerHTML = ''; return; }
       const gg = r2(to - gross), ng = r2(b.net.monthly - a.net.monthly), kept = gg > 0 ? ng / gg * 100 : 0;
       let ask = '';
-      const t = S.grossFromNet(r2(a.net.monthly + 1000), { dependants: dep, year: 2026 });
+      const t = S.grossFromNet(r2(a.net.monthly + 1000), { dependants: dep, year: Y });
       if (t && t.ok) ask = `<p class="cmp">${esc(R.ask1)} <b class="num">${f2.format(r2(t.result.gross.monthly - gross))}</b> ${esc(R.ask2)}</p>`;
-      const trap = gross <= 6500 && to > 6500 && kept < 75 ? `<p class="warn">${esc(ng <= 0 ? R.neg : R.trap)}</p>` : '';
+      // the 6 500 DH cliff of the 2026 rules is gone with the 2027 law: warn only if the net really goes down
+      const trap = ng <= 0 ? `<p class="warn">${esc(R.neg)}</p>` : '';
       const row = (l, x, y) => `<tr><td>${esc(l)}</td><td class="num">${x}</td><td class="num">${y}</td></tr>`;
       out.innerHTML = `<div class="k">${esc(R.k)}</div><div class="big num">${ng >= 0 ? PLUS : ''}${dh(ng)}</div><div class="muted num">${ng >= 0 ? PLUS : ''}${dh(ng * 12)} ${esc(R.perYear)}</div>${trap}
         <table><thead><tr><th></th><th class="num">${esc(R.before)}</th><th class="num">${esc(R.after)}</th></tr></thead><tbody>
@@ -129,12 +131,12 @@
     const opt = el => { if (!el || String(el.value).trim() === '') return null; const v = parseFloat(String(el.value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v >= 0 ? v : null; };
     let used = false;
     const run = () => {
-      const g = num($('p-g')), dep = +$('p-d').value || 0;
+      const g = num($('p-g')), dep = +$('p-d').value || 0, yr = $('p-y') ? (+$('p-y').value || Y) : Y;
       const cimr = opt($('p-cimr')) || 0, mut = opt($('p-mut')) || 0, ex = opt($('p-ex')) || 0;
       const got = { cnss: opt($('p-cnss')), amo: opt($('p-amo')), ir: opt($('p-ir')), net: opt($('p-net')) };
       if (!(g > 0) || Object.values(got).every(v => v === null)) { out.innerHTML = `<p class="muted">${esc(R.none)}</p>`; return; }
-      let r = S.calculate({ grossMonthly: g, dependants: dep, year: 2026, retirementMonthly: Math.min(cimr, g), insuranceRate: mut > 0 ? Math.min(mut / g * 100, 10) : 0 });
-      if (!r.ok) r = S.calculate({ grossMonthly: g, dependants: dep, year: 2026 });
+      let r = S.calculate({ grossMonthly: g, dependants: dep, year: yr, retirementMonthly: Math.min(cimr, g), insuranceRate: mut > 0 ? Math.min(mut / g * 100, 10) : 0 });
+      if (!r.ok) r = S.calculate({ grossMonthly: g, dependants: dep, year: yr });
       if (!r.ok) { out.innerHTML = ''; return; }
       const d = Object.fromEntries(r.deductions.map(x => [x.key, x.monthly]));
       const exp = { cnss: d.cnss || 0, amo: d.amo || 0, ir: d.incomeTax || 0, net: r2(r.net.monthly + ex) };
@@ -159,7 +161,7 @@
     const ex = pc0.querySelector('[data-example]');
     if (ex) ex.addEventListener('click', () => {
       // a typical mistake: one dependant not taken into account by the employer
-      const g = 9000, r = S.calculate({ grossMonthly: g, dependants: 1, year: 2026 }), d = Object.fromEntries(r.deductions.map(x => [x.key, x.monthly]));
+      const yr = $('p-y') ? (+$('p-y').value || Y) : Y, g = 9000, r = S.calculate({ grossMonthly: g, dependants: 1, year: yr }), d = Object.fromEntries(r.deductions.map(x => [x.key, x.monthly]));
       $('p-g').value = g; $('p-d').value = 1; $('p-cnss').value = d.cnss; $('p-amo').value = d.amo;
       $('p-ir').value = r2(d.incomeTax + 50); $('p-net').value = r2(r.net.monthly - 50);
       ['p-cimr', 'p-mut', 'p-ex'].forEach(id => { $(id).value = ''; });
@@ -176,11 +178,11 @@
     const set = (key, v, qs) => { const a = sl.querySelector(`[data-bl="${key}"]`); if (!a) return; a.querySelector('.sl-v').textContent = v; a.href = base[key] + qs; };
     const run = () => {
       const g = num(gIn); if (!(g > 0)) return;
-      const r = net(g, 0), r7 = net(g, 0, 2027), up = net(r2(g * 1.1), 0);
+      const r = net(g, 0), r6 = net(g, 0, 2026), up = net(r2(g * 1.1), 0);
       if (!r) return;
       sl.classList.remove('sl-pulse'); void sl.offsetWidth; sl.classList.add('sl-pulse');
       set('net', dh(r.net.monthly), `?b=${g}&d=0`);
-      if (r7) set('y2027', dh(r7.net.monthly), `?b=${g}&d=0`);
+      if (r6) set('y2027', dh(r6.net.monthly), `?b=${g}&d=0`);
       set('employer', dh(employer(g).cost), `?b=${g}&d=0`);
       if (up) set('raise', `${PLUS}${dh(r2(up.net.monthly - r.net.monthly))}`, `?b=${g}&v=10&m=pct`);
     };

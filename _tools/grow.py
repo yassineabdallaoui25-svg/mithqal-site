@@ -116,7 +116,7 @@ def slip_rows(l, exclude=None):
     k = SLIP[l]
     e8 = next(x for x in N['employer'] if x['gross'] == 8000)
     r8 = next(x for x in N['raise'] if x['from'] == 8000)
-    vals = {'net': money(e8['net'], l), 'y2027': money(N['net2027_8000'], l), 'employer': money(e8['cost'], l),
+    vals = {'net': money(e8['net'], l), 'y2027': money(N['net2026_8000'], l), 'employer': money(e8['cost'], l),
             'raise': ('‎' if l == 'ar' else '') + '+' + money(r8['netGain'], l), 'smig': money(N['smig']['net'], l)}
     hrefs = {'net': '/tools/salary-calculator/', 'y2027': '/2027/', 'employer': '/tools/employer-cost/', 'raise': '/tools/raise/', 'smig': '/smig-2026/'}
     skip = {'salary': 'net', 'y2027': 'y2027', 'employer': 'employer', 'raise': 'raise', 'smig': 'smig'}.get(exclude)
@@ -255,7 +255,8 @@ def page_payslip(l):
     def fld(id_, label, ph='', val=''):
         return f'<label class="fld"><span>{E(label)}</span><input id="{id_}" type="text" inputmode="decimal" autocomplete="off" placeholder="{E(ph)}" value="{val}"></label>'
     form = (f'<form class="form card" onsubmit="return false"><fieldset class="pg"><legend>{E(f["base"])}</legend>'
-            f'{fld("p-g", f["gross"], "9000")}{dep_select("p-d", f["dep"])}</fieldset>'
+            f'{fld("p-g", f["gross"], "9000")}{dep_select("p-d", f["dep"])}'
+            f'<label class="fld"><span>{E(f["year"])}</span><select id="p-y"><option value="2027" selected>2027</option><option value="2026">2026</option></select></label></fieldset>'
             f'<fieldset class="pg"><legend>{E(f["lines"])}</legend>{fld("p-cnss", f["cnss"])}{fld("p-amo", f["amo"])}{fld("p-ir", f["ir"])}{fld("p-net", f["net"])}'
             f'<p class="fine" style="margin:0">{E(f["empty"])}</p></fieldset>'
             f'<details class="extras"><summary>{E(f["opt"])}</summary><div class="form extras-body">{fld("p-cimr", f["cimr"])}{fld("p-mut", f["mut"])}{fld("p-ex", f["exempt"])}</div></details>'
@@ -406,7 +407,7 @@ def patch_home(l):
     s = re.sub(r'<section class="sec"><div class="wrap"><div class="callout"><h2>.*?</section>', grid, s, count=1, flags=re.S)
     if '<!--mq-htools-->' not in s:
         s = s.replace('<section class="sec paper tight">', grid + '\n<section class="sec paper tight">', 1)
-    i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {k: u[k] for k in ('qcNet', 'qc27', 'qcCost')}}
+    i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {k: u[k] for k in ('qcNet', 'qc27', 'qcUp', 'qcCost')}}
     s = re.sub(r'<script>window\.MQ_GROW=.*?</script>', '', s)
     if 'assets/grow.js' not in s:
         s = s.replace('<script src="/assets/search.js" defer></script>',

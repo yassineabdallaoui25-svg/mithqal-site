@@ -58,25 +58,25 @@ def cards():
     s5 = next(x for x in L2['seniority']['net8000'] if x['years'] == 5)
     C = [  # path, icon, {lang: (figure, figure label, title)}
         ('/net-salary/', 'table', {
-            'fr': (money(a8['net'], 'fr'), 'net pour 8 000 DH brut', 'Salaire brut en net : le tableau de 4 000 à 30 000 DH'),
-            'en': (money(a8['net'], 'en'), 'net on MAD 8,000 gross', 'Gross to net: the table from MAD 4,000 to 30,000'),
-            'ar': (money(a8['net'], 'ar'), 'صافية لـ8.000 درهم إجمالي', 'الراتب الإجمالي والصافي: الجدول من 4.000 إلى 30.000 درهم')}),
+            'fr': (money(a8['net27'], 'fr'), 'net pour 8 000 DH brut en 2027', 'Salaire brut en net : le tableau de 4 000 à 30 000 DH'),
+            'en': (money(a8['net27'], 'en'), 'net on MAD 8,000 gross in 2027', 'Gross to net: the table from MAD 4,000 to 30,000'),
+            'ar': (money(a8['net27'], 'ar'), 'صافية لـ8.000 درهم إجمالي في 2027', 'الراتب الإجمالي والصافي: الجدول من 4.000 إلى 30.000 درهم')}),
         ('/year-end-bonus/', 'gift', {
-            'fr': (pc(b8['kept'], 'fr'), 'd’une prime d’un mois reste en net', 'Prime de fin d’année et 13e mois : le calcul du net'),
-            'en': (pc(b8['kept'], 'en'), 'of a one-month bonus is kept net', 'Year-end bonus and 13th month: the net amount'),
-            'ar': (pc(b8['kept'], 'ar'), 'من منحة شهر تبقى صافية', 'منحة نهاية السنة والشهر 13: حساب الصافي')}),
+            'fr': (pc(b8['kept27'], 'fr'), 'd’une prime d’un mois reste en net', 'Prime de fin d’année et 13e mois : le calcul du net'),
+            'en': (pc(b8['kept27'], 'en'), 'of a one-month bonus is kept net', 'Year-end bonus and 13th month: the net amount'),
+            'ar': (pc(b8['kept27'], 'ar'), 'من منحة شهر تبقى صافية', 'منحة نهاية السنة والشهر 13: حساب الصافي')}),
         ('/income-tax-scale/', 'scale', {
-            'fr': ('0 → 37 %', 'les tranches de l’IR 2026', 'Barème de l’IR 2026 et 2027, mois par mois'),
-            'en': ('0 → 37%', 'the 2026 income tax brackets', 'Income tax scale 2026 and the 2027 bill, monthly'),
-            'ar': ('0 ← 37٪', 'أشطر الضريبة على الدخل 2026', 'جدول الضريبة على الدخل 2026 و2027 شهريًا')}),
+            'fr': ('0 → 37 %', 'les tranches de l’IR 2027', 'Barème de l’IR 2027 (et 2026), mois par mois'),
+            'en': ('0 → 37%', 'the 2027 income tax brackets', 'Income tax scale 2027 (and 2026), monthly'),
+            'ar': ('0 ← 37٪', 'أشطر الضريبة على الدخل 2027', 'جدول الضريبة على الدخل 2027 (و2026) شهريًا')}),
         ('/seniority-bonus/', 'clock', {
             'fr': ('+' + money(s5['netGain'], 'fr'), 'net en plus après 5 ans (8 000 DH)', 'Prime d’ancienneté : de 5 % à 25 %, calculée en net'),
             'en': ('+' + money(s5['netGain'], 'en'), 'extra net after 5 years (MAD 8,000)', 'Seniority bonus: 5% to 25%, worked out net'),
             'ar': ('‎+' + money(s5['netGain'], 'ar'), 'صافية إضافية بعد 5 سنوات (8.000 درهم)', 'منحة الأقدمية: من 5٪ إلى 25٪ محسوبة صافية')}),
         ('/auto-entrepreneur/', 'case', {
-            'fr': ('30 %', 'au-delà de 80 000 DH par client', 'Auto-entrepreneur : l’impôt réel et la règle des 80 000 DH'),
-            'en': ('30%', 'above MAD 80,000 from one client', 'Auto-entrepreneur: the real tax and the MAD 80,000 rule'),
-            'ar': ('30٪', 'فوق 80.000 درهم من زبون واحد', 'المقاول الذاتي: الضريبة الحقيقية وقاعدة 80.000 درهم')}),
+            'fr': ('20 %', 'au-delà de 100 000 DH par client', 'Auto-entrepreneur : l’impôt réel et la règle des 100 000 DH'),
+            'en': ('20%', 'above MAD 100,000 from one client', 'Auto-entrepreneur: the real tax and the MAD 100,000 rule'),
+            'ar': ('20٪', 'فوق 100.000 درهم من زبون واحد', 'المقاول الذاتي: الضريبة الحقيقية وقاعدة 100.000 درهم')}),
     ]
     if L3:
         k = L3['cards']
@@ -98,9 +98,9 @@ def cards():
                 'en': (money(k['sev6'], 'en'), 'severance after 6 years (MAD 8,000)', 'Resignation, dismissal, end of contract: what you get'),
                 'ar': (money(k['sev6'], 'ar'), 'تعويض بعد 6 سنوات (8.000 درهم)', 'الاستقالة والفصل ونهاية العقد: ماذا تتقاضى')}),
             ('/direct-social-aid/', 'hand', {
-                'fr': (money(k['asdMin27'], 'fr'), 'minimum par ménage en 2027', 'Aide sociale directe : montants 2026 et 2027'),
-                'en': (money(k['asdMin27'], 'en'), 'household minimum in 2027', 'Direct social aid: 2026 and 2027 amounts'),
-                'ar': (money(k['asdMin27'], 'ar'), 'الحد الأدنى للأسرة في 2027', 'الدعم الاجتماعي المباشر: مبالغ 2026 و2027')}),
+                'fr': (money(k['asdMin27'], 'fr'), 'minimum par ménage en 2027', 'Aide sociale directe : montants 2027 et 2026'),
+                'en': (money(k['asdMin27'], 'en'), 'household minimum in 2027', 'Direct social aid: 2027 and 2026 amounts'),
+                'ar': (money(k['asdMin27'], 'ar'), 'الحد الأدنى للأسرة في 2027', 'الدعم الاجتماعي المباشر: مبالغ 2027 و2026')}),
         ]
     return C
 

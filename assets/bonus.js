@@ -20,7 +20,7 @@
   b.addEventListener('input', () => { touched = true; });
   g.addEventListener('input', () => { if (!touched) b.value = g.value; });
   const run = () => {
-    const gross = num(g), bonus = num(b), dep = +d.value || 0, year = +y.value || 2026;
+    const gross = num(g), bonus = num(b), dep = +d.value || 0, year = +y.value || 2027;
     if (!(gross > 0) || !(bonus > 0)) { out.innerHTML = ''; return; }
     const a = S.calculate({ grossMonthly: gross, dependants: dep, year }), c = S.calculate({ grossMonthly: gross + bonus, dependants: dep, year });
     if (!a.ok || !c.ok) { out.innerHTML = ''; return; }

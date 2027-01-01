@@ -74,7 +74,7 @@
     const gross = num('gross');
     const hours = { day: num('day') || 0, night: num('night') || 0, restDay: num('restDay') || 0, restNight: num('restNight') || 0 };
     if (!(gross > 0)) { out.innerHTML = ''; return; }
-    const r = W.overtime({ grossMonthly: gross, hours, base: { year: 2026 } });
+    const r = W.overtime({ grossMonthly: gross, hours, base: { year: 2027 } });
     if (!r.ok) { out.innerHTML = `<p class="warn">${esc(L.invalid)}</p>`; return; }
     const lines = r.lines.filter(l => l.hours > 0);
     out.innerHTML = `<div class="k">${esc(t.total)}</div><div class="big num">${money(r.total)}</div>

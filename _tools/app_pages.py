@@ -30,12 +30,12 @@ T = {
     'salary': {
         'fr': {
             'eyebrow': 'MITHQAL Salary · Android, en bêta', 'h1': 'Sache exactement ce qui arrive sur ton compte.',
-            'lede': 'Ton net au dirham près, ta fiche de paie vérifiée ligne par ligne, et le vrai effet d’une augmentation, d’un départ ou de la retraite. Avec les règles marocaines 2026 et 2027.',
+            'lede': 'Ton net au dirham près, ta fiche de paie vérifiée ligne par ligne, et le vrai effet d’une augmentation, d’un départ ou de la retraite. Avec les règles marocaines 2027 (et 2026 pour comparer).',
             'cta1': ('Calculer mon salaire maintenant', '/fr/tools/salary-calculator/'), 'cta2': 'Rejoindre la bêta Android',
             'under': 'Gratuit · sans compte · tes chiffres restent sur ton téléphone',
             'ben': [
                 (2, 'Ton net, au dirham près', 'Entre ton brut : l’app détaille CNSS, AMO, frais professionnels et IR, avec tes personnes à charge.',
-                 ['10 000 DH brut = 8 903,64 DH net en 2026', '+442,71 DH par mois dès janvier 2027, avec la nouvelle loi de finances']),
+                 ['10 000 DH brut = 9 346,35 DH net en 2027', '+442,71 DH par mois par rapport à 2026, avec la loi de finances 2027']),
                 (8, 'Ta fiche de paie, enfin claire', 'Prends ta fiche en photo : l’app la lit sur ton téléphone, contrôle chaque ligne et t’explique ce qu’elle veut dire.',
                  ['La photo n’est jamais envoyée ni gardée', 'Vérifie que ton employeur te déclare bien à la CNSS']),
                 (3, 'Chaque décision, chiffrée avant de la prendre', 'Avant de signer, vois ce qui change vraiment dans ta poche.',
@@ -44,18 +44,18 @@ T = {
             'more': 'D’autres écrans', 'shots': [4, 5, 6, 7],
             'trust_h': 'Pensée pour toi, pas pour tes données',
             'trust': [('Sans compte', 'Pas d’inscription, pas de mot de passe.'), ('Sur ton téléphone', 'Tes montants ne quittent pas ton appareil.'),
-                      ('Règles sourcées', 'Code des impôts, CNSS, lois de finances 2026 et 2027.'), ('Ta langue', 'Français, darija et anglais.')],
+                      ('Règles sourcées', 'Code des impôts, CNSS, lois de finances 2027 et 2026.'), ('Ta langue', 'Français, darija et anglais.')],
             'priv': 'Politique de confidentialité de l’app', 'faq_h': 'Questions fréquentes',
             'final_h': 'Prêt à vérifier ta prochaine fiche de paie ?', 'final_p': 'Essaie le calcul tout de suite sur le site, ou rejoins la bêta pour avoir l’app complète sur Android.',
         },
         'en': {
             'eyebrow': 'MITHQAL Salary · Android, in beta', 'h1': 'Know exactly what lands in your account.',
-            'lede': 'Your net pay to the dirham, your payslip checked line by line, and the real effect of a raise, leaving a job or retiring. With Morocco’s 2026 and 2027 rules.',
+            'lede': 'Your net pay to the dirham, your payslip checked line by line, and the real effect of a raise, leaving a job or retiring. With Morocco’s 2027 rules (and 2026 for comparison).',
             'cta1': ('Calculate my salary now', '/en/tools/salary-calculator/'), 'cta2': 'Join the Android beta',
             'under': 'Free · no account · your numbers stay on your phone',
             'ben': [
                 (2, 'Your net pay, to the dirham', 'Enter your gross pay: the app breaks down CNSS, AMO, professional expenses and income tax, with your dependants.',
-                 ['MAD 10,000 gross = MAD 8,903.64 net in 2026', 'MAD 442.71 more a month from January 2027, with the new Finance Law']),
+                 ['MAD 10,000 gross = MAD 9,346.35 net in 2027', 'MAD 442.71 more a month than in 2026, with the 2027 Finance Law']),
                 (8, 'Your payslip, finally clear', 'Take a photo of your payslip: the app reads it on your phone, checks every line and explains what it means.',
                  ['The photo is never sent or kept', 'Check that your employer declares you to the CNSS']),
                 (3, 'Every decision, in numbers before you make it', 'Before you sign, see what really changes in your pocket.',
@@ -64,18 +64,18 @@ T = {
             'more': 'More screens', 'shots': [4, 5, 6, 7],
             'trust_h': 'Built for you, not for your data',
             'trust': [('No account', 'No sign-up, no password.'), ('On your phone', 'Your amounts never leave your device.'),
-                      ('Sourced rules', 'Tax code, CNSS, 2026 and 2027 Finance Laws.'), ('Your language', 'French, Darija and English.')],
+                      ('Sourced rules', 'Tax code, CNSS, 2027 and 2026 Finance Laws.'), ('Your language', 'French, Darija and English.')],
             'priv': 'App privacy policy', 'faq_h': 'Frequently asked questions',
             'final_h': 'Ready to check your next payslip?', 'final_p': 'Try the calculation right now on the website, or join the beta to get the full app on Android.',
         },
         'ar': {
             'eyebrow': 'MITHQAL Salary · أندرويد، نسخة تجريبية', 'h1': 'اعرف بالضبط ما يصل إلى حسابك.',
-            'lede': 'راتبك الصافي بالدرهم، وورقة أجرك مراجعة سطرًا بسطر، والأثر الحقيقي للزيادة أو المغادرة أو التقاعد. بقواعد المغرب لسنتي 2026 و2027.',
+            'lede': 'راتبك الصافي بالدرهم، وورقة أجرك مراجعة سطرًا بسطر، والأثر الحقيقي للزيادة أو المغادرة أو التقاعد. بقواعد المغرب لسنة 2027 (و2026 للمقارنة).',
             'cta1': ('احسب راتبي الآن', '/ar/tools/salary-calculator/'), 'cta2': 'انضم إلى النسخة التجريبية على أندرويد',
             'under': 'مجاني · دون حساب · أرقامك تبقى في هاتفك',
             'ben': [
                 (2, 'راتبك الصافي بالدرهم', 'أدخل راتبك الإجمالي: يفصّل التطبيق الضمان الاجتماعي والتأمين عن المرض والمصاريف المهنية والضريبة على الدخل، مع الأشخاص المتكفل بهم.',
-                 ['10.000 درهم إجمالي = 8.903,64 درهم صافٍ في 2026', '442,71 درهم إضافية في الشهر ابتداء من يناير 2027 مع قانون المالية الجديد']),
+                 ['10.000 درهم إجمالي = 9.346,35 درهم صافٍ في 2027', '442,71 درهم إضافية في الشهر مقارنة بسنة 2026، مع قانون المالية 2027']),
                 (8, 'ورقة أجرك، واضحة أخيرًا', 'التقط صورة لورقة أجرك: يقرؤها التطبيق في هاتفك، ويراجع كل سطر، ويشرح لك معناه.',
                  ['لا تُرسل الصورة ولا تُحفظ أبدًا', 'تحقق من أن مشغّلك يصرّح بك لدى الضمان الاجتماعي']),
                 (3, 'كل قرار، بالأرقام قبل أن تتخذه', 'قبل أن توقّع، اعرف ما الذي يتغير فعلًا في جيبك.',
@@ -84,7 +84,7 @@ T = {
             'more': 'شاشات أخرى', 'shots': [4, 5, 6, 7],
             'trust_h': 'صُمّم من أجلك، لا من أجل بياناتك',
             'trust': [('دون حساب', 'لا تسجيل ولا كلمة مرور.'), ('في هاتفك', 'لا تغادر مبالغك جهازك.'),
-                      ('قواعد موثقة', 'المدونة العامة للضرائب، الضمان الاجتماعي، قانونا المالية 2026 و2027.'), ('بلغتك', 'الفرنسية والدارجة والإنجليزية.')],
+                      ('قواعد موثقة', 'المدونة العامة للضرائب، الضمان الاجتماعي، قانونا المالية 2027 و2026.'), ('بلغتك', 'الفرنسية والدارجة والإنجليزية.')],
             'priv': 'سياسة خصوصية التطبيق', 'faq_h': 'أسئلة شائعة',
             'final_h': 'مستعد لمراجعة ورقة أجرك القادمة؟', 'final_p': 'جرّب الحساب الآن على الموقع، أو انضم إلى النسخة التجريبية للحصول على التطبيق كاملًا على أندرويد.',
         },
@@ -173,12 +173,12 @@ X = {
 # interactive teaser in the hero (assets/hook.js). Salary: engine/payroll.js, single, no dependants. Budget: plain arithmetic.
 HOOK = {
     'salary': {
-        'fr': {'t': 'Essaie maintenant : ton brut, ton net', 'label': 'Salaire brut mensuel', 'unit': 'DH', 'res': 'Net par mois en 2026',
-               'sub': 'En 2027 : {v} DH, soit +{d} DH par mois.', 'same': 'En 2027 : pas de changement pour ce salaire.', 'note': 'Célibataire, sans personne à charge. L’app gère enfants, primes, ancienneté et fiche de paie.'},
-        'en': {'t': 'Try it now: your gross, your net', 'label': 'Monthly gross salary', 'unit': 'MAD', 'res': 'Net a month in 2026',
-               'sub': 'In 2027: MAD {v}, that is MAD {d} more a month.', 'same': 'In 2027: no change for this salary.', 'note': 'Single, no dependants. The app handles children, bonuses, seniority and your payslip.'},
-        'ar': {'t': 'جرّب الآن: راتبك الإجمالي، راتبك الصافي', 'label': 'الراتب الإجمالي الشهري', 'unit': 'درهم', 'res': 'الصافي في الشهر سنة 2026',
-               'sub': 'في 2027: {v} درهم، أي {d} درهم إضافية في الشهر.', 'same': 'في 2027: لا تغيير بالنسبة لهذا الراتب.', 'note': 'أعزب، دون أشخاص متكفل بهم. التطبيق يتعامل مع الأطفال والمنح والأقدمية وورقة الأجر.'},
+        'fr': {'t': 'Essaie maintenant : ton brut, ton net', 'label': 'Salaire brut mensuel', 'unit': 'DH', 'res': 'Net par mois en 2027',
+               'sub': 'En 2026 : {v} DH, soit +{d} DH par mois en 2027.', 'same': 'Même net qu’en 2026 pour ce salaire.', 'note': 'Célibataire, sans personne à charge. L’app gère enfants, primes, ancienneté et fiche de paie.'},
+        'en': {'t': 'Try it now: your gross, your net', 'label': 'Monthly gross salary', 'unit': 'MAD', 'res': 'Net a month in 2027',
+               'sub': 'In 2026: MAD {v}, so MAD {d} more a month in 2027.', 'same': 'Same net as in 2026 for this salary.', 'note': 'Single, no dependants. The app handles children, bonuses, seniority and your payslip.'},
+        'ar': {'t': 'جرّب الآن: راتبك الإجمالي، راتبك الصافي', 'label': 'الراتب الإجمالي الشهري', 'unit': 'درهم', 'res': 'الصافي في الشهر سنة 2027',
+               'sub': 'في 2026: {v} درهم، أي {d} درهم إضافية في الشهر سنة 2027.', 'same': 'نفس صافي 2026 بالنسبة لهذا الراتب.', 'note': 'أعزب، دون أشخاص متكفل بهم. التطبيق يتعامل مع الأطفال والمنح والأقدمية وورقة الأجر.'},
     },
     'budget': {
         'fr': {'t': 'Essaie maintenant : tes petites dépenses, sur un an', 'label': 'Une dépense de tous les jours', 'unit': 'DH / jour', 'res': 'Sur un an',
@@ -231,7 +231,7 @@ def hook(app, l, mail=''):
     cfg = {'num': X[l]['num'], 'sub': h['sub'], 'same': h.get('same', '')}
     if app == 'salary':
         g, n26, n27 = HOOK_START['salary']
-        start, big, sub, raw = '10000', fmt(l, n26), h['sub'].format(v=fmt(l, n27), d=fmt(l, n27 - n26)), n26
+        start, big, sub, raw = '10000', fmt(l, n27), h['sub'].format(v=fmt(l, n26), d=fmt(l, n27 - n26)), n27  # 2027 first since 01/01/2027
         chips = ''
     else:
         d = HOOK_START['budget']

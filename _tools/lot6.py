@@ -153,8 +153,8 @@ V = {
 # ======================================================================== rental income
 RN = {
     'fr': {
-        'title': 'Impôt sur les loyers au Maroc 2026 et 2027 : calcul de l’IR sur revenus fonciers | MITHQAL',
-        'desc': 'Combien d’impôt sur tes loyers ? Abattement de 40 %, barème de l’IR 2026 et 2027 avec ton salaire, option à 20 %, retenue à la source de 10 % ou 15 % et nouveau seuil de 60 000 DH en 2027.',
+        'title': 'Impôt sur les loyers au Maroc 2027 : calcul de l’IR sur revenus fonciers | MITHQAL',
+        'desc': 'Combien d’impôt sur tes loyers ? Abattement de 40 %, barème de l’IR 2027 avec ton salaire (et 2026 pour comparer), option à 20 %, retenue à la source de 10 % ou 15 % et seuil de 60 000 DH depuis 2027.',
         'h1': 'Impôt sur les loyers au Maroc : combien tu paies sur tes revenus fonciers',
         'lede': 'Entre le loyer mensuel que tu touches et, si tu es salarié, ton salaire brut : tu vois l’impôt dû sur tes loyers, au barème ou avec l’option à 20 %.',
         'f': {'year': 'Année', 'rent': 'Loyer brut mensuel encaissé (DH)', 'gross': 'Ton salaire brut mensuel (DH, 0 si aucun)', 'dep': 'Personnes à charge'},
@@ -169,24 +169,24 @@ RN = {
                                                          'On retire un abattement forfaitaire de 40 % : il reste 60 % du loyer, le revenu foncier imposable.',
                                                          'Ce revenu s’ajoute à tes autres revenus (salaire, par exemple) et l’ensemble est imposé au barème de l’IR de l’année.',
                                                          'L’impôt dû sur les loyers est la différence entre l’impôt avec et sans les loyers. Si tu es salarié, tes loyers sont donc imposés à ton taux marginal.'],
-        'alone_h': 'Impôt sur les loyers sans autre revenu', 'alone_head': ['Loyer mensuel', 'Impôt 2026 / an', 'Impôt 2027 / an', 'Option 20 % / an'],
-        'alone_p': 'Sans autre revenu, tes loyers ne paient rien tant que 60 % du loyer annuel reste sous la tranche exonérée : 40 000 DH en 2026, 60 000 DH en 2027. En 2027, un loyer de 8 333 DH par mois reste donc sans impôt.',
-        'sal_h': 'Impôt sur les loyers pour un salarié à 10 000 DH brut', 'sal_head': ['Loyer mensuel', 'Impôt 2026 / an', 'Impôt 2027 / an', 'Option 20 % / an'],
+        'alone_h': 'Impôt sur les loyers sans autre revenu', 'alone_head': ['Loyer mensuel', 'Impôt 2027 / an', 'Impôt 2026 / an', 'Option 20 % / an'],
+        'alone_p': 'Sans autre revenu, tes loyers ne paient rien tant que 60 % du loyer annuel reste sous la tranche exonérée : 60 000 DH en 2027 (40 000 DH en 2026). Depuis 2027, un loyer de 8 333 DH par mois reste donc sans impôt.',
+        'sal_h': 'Impôt sur les loyers pour un salarié à 10 000 DH brut', 'sal_head': ['Loyer mensuel', 'Impôt 2027 / an', 'Impôt 2026 / an', 'Option 20 % / an'],
         'sal_p': 'Avec un salaire de 10 000 DH brut par mois, tes loyers s’ajoutent à un revenu déjà imposé : chaque dirham de loyer imposable est taxé au taux de ta tranche. Exemple en 2027 : 4 000 DH de loyer par mois coûtent {t} d’impôt par an, contre {f} avec l’option à 20 %.',
         'opt_h': 'L’option à 20 % : quand la choisir', 'opt_p': 'Si ton locataire est une entreprise ou un professionnel qui retient l’impôt à la source, tu peux opter pour une imposition définitive à 20 % du loyer brut. Tu n’as alors plus de déclaration annuelle à faire pour ces loyers. L’option est intéressante quand ton taux marginal est élevé (34 % ou 37 %), car 20 % du brut équivaut à environ 33 % du revenu après abattement.',
-        'wh_h': 'Retenue à la source : ce qui change en 2027', 'wh_p': 'Une entreprise ou un professionnel qui te loue un bien retient 10 % du loyer (15 % si les loyers atteignent 120 000 DH par an) et le verse aux impôts. Cette retenue n’est pas définitive : elle se déduit de l’impôt de ta déclaration. La loi de finances 2027 relève le seuil sous lequel il n’y a pas de retenue : 60 000 DH de loyers par an au lieu de 40 000 DH, pour les loyers versés à partir du 1er janvier 2027.',
+        'wh_h': 'Retenue à la source : ce qui a changé en 2027', 'wh_p': 'Une entreprise ou un professionnel qui te loue un bien retient 10 % du loyer (15 % si les loyers atteignent 120 000 DH par an) et le verse aux impôts. Cette retenue n’est pas définitive : elle se déduit de l’impôt de ta déclaration. La loi de finances 2027 a relevé le seuil sous lequel il n’y a pas de retenue : 60 000 DH de loyers par an au lieu de 40 000 DH, pour les loyers versés depuis le 1er janvier 2027.',
         'decl_h': 'Déclarer tes loyers', 'decl_p': 'Tu déclares tes revenus fonciers de l’année avant le 1er mars de l’année suivante, en ligne sur le portail de la DGI (SIMPL-IR), même si tes loyers sont faibles ou ont subi une retenue. Seuls les loyers soumis à l’option à 20 % en sont dispensés.',
         'faq': [('Quel est l’abattement sur les revenus fonciers au Maroc ?', 'Un abattement forfaitaire de 40 % sur le loyer brut. Seuls 60 % de tes loyers sont imposés au barème de l’IR.'),
                 ('Je suis salarié et je loue un appartement : combien d’impôt sur le loyer ?', 'Tes loyers après abattement s’ajoutent à ton salaire : ils sont imposés à ton taux marginal. Le calculateur ci-dessus fait le calcul exact avec ton salaire.'),
-                ('Faut-il déclarer des loyers de moins de 40 000 DH par an ?', 'Oui. Tu déclares tes loyers chaque année avant le 1er mars, même faibles. Le seuil de 40 000 DH (60 000 DH à partir de 2027) concerne seulement la retenue à la source par un locataire entreprise.'),
-                ('Qu’est-ce qui change pour les loyers en 2027 ?', 'Le barème de l’IR 2027 exonère les 60 000 premiers dirhams de revenu imposable, et la retenue à la source ne s’applique plus aux loyers de 60 000 DH ou moins par an.')],
+                ('Faut-il déclarer des loyers de moins de 60 000 DH par an ?', 'Oui. Tu déclares tes loyers chaque année avant le 1er mars, même faibles. Le seuil de 60 000 DH (40 000 DH en 2026) concerne seulement la retenue à la source par un locataire entreprise.'),
+                ('Qu’est-ce qui a changé pour les loyers en 2027 ?', 'Le barème de l’IR 2027 exonère les 60 000 premiers dirhams de revenu imposable, et la retenue à la source ne s’applique plus aux loyers de 60 000 DH ou moins par an.')],
         'src': ['Code général des impôts, articles 61 à 64 (revenus fonciers, abattement de 40 %), 73 (barème et taux de 10 %, 15 % et 20 %), 160 bis (retenue à la source) et 82 (déclaration).',
                 'Loi de finances n° 60-26 pour 2027 (Bulletin officiel n° 7568 bis du 11 décembre 2026) : barème 2027 et seuil de retenue porté à 60 000 DH.',
                 'Calculs faits avec le moteur MITHQAL, vérifiés le 15 décembre 2026. Estimation pour une personne physique ; frais réels non déductibles.'],
     },
     'en': {
-        'title': 'Tax on rental income in Morocco 2026 and 2027: income tax calculator | MITHQAL',
-        'desc': 'How much tax on your rent? 40% allowance, 2026 and 2027 income tax scale with your salary, 20% flat option, 10% or 15% withholding and the new MAD 60,000 threshold in 2027.',
+        'title': 'Tax on rental income in Morocco 2027: income tax calculator | MITHQAL',
+        'desc': 'How much tax on your rent? 40% allowance, 2027 income tax scale with your salary (and 2026 for comparison), 20% flat option, 10% or 15% withholding and the MAD 60,000 threshold since 2027.',
         'h1': 'Tax on rental income in Morocco: how much you pay on your rent',
         'lede': 'Enter the monthly rent you receive and, if you are an employee, your gross salary: you see the tax due on your rent, with the scale or the 20% flat option.',
         'f': {'year': 'Year', 'rent': 'Gross monthly rent received (MAD)', 'gross': 'Your monthly gross salary (MAD, 0 if none)', 'dep': 'Dependants'},
@@ -201,24 +201,24 @@ RN = {
                                                 'Remove a 40% flat allowance: 60% of the rent is left, your taxable rental income.',
                                                 'This income is added to your other income (salary, for instance) and the total is taxed with the income tax scale of the year.',
                                                 'The tax due on the rent is the difference between the tax with and without the rent. If you are an employee, your rent is therefore taxed at your marginal rate.'],
-        'alone_h': 'Tax on rent with no other income', 'alone_head': ['Monthly rent', 'Tax 2026 / year', 'Tax 2027 / year', '20% option / year'],
-        'alone_p': 'With no other income, your rent pays nothing as long as 60% of the annual rent stays within the tax-free band: MAD 40,000 in 2026, MAD 60,000 in 2027. In 2027, a rent of MAD 8,333 a month stays tax-free.',
-        'sal_h': 'Tax on rent for an employee earning MAD 10,000 gross', 'sal_head': ['Monthly rent', 'Tax 2026 / year', 'Tax 2027 / year', '20% option / year'],
+        'alone_h': 'Tax on rent with no other income', 'alone_head': ['Monthly rent', 'Tax 2027 / year', 'Tax 2026 / year', '20% option / year'],
+        'alone_p': 'With no other income, your rent pays nothing as long as 60% of the annual rent stays within the tax-free band: MAD 60,000 in 2027 (MAD 40,000 in 2026). Since 2027, a rent of MAD 8,333 a month stays tax-free.',
+        'sal_h': 'Tax on rent for an employee earning MAD 10,000 gross', 'sal_head': ['Monthly rent', 'Tax 2027 / year', 'Tax 2026 / year', '20% option / year'],
         'sal_p': 'With a gross salary of MAD 10,000 a month, your rent comes on top of income already taxed: each dirham of taxable rent is taxed at your bracket’s rate. Example in 2027: MAD 4,000 of rent a month costs {t} of tax a year, against {f} with the 20% option.',
         'opt_h': 'The 20% option: when to choose it', 'opt_p': 'If your tenant is a company or a business that withholds tax, you can opt for a final 20% tax on the gross rent. You then have no annual return to file for that rent. The option pays off when your marginal rate is high (34% or 37%), as 20% of the gross is about 33% of the income after the allowance.',
-        'wh_h': 'Withholding: what changes in 2027', 'wh_p': 'A company or business renting from you withholds 10% of the rent (15% if rent reaches MAD 120,000 a year) and pays it to the tax office. It is not final: it is deducted from the tax in your return. The 2027 Finance Law raises the threshold below which there is no withholding: MAD 60,000 of rent a year instead of MAD 40,000, for rent paid from 1 January 2027.',
+        'wh_h': 'Withholding: what changed in 2027', 'wh_p': 'A company or business renting from you withholds 10% of the rent (15% if rent reaches MAD 120,000 a year) and pays it to the tax office. It is not final: it is deducted from the tax in your return. The 2027 Finance Law raised the threshold below which there is no withholding: MAD 60,000 of rent a year instead of MAD 40,000, for rent paid since 1 January 2027.',
         'decl_h': 'Declaring your rent', 'decl_p': 'You declare the rental income of the year before 1 March of the following year, online on the DGI portal (SIMPL-IR), even if the rent is small or was withheld. Only rent under the 20% option is exempt from filing.',
         'faq': [('What is the allowance on rental income in Morocco?', 'A 40% flat allowance on the gross rent. Only 60% of your rent is taxed with the income tax scale.'),
                 ('I am an employee and rent out a flat: how much tax on the rent?', 'Your rent after the allowance is added to your salary: it is taxed at your marginal rate. The calculator above does the exact sum with your salary.'),
                 ('Do I declare rent below MAD 40,000 a year?', 'Yes. You declare your rent every year before 1 March, even if small. The MAD 40,000 threshold (MAD 60,000 from 2027) only concerns withholding by a company tenant.'),
-                ('What changes for rent in 2027?', 'The 2027 income tax scale exempts the first MAD 60,000 of taxable income, and withholding no longer applies to rent of MAD 60,000 or less a year.')],
+                ('What changed for rent in 2027?', 'The 2027 income tax scale exempts the first MAD 60,000 of taxable income, and withholding no longer applies to rent of MAD 60,000 or less a year.')],
         'src': ['Tax code (CGI), articles 61 to 64 (rental income, 40% allowance), 73 (scale and 10%, 15% and 20% rates), 160 bis (withholding) and 82 (return).',
                 'Finance Law no. 60-26 for 2027 (Official Bulletin no. 7568 bis of 11 December 2026): 2027 scale and withholding threshold raised to MAD 60,000.',
                 'Computed with the MITHQAL engine, checked on 15 December 2026. Estimate for an individual; actual costs are not deductible.'],
     },
     'ar': {
-        'title': 'الضريبة على الكراء في المغرب 2026 و2027: حساب الضريبة على الدخول العقارية | MITHQAL',
-        'desc': 'كم تؤدي من ضريبة على مداخيل الكراء؟ خصم 40٪، جدول الضريبة على الدخل 2026 و2027 مع راتبك، خيار 20٪، الاقتطاع من المنبع 10٪ أو 15٪ والعتبة الجديدة 60.000 درهم في 2027.',
+        'title': 'الضريبة على الكراء في المغرب 2027: حساب الضريبة على الدخول العقارية | MITHQAL',
+        'desc': 'كم تؤدي من ضريبة على مداخيل الكراء؟ خصم 40٪، جدول الضريبة على الدخل 2027 مع راتبك (و2026 للمقارنة)، خيار 20٪، الاقتطاع من المنبع 10٪ أو 15٪ وعتبة 60.000 درهم منذ 2027.',
         'h1': 'الضريبة على الكراء في المغرب: كم تؤدي على دخولك العقارية',
         'lede': 'أدخل مبلغ الكراء الشهري الذي تقبضه، وإذا كنت أجيرًا راتبك الإجمالي: ترى الضريبة المستحقة على الكراء، بالجدول أو بخيار 20٪.',
         'f': {'year': 'السنة', 'rent': 'الكراء الإجمالي الشهري المقبوض (درهم)', 'gross': 'راتبك الإجمالي الشهري (درهم، 0 إذا لم يكن)', 'dep': 'الأشخاص المتكفل بهم'},
@@ -233,24 +233,24 @@ RN = {
                                                  'نخصم خصمًا جزافيًا بنسبة 40٪: يبقى 60٪ من الكراء، وهو الدخل العقاري الخاضع للضريبة.',
                                                  'يضاف هذا الدخل إلى دخولك الأخرى (الراتب مثلًا) ويخضع المجموع لجدول الضريبة على الدخل للسنة.',
                                                  'الضريبة المستحقة على الكراء هي الفرق بين الضريبة مع الكراء وبدونه. إذا كنت أجيرًا، يخضع كراؤك إذن لسعرك الهامشي.'],
-        'alone_h': 'الضريبة على الكراء دون دخل آخر', 'alone_head': ['الكراء الشهري', 'ضريبة 2026 / سنة', 'ضريبة 2027 / سنة', 'خيار 20٪ / سنة'],
-        'alone_p': 'دون دخل آخر، لا يؤدي كراؤك شيئًا ما دام 60٪ من الكراء السنوي داخل الشريحة المعفاة: 40.000 درهم في 2026 و60.000 درهم في 2027. في 2027، يبقى كراء 8.333 درهمًا في الشهر دون ضريبة.',
-        'sal_h': 'الضريبة على الكراء لأجير براتب 10.000 درهم إجمالي', 'sal_head': ['الكراء الشهري', 'ضريبة 2026 / سنة', 'ضريبة 2027 / سنة', 'خيار 20٪ / سنة'],
+        'alone_h': 'الضريبة على الكراء دون دخل آخر', 'alone_head': ['الكراء الشهري', 'ضريبة 2027 / سنة', 'ضريبة 2026 / سنة', 'خيار 20٪ / سنة'],
+        'alone_p': 'دون دخل آخر، لا يؤدي كراؤك شيئًا ما دام 60٪ من الكراء السنوي داخل الشريحة المعفاة: 60.000 درهم في 2027 (40.000 درهم في 2026). ومنذ 2027، يبقى كراء 8.333 درهمًا في الشهر دون ضريبة.',
+        'sal_h': 'الضريبة على الكراء لأجير براتب 10.000 درهم إجمالي', 'sal_head': ['الكراء الشهري', 'ضريبة 2027 / سنة', 'ضريبة 2026 / سنة', 'خيار 20٪ / سنة'],
         'sal_p': 'مع راتب إجمالي قدره 10.000 درهم في الشهر، يضاف كراؤك إلى دخل خاضع أصلًا للضريبة: كل درهم من الكراء الخاضع يخضع لسعر شريحتك. مثال في 2027: كراء 4.000 درهم في الشهر يكلف {t} من الضريبة في السنة، مقابل {f} مع خيار 20٪.',
         'opt_h': 'خيار 20٪: متى تختاره', 'opt_p': 'إذا كان المكتري شركة أو مهنيًا يقتطع الضريبة من المنبع، يمكنك اختيار ضريبة نهائية بنسبة 20٪ من الكراء الإجمالي. وفي هذه الحالة لا تصرح بهذا الكراء سنويًا. ويكون الخيار مفيدًا عندما يكون سعرك الهامشي مرتفعًا (34٪ أو 37٪)، لأن 20٪ من الإجمالي تعادل حوالي 33٪ من الدخل بعد الخصم.',
-        'wh_h': 'الاقتطاع من المنبع: ما الذي يتغير في 2027', 'wh_p': 'الشركة أو المهني الذي يكتري منك عقارًا يقتطع 10٪ من الكراء (15٪ إذا بلغ الكراء 120.000 درهم في السنة) ويدفعها لإدارة الضرائب. وهذا الاقتطاع ليس نهائيًا: يُخصم من الضريبة في تصريحك. ويرفع قانون المالية 2027 العتبة التي لا يطبق تحتها الاقتطاع: 60.000 درهم من الكراء في السنة بدل 40.000 درهم، للكراء المؤدى ابتداء من فاتح يناير 2027.',
+        'wh_h': 'الاقتطاع من المنبع: ما الذي تغيّر في 2027', 'wh_p': 'الشركة أو المهني الذي يكتري منك عقارًا يقتطع 10٪ من الكراء (15٪ إذا بلغ الكراء 120.000 درهم في السنة) ويدفعها لإدارة الضرائب. وهذا الاقتطاع ليس نهائيًا: يُخصم من الضريبة في تصريحك. ورفع قانون المالية 2027 العتبة التي لا يطبق تحتها الاقتطاع: 60.000 درهم من الكراء في السنة بدل 40.000 درهم، للكراء المؤدى منذ فاتح يناير 2027.',
         'decl_h': 'التصريح بالكراء', 'decl_p': 'تصرح بدخولك العقارية للسنة قبل فاتح مارس من السنة الموالية، عبر بوابة المديرية العامة للضرائب (SIMPL-IR)، حتى لو كان الكراء ضعيفًا أو خضع للاقتطاع. وحده الكراء الخاضع لخيار 20٪ معفى من التصريح.',
         'faq': [('ما هو الخصم على الدخول العقارية في المغرب؟', 'خصم جزافي بنسبة 40٪ من الكراء الإجمالي. لا يخضع للضريبة إلا 60٪ من كرائك حسب جدول الضريبة على الدخل.'),
                 ('أنا أجير وأكري شقة: كم أؤدي من ضريبة على الكراء؟', 'يضاف كراؤك بعد الخصم إلى راتبك: يخضع لسعرك الهامشي. الحاسبة أعلاه تحسب المبلغ الدقيق مع راتبك.'),
                 ('هل أصرح بكراء أقل من 40.000 درهم في السنة؟', 'نعم. تصرح بكرائك كل سنة قبل فاتح مارس، حتى لو كان ضعيفًا. عتبة 40.000 درهم (60.000 درهم ابتداء من 2027) تهم فقط الاقتطاع من المنبع من طرف مكترٍ شركة.'),
-                ('ما الذي يتغير بالنسبة للكراء في 2027؟', 'يعفي جدول الضريبة على الدخل 2027 أول 60.000 درهم من الدخل الخاضع، ولم يعد الاقتطاع من المنبع يطبق على الكراء الذي لا يتجاوز 60.000 درهم في السنة.')],
+                ('ما الذي تغيّر بالنسبة للكراء في 2027؟', 'يعفي جدول الضريبة على الدخل 2027 أول 60.000 درهم من الدخل الخاضع، ولم يعد الاقتطاع من المنبع يطبق على الكراء الذي لا يتجاوز 60.000 درهم في السنة.')],
         'src': ['المدونة العامة للضرائب، المواد 61 إلى 64 (الدخول العقارية، خصم 40٪)، و73 (الجدول وأسعار 10٪ و15٪ و20٪)، و160 مكرر (الاقتطاع من المنبع)، و82 (التصريح).',
                 'قانون المالية رقم 60.26 للسنة المالية 2027 (الجريدة الرسمية عدد 7568 مكرر بتاريخ 11 دجنبر 2026): جدول 2027 ورفع عتبة الاقتطاع إلى 60.000 درهم.',
                 'حسابات بمحرك MITHQAL، تم التحقق منها في 15 دجنبر 2026. تقدير لشخص ذاتي؛ التكاليف الفعلية غير قابلة للخصم.'],
     },
 }
 SRC_H = {'fr': 'Sources', 'en': 'Sources', 'ar': 'المصادر'}
-YEAR_TXT = {'fr': ('2026', '2027 (dès janvier)'), 'en': ('2026', '2027 (from January)'), 'ar': ('2026', '2027 (ابتداء من يناير)')}
+YEAR_TXT = {'fr': ('2026 (pour comparer)', '2027 (en vigueur)'), 'en': ('2026 (for comparison)', '2027 (in force)'), 'ar': ('2026 (للمقارنة)', '2027 (الجاري به العمل)')}
 
 
 def fix(s, l):
@@ -286,14 +286,14 @@ def page_rent(l):
     t = RN[l]
     RD = D['rent']
     y26, y27 = YEAR_TXT[l]
-    fields = (select('r-y', t['f']['year'], [('2026', y26), ('2027', y27)], '2026') + num_field('r-r', t['f']['rent'], 4000, 100) +
+    fields = (select('r-y', t['f']['year'], [('2027', y27), ('2026', y26)], '2027') + num_field('r-r', t['f']['rent'], 4000, 100) +
               num_field('r-b', t['f']['gross'], 10000, 500) + select('r-d', t['f']['dep'], [(str(i), str(i)) for i in range(7)], '0'))
     calc = (f'<section class="sec tight" style="padding-top:0"><div class="wrap"><div class="calc" id="rtax">'
             f'<form class="form card" onsubmit="return false">{fields}<p class="fine" style="margin:0">{E(t["fine"])}</p></form>'
             f'<div class="res" id="result" aria-live="polite"></div></div>{G.share_box(l, "rental_income_tax")}</div></section>\n')
     cur = f' ({CUR[l]})'
-    alone = [[n0(x['m'], l), n0(x['y26']['scale'], l), n0(x['y27']['scale'], l), n0(x['y27']['flat'], l)] for x in RD['alone']]
-    sal = [[n0(x['m'], l), n0(x['y26']['scale'], l), n0(x['y27']['scale'], l), n0(x['y27']['flat'], l)] for x in RD['salary']]
+    alone = [[n0(x['m'], l), n0(x['y27']['scale'], l), n0(x['y26']['scale'], l), n0(x['y27']['flat'], l)] for x in RD['alone']]
+    sal = [[n0(x['m'], l), n0(x['y27']['scale'], l), n0(x['y26']['scale'], l), n0(x['y27']['flat'], l)] for x in RD['salary']]
     ex = RD['example']
     main = (f'<section class="sec hero tight"><div class="wrap" style="display:block"><h1>{fix(t["h1"], l)}</h1>'
             f'<p class="lede">{fix(t["lede"], l)}</p></div></section>\n' + calc +
@@ -304,7 +304,7 @@ def page_rent(l):
             f'<h2>{E(t["opt_h"])}</h2><p>{fix(t["opt_p"], l)}</p>'
             f'<h2>{E(t["wh_h"])}</h2><p>{fix(t["wh_p"], l)}</p>'
             f'<h2>{E(t["decl_h"])}</h2><p>{fix(t["decl_p"], l)}</p>'
-            f'<p><a href="/{l}/income-tax-scale/">{E(TOOL_TXT[l].get("taxscale", ("",))[0] or {"fr": "Barème de l’IR 2026 et 2027", "en": "Income tax scale 2026 and 2027", "ar": "جدول الضريبة على الدخل 2026 و2027"}[l])}</a></p>'
+            f'<p><a href="/{l}/income-tax-scale/">{E(TOOL_TXT[l].get("taxscale", ("",))[0] or {"fr": "Barème de l’IR 2027 (et 2026)", "en": "Income tax scale 2027 (and 2026)", "ar": "جدول الضريبة على الدخل 2027 (و2026)"}[l])}</a></p>'
             f'<h2>FAQ</h2>{G.faq_html(t["faq"])}<h2>{E(SRC_H[l])}</h2>{G.src_list(t["src"])}</div></section>\n' + G.related(l, 'rtax'))
     url = f'https://mithqal.ma/{l}{RPATH}'
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {'rtax': t['res']}}

@@ -31,7 +31,7 @@
       const nxt = steps.find(s => years < s.fromYears);
       const nextTxt = nxt ? R.next.replace('{r}', pc(nxt.rate * 100)).replace('{y}', f0.format(Math.ceil(nxt.fromYears - years))) : R.top;
       if (!rate) { out.innerHTML = `<div class="k">${esc(R.k)}</div><div class="big num">${dh(0)}</div><p class="muted">${esc(R.none)}</p><p class="fine">${esc(nextTxt)}</p>`; return true; }
-      const prime = r2(base * rate), a = S.calculate({ grossMonthly: base, dependants: dep }), c = S.calculate({ grossMonthly: base + prime, dependants: dep });
+      const prime = r2(base * rate), a = S.calculate({ grossMonthly: base, dependants: dep, year: 2027 }), c = S.calculate({ grossMonthly: base + prime, dependants: dep, year: 2027 });
       if (!a.ok || !c.ok) { out.innerHTML = ''; return false; }
       out.innerHTML = `<div class="k">${esc(R.k)}</div><div class="big num">${dh(prime)}</div><div class="muted num">${esc(R.rate)} ${pc(rate * 100)}</div>
         <table><tbody>${row(R.gross, dh(base + prime))}${row(R.net0, dh(a.net.monthly))}${row(R.net1, dh(c.net.monthly))}${row(R.gain, dh(r2(c.net.monthly - a.net.monthly)), 'tot')}</tbody></table>
@@ -52,9 +52,10 @@
     wire(irc, () => {
       const v = num(t), dep = +d.value || 0;
       if (!(v > 0)) { out.innerHTML = ''; return false; }
-      const a = tax(2026, v, dep), b = tax(2027, v, dep);
-      out.innerHTML = `<div class="k">${esc(R.k26)}</div><div class="big num">${dh(a.m)}</div>
-        <table><tbody>${row(R.marg, pc(a.marg * 100))}${row(R.avg, pc(a.m / v * 100))}${dep ? row(R.fam, `${MINUS} ${dh(a.fam)}`) : ''}${row(R.k27, dh(b.m))}</tbody></table><p class="fine">${esc(R.note27)}</p>`;
+      // since 01/01/2027: the 2027 scale first, 2026 for comparison
+      const a = tax(2027, v, dep), b = tax(2026, v, dep);
+      out.innerHTML = `<div class="k">${esc(R.k)}</div><div class="big num">${dh(a.m)}</div>
+        <table><tbody>${row(R.marg, pc(a.marg * 100))}${row(R.avg, pc(a.m / v * 100))}${dep ? row(R.fam, `${MINUS} ${dh(a.fam)}`) : ''}${row(R.kOld, dh(b.m))}</tbody></table><p class="fine">${esc(R.note)}</p>`;
       return true;
     }, 'irscale');
   }
@@ -68,7 +69,7 @@
     one.addEventListener('input', () => { oneTouched = true; });
     ca.addEventListener('input', () => { if (!oneTouched) one.value = ca.value; });
     wire(aec, () => {
-      const A = RU.AUTO_ENTREPRENEUR[y.value] || RU.AUTO_ENTREPRENEUR[2026], kind = k.value === 'trade' ? 'trade' : 'services', act = A.activities[kind];
+      const A = RU.AUTO_ENTREPRENEUR[y.value] || RU.AUTO_ENTREPRENEUR[2027], kind = k.value === 'trade' ? 'trade' : 'services', act = A.activities[kind];
       const total = num(ca), big = Math.min(num(one), total);
       one.closest('.fld').hidden = kind !== 'services';
       if (!(total > 0)) { out.innerHTML = ''; return false; }

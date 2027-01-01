@@ -38,11 +38,13 @@ def net_page(l):
     g = lambda a: L1.gfmt(a['gross'], l)
     by = {a['gross']: a for a in A}
     trap = G.N['trap']
-    v = {'n8': money(by[8000]['net'], l), 'n10': money(by[10000]['net'], l), 'n10b': money(by[10000]['net27'], l), 'c10': money(by[10000]['cost'], l),
-         'e4': pct(by[4000]['effRate'], l), 'e10': pct(by[10000]['effRate'], l), 'e30': pct(by[30000]['effRate'], l),
+    b8 = by[8000]  # since 01/01/2027: the 2027 law is the main figure, 2026 the comparison
+    v = {'n8': money(b8['net27'], l), 'n8o': money(b8['net'], l), 'n10': money(by[10000]['net'], l), 'n10b': money(by[10000]['net27'], l), 'c10': money(by[10000]['cost'], l),
+         'e4': pct(by[4000]['effRate27'], l), 'e10': pct(by[10000]['effRate27'], l), 'e30': pct(by[30000]['effRate27'], l),
          't1': money(trap['at6500'], l), 't2': money(trap['at6510'], l), 'td': money(trap['at6500'] - trap['at6510'], l),
-         'pro': n(2000), 'cnss': n(268.8), 'amo': n(180.8), 'tax': money(5550.4, l), 'ir': money(276.75, l), 'cap': money(500, l)}
-    assert abs(8000 - 2000 - 268.8 - 180.8 - by[8000]['taxable']) < .005 and abs(by[8000]['taxable'] * .2 - 833.33 - by[8000]['ir']) < .01
+         'pro': n(b8['proMonthly27']), 'cnss': n(268.8), 'amo': n(180.8), 'tax': money(b8['taxable27'], l), 'taxy': money(b8['taxable27'] * 12, l),
+         'ir': money(b8['ir27'], l), 'ir26': money(b8['ir'], l), 'cap': money(500, l)}
+    assert b8['proCapped27'] and abs(8000 - b8['proMonthly27'] - 268.8 - 180.8 - b8['taxable27']) < .01 and b8['taxable27'] * 12 < 60000 and b8['ir27'] == 0
     f = lambda s: s.format(**v)
     cur = f' ({CUR[l]})'
     def tbl(head, rows, ids=False):
@@ -52,8 +54,8 @@ def net_page(l):
             h = re.sub(r'(<tbody>)(.*)(</tbody>)', lambda m: m.group(1) + re.sub('<tr>', lambda _: f'<tr id="s-{next(it)["gross"]}" style="scroll-margin-top:180px">', m.group(2)) + m.group(3), h, flags=re.S)
         return h
     t1 = tbl([t['h1c'][0] + cur, t['h1c'][1] + cur, t['h1c'][2] + cur, t['h1c'][3] + cur],
-             [[f'<a href="/{l}/tools/salary-calculator/?b={a["gross"]}">{E(g(a))}</a>', n(a['net']), n(a['net27']), (L1.plus(a['gain27'], l).replace(' ' + CUR[l], '') if a['gain27'] > 0 else n(0))] for a in A], ids=True)
-    t2 = tbl([t['h2c'][0]] + [h for h in t['h2c'][1:]], [[g(a), n(a['cnss']), n(a['amo']), n(a['ir']), pct(a['effRate'], l), n(a['cost'])] for a in A])
+             [[f'<a href="/{l}/tools/salary-calculator/?b={a["gross"]}">{E(g(a))}</a>', n(a['net27']), n(a['net']), (L1.plus(a['gain27'], l).replace(' ' + CUR[l], '') if a['gain27'] > 0 else n(0))] for a in A], ids=True)
+    t2 = tbl([t['h2c'][0]] + [h for h in t['h2c'][1:]], [[g(a), n(a['cnss']), n(a['amo']), n(a['ir27']), pct(a['effRate27'], l), n(a['cost'])] for a in A])
     t3 = tbl([t['h3c']] + ['0', '1', '2', '3'], [[g(a)] + [n(d['net27']) for d in a['deps']] for a in A])
     faq = [(f(q), f(x)) for q, x in t['faq']]
     ul = lambda k, tag='ul': f'<{tag}>' + ''.join(f'<li>{E(f(x))}</li>' for x in t[k]) + f'</{tag}>'

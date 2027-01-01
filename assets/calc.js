@@ -81,8 +81,16 @@
     const exempt = r.allowances ? r.allowances.exemptMonthly : 0;
     const whole = g + exempt, w = x => (whole > 0 ? Math.max(0, x / whole * 100) : 0).toFixed(2) + '%';
 
-    // compare with the other year (2026 ↔ 2027) — the most asked question this season
+    // compare with the other year (2027 ↔ 2026): since 01/01/2027 the 2027 law is the main figure, 2026 the comparison
     let cmpYear = '', cmp = '';
+    if (year === 2027 && S.SUPPORTED_YEARS.includes(2026) && L.vs2026) {
+      const o = S.calculate(Object.assign({}, common, { grossMonthly: base, year: 2026 }));
+      if (o.ok) {
+        const diff = S.round2(r.net.monthly - o.net.monthly);
+        const word = diff > 0 ? `+${dh(diff)} ${L.diffMore} ${L.in2027 || ''}`.trim() : diff < 0 ? `${dh(diff)} ${L.diffLess} ${L.in2027 || ''}`.trim() : L.diffSame;
+        cmpYear = `<p class="cmp">${esc(L.vs2026)} <b class="num">${dh(o.net.monthly)}</b> (${esc(word)}).</p>`;
+      }
+    }
     if (year === 2026 && S.SUPPORTED_YEARS.includes(2027)) {
       const o = S.calculate(Object.assign({}, common, { grossMonthly: base, year: 2027 }));
       if (o.ok) {

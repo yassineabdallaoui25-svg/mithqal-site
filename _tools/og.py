@@ -7,7 +7,7 @@ import asyncio, glob, html, os, re, sys
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOOT = {'fr': 'Gratuit, sans compte, règles 2026', 'en': 'Free, no account, 2026 rules', 'ar': 'مجاني، دون حساب، قواعد 2026'}
+FOOT = {'fr': 'Gratuit, sans compte, règles 2027', 'en': 'Free, no account, 2027 rules', 'ar': 'مجاني، دون حساب، قواعد 2027'}
 
 TPL = '''<!doctype html><html lang="{l}" dir="{dir}"><head><meta charset="utf-8"><style>
 @font-face{{font-family:R;src:url(/assets/fonts/readex-pro-latin-wght-normal.woff2) format("woff2");font-weight:200 700}}

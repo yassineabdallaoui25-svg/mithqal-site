@@ -1,5 +1,5 @@
 /* MITHQAL website — live teaser in the hero of /salary/ and /budget/ (built by _tools/app_pages.py).
-   Salary: net pay from engine/payroll.js (the app's own engine), single, no dependants, 2026 and 2027.
+   Salary: net pay from engine/payroll.js (the app's own engine), single, no dependants, 2027 (main) and 2026 (comparison).
    Budget: one everyday spend × 365 days. Sends 'hook_used' once, on the first real change. */
 (function () {
   'use strict';
@@ -34,9 +34,9 @@
         if (!S) return;
         const a = S.calculate({ grossMonthly: v, year: 2026, dependants: 0 }), b = S.calculate({ grossMonthly: v, year: 2027, dependants: 0 });
         if (!a.ok || !b.ok) return;
-        animate(a.net.monthly, f2);
+        animate(b.net.monthly, f2);
         const d = S.round2(b.net.monthly - a.net.monthly);
-        sub.textContent = d > 0 ? cfg.sub.replace('{v}', f2.format(b.net.monthly)).replace('{d}', f2.format(d)) : cfg.same;
+        sub.textContent = d > 0 ? cfg.sub.replace('{v}', f2.format(a.net.monthly)).replace('{d}', f2.format(d)) : cfg.same;
       } else {
         animate(Math.round(v * 365), f0);
         sub.textContent = cfg.sub.replace('{m}', f0.format(Math.round(v * 365 / 12)));
