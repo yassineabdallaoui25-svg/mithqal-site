@@ -28,6 +28,7 @@ E, money, pct, CUR = G.E, G.money, G.pct, G.CUR
 A = L1.D['amounts']
 LANGS = ('fr', 'en', 'ar')
 DAY = '2026-12-24'
+DAY1 = {'fr': '1er', 'ar': 'فاتح'}   # first day of the month
 NO_ADS = ['contact', 'beta', 'privacy', 'terms', 'budget/privacy', 'qnach', 'qnach/privacy']
 ADS_RE = re.compile(r'(?:<!--mq-q-->.*?<!--/mq-q-->)?<script async src="https://pagead2[^>]*></script>', re.S)
 
@@ -126,7 +127,7 @@ def byline(s, l):
     s = re.sub(r'<!--mq-by-->.*?<!--/mq-by-->', '', s, flags=re.S)
     m = re.search(r'"dateModified": ?"(\d{4})-(\d\d)-(\d\d)"', s)
     b = BYLINE[l]
-    d = (' · ' + b['upd'].format(d=f'{int(m.group(3))} {MONTHS[l][int(m.group(2)) - 1]} {m.group(1)}')) if m else ''
+    d = (' · ' + b['upd'].format(d=f'{DAY1.get(l, 1) if int(m.group(3)) == 1 else int(m.group(3))} {MONTHS[l][int(m.group(2)) - 1]} {m.group(1)}')) if m else ''
     line = f'<!--mq-by--><p class="muted" style="font-size:.95rem;margin-top:12px">{E(b["who"] + d)} · <a href="/{l}/about/#method">{E(b["method"])}</a></p><!--/mq-by-->'
     return re.sub(r'(<h1[^>]*>.*?</h1>\s*<p class="lede">.*?</p>)', lambda k: k.group(1) + line, s, count=1, flags=re.S)
 

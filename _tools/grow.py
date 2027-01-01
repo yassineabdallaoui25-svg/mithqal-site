@@ -227,7 +227,7 @@ def page_smig(l):
             f'<h2>{E(t["links_h"])}</h2><ul>{links}</ul>'
             f'<h2>FAQ</h2>{faq_html(t["faq"])}<h2>{E(t["src_h"])}</h2>{src_list(t["src"])}'
             f'{share_box(l, "smig")}</div></section>\n' + related(l, 'smig'))
-    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': t['h1'], 'inLanguage': l, 'dateModified': '2026-11-27',
+    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': t['h1'], 'inLanguage': l, 'dateModified': '2027-01-01',
            'author': {'@type': 'Organization', 'name': 'MITHQAL'}, 'publisher': {'@type': 'Organization', 'name': 'MITHQAL'},
            'mainEntityOfPage': f'https://mithqal.ma/{l}{P["path"]}'}
     i18n = {'numLocale': LOCALE[l], 'currency': CUR[l], 't': {}}

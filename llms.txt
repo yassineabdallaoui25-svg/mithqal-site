@@ -2,12 +2,12 @@
 
 > Free calculators and guides for salaried workers, families and small shopkeepers in Morocco, in French, English and Arabic. Every rate links to its legal source (finance law, CNSS, Labour Code) and the date it was checked. Calculations run in the visitor's browser; nothing is sent.
 
-## Calculators (2026 rules, 2027 draft where relevant)
+## Calculators (2027 rules, 2026 for comparison)
 - [Net salary, gross to net and net to gross](https://mithqal.ma/fr/tools/salary-calculator/): CNSS 4.48% capped at 6,000 MAD, AMO 2.26%, professional expenses, income tax brackets, dependants, tax-free allowances (meal, transport, representation).
 - [Payslip checker](https://mithqal.ma/fr/tools/payslip-check/): recalculates CNSS, AMO, income tax and net pay from a payslip and explains each gap.
 - [Employer cost](https://mithqal.ma/fr/tools/employer-cost/): employer contributions 21.09% up to 6,000 MAD (8.98% capped, 6.40% + 4.11% + 1.60% uncapped).
 - [Pay rise, net gain](https://mithqal.ma/fr/tools/raise/): includes the 6,500 MAD gross threshold where net pay can drop.
-- [2027 Finance Law gain](https://mithqal.ma/fr/2027/): draft law, not yet enacted.
+- [2027 Finance Law gain](https://mithqal.ma/fr/2027/): law no. 60-26, in force since 1 January 2027.
 - [Gross to net salary table, MAD 4,000 to 30,000](https://mithqal.ma/fr/net-salary/): net pay 2026 and 2027 for each amount, deductions, employer cost, dependants and the method.
 - [Year-end bonus / 13th month](https://mithqal.ma/fr/year-end-bonus/): net amount of a bonus taxed with the month's pay (CNSS up to MAD 6,000, AMO, monthly income tax scale).
 - [Seniority bonus](https://mithqal.ma/fr/seniority-bonus/): Labour Code art. 350 (5% after 2 years, 10% after 5, 15% after 12, 20% after 20, 25% after 25) and the net amount it adds.
@@ -36,8 +36,10 @@
 ## Guides
 - [CNSS retirement](https://mithqal.ma/fr/cnss-retirement/): age 60, pension from 1,320 days, 50% at 3,240 days up to 70%, MAD 6,000 cap (max MAD 4,200 a month).
 - [Income tax scale 2026 and 2027 bill](https://mithqal.ma/fr/income-tax-scale/): monthly and annual brackets with the amount to deduct, professional expenses, family reduction and a worked example.
-- [Minimum wage 2026 (SMIG/SMAG)](https://mithqal.ma/fr/smig-2026/): 17.92 MAD/hour, 3,422.72 MAD gross and 3,192.03 MAD net a month (191 h); SMAG 97.44 MAD/day.
+- [Minimum wage 2027 (SMIG/SMAG)](https://mithqal.ma/fr/smig-2026/): unchanged since 2026, 17.92 MAD/hour, 3,422.72 MAD gross and 3,192.03 MAD net a month (191 h); SMAG 97.44 MAD/day.
 - [2027 Finance Law: what each salary gains](https://mithqal.ma/fr/blog/loi-de-finances-2027-salaire-net/)
+- [Is the SMIG going up in 2027?](https://mithqal.ma/fr/blog/smig-2027-hausse/): no new decree as of 1 January 2027, simulations of +3%, +5% and +10%, part-time minimums, what to do if paid below it (French, Arabic).
+- [January 2027 payslip, line by line](https://mithqal.ma/fr/blog/fiche-de-paie-janvier-2027/): income tax expected for each salary, common errors, paid holidays of 11 and 14 January (French, Arabic).
 
 ## Languages
 - French: https://mithqal.ma/fr/  English: https://mithqal.ma/en/  Arabic: https://mithqal.ma/ar/
