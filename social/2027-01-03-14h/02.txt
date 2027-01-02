@@ -1,0 +1,4 @@
+LA RÈGLE
+0 MAD
+déductible si l’association n’est pas dans la liste
+Le CGI donne une liste précise. Un don hors liste est une libéralité : il est réintégré.
